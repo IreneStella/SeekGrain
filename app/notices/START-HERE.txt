@@ -1,0 +1,48 @@
+SeekGrain for Windows
+
+Before installation or use, read licenses/INSTALLER-LICENSE.txt. It includes
+the end-user terms, the MIT license and the full Microsoft runtime license.
+If you decline, exit setup or the application. For unattended installation
+obtain the required agreement first, then pass /ACCEPTTERMS=1 before /D=.
+Each actual user confirms locally unless they already accepted these terms.
+Redistributing Microsoft runtime code requires separate distribution rights
+and an applicable agreement. SeekGrain’s own code remains under MIT.
+
+安装和使用前，请阅读 licenses/INSTALLER-LICENSE.txt。不接受时请退出。
+静默和被动部署须事先取得适用同意并传入 /ACCEPTTERMS=1。
+模型下载和文件夹授权单独确认。再分发 Microsoft 运行库须另有权利依据及适用协议。
+
+導入・使用前に licenses/INSTALLER-LICENSE.txt の原文をお読みください。
+同意しない場合は終了してください。無人展開には事前の同意取得と
+/ACCEPTTERMS=1 が必要です。Microsoft ランタイムの再配布には別途権限と契約が必要です。
+
+Getting started · 快速开始 · 使用入門 · はじめに
+
+Choose Standard (Q8_0) or High precision (BF16) and approve the missing
+files, or import trusted local models. A full portable copy includes its
+models. Choose folders to index. Start with a filename, a phrase or a
+description. Press Ctrl+Shift+Space to search from another app.
+Change models in Settings > Index. Switching rebuilds vectors and restarts
+the app. BF16 takes more space. Results and speed can vary.
+
+安装版可选标准精度 Q8_0 或高精度 BF16，确认后仅下载缺少的文件，也可导入
+可信的本地模型。完整便携版已含模型。添加要索引的文件夹后，输入文件名、
+原文或描述即可搜索。按 Ctrl+Shift+Space 打开全局搜索。在「设置 → 索引」
+中切换模型会重启并重建向量。BF16 占用更多空间，检索不一定更准或更快。
+
+安裝版可選標準精度 Q8_0 或高精度 BF16，確認後只下載缺少的檔案，也可匯入
+可信的本機模型。完整免安裝版已包含模型。加入要建立索引的資料夾後，輸入
+檔名、原文或描述即可搜尋。按 Ctrl+Shift+Space 開啟全域搜尋。在「設定」
+中切換模型會重新啟動並重建向量。BF16 佔用較多空間，搜尋未必更準確或更快。
+
+インストール版では標準精度 Q8_0 または高精度 BF16 を選び、同意すると
+不足分をダウンロードできます。信頼できる手元のモデルも取り込めます。
+ポータブル版はモデル同梱です。対象フォルダーを追加し、ファイル名や本文、
+内容の説明で検索します。Ctrl+Shift+Space で他のアプリからも検索できます。
+設定でモデルを変更すると再起動してベクトルを再作成します。BF16 は容量が
+大きく、検索精度や速度が上がるとは限りません。
+
+Model licenses and policy · 模型许可与政策 · 模型授權與政策 · モデルの利用条件
+licenses/models/Apache-2.0.txt
+licenses/models/google-README.md
+https://ai.google.dev/gemma/prohibited_use_policy

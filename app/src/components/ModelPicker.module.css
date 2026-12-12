@@ -1,0 +1,39 @@
+.dialog { width: min(540px, calc(100vw - 32px)); }
+.body {
+  max-height: calc(100vh - 70px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 20px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.body > * { flex: none; }
+.body h2 { margin: 0; font-size: 16px; }
+.body p { margin: 0; color: var(--color-text-muted); overflow-wrap: anywhere; }
+.body .error { color: var(--color-danger-ink); }
+.body header, .line, .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.body header, .line { justify-content: space-between; }
+.panel, .risk { border-radius: var(--radius-md); background: var(--color-hover-bg); padding: 14px; display: grid; gap: 12px; }
+.panel select { padding: 6px; background: var(--color-bg); border: 1px solid var(--color-border); color: var(--color-text); border-radius: var(--radius-sm); font: inherit; max-width: 100%; }
+.panel span, .panel details { color: var(--color-text-muted); font-size: 12px; }
+.panel code { display: block; overflow-wrap: anywhere; user-select: text; }
+.panel summary { cursor: pointer; }
+.risk input { vertical-align: middle; accent-color: var(--color-primary); }
+
+.presets, .transfer { display: grid; gap: 8px; text-align: start; font-size: 13px; line-height: 1.45; }
+.presets p { margin: 0; color: var(--color-text-muted); }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.choices button {
+  display: grid; gap: 4px; padding: 12px; text-align: start; cursor: pointer;
+  border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  color: var(--color-text); background: var(--color-bg); font: inherit;
+}
+.choices button:hover { background: var(--color-hover-bg); }
+.choices button[aria-pressed="true"] { border-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 9%, var(--color-bg)); }
+.choices span { font-size: 12px; color: var(--color-text-muted); }
+.transfer { text-align: center; justify-items: center; }
+.transfer progress { width: 100%; accent-color: var(--color-primary); }
+@media (max-width: 420px) { .choices { grid-template-columns: 1fr; } }

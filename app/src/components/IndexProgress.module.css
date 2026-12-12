@@ -1,0 +1,223 @@
+.root {
+  flex: 1;
+  min-width: 0;
+  container-type: inline-size;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.buttons {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.label {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  font-weight: 600;
+  white-space: pre;
+}
+
+.row .track {
+  width: 100px;
+}
+
+.fixed {
+  flex: none;
+}
+
+.name {
+  min-width: 0;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track {
+  width: 180px;
+  flex: 0 10 auto;
+  min-width: 32px;
+  height: 8px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: width 400ms ease, min-width 400ms ease, background-color 250ms ease;
+}
+
+.afterSweep {
+  transition-duration: 400ms, 400ms, 250ms;
+  transition-delay: 750ms, 750ms, 0s;
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.started {
+  min-width: var(--sliver, 8px);
+}
+
+.paused .fill {
+  background: var(--color-paused);
+}
+
+.searching {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  animation: sweep 1400ms ease-in-out infinite;
+  transition: opacity 300ms ease;
+}
+
+.searchingGone {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 400ms ease, visibility 0s linear 400ms;
+}
+
+/* After the fade (SWEEP_FADE_MS). */
+.searching.searchingStopped {
+  animation: none;
+}
+
+.count {
+  flex: none;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pausedTag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 12px;
+}
+
+.bullet {
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 1;
+}
+
+.smooth {
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+  transition: width 260ms ease;
+}
+
+.smoothQuick {
+  transition-duration: 180ms;
+  justify-content: flex-start;
+}
+
+.smoothInner {
+  flex: none;
+  display: inline-block;
+}
+
+.text {
+  display: block;
+  animation: textIn 220ms ease-out backwards;
+}
+
+@keyframes textIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@container (max-width: 440px) {
+  .count {
+    display: none;
+  }
+}
+
+@container (max-width: 300px) {
+  .label {
+    display: none;
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(290%);
+  }
+}
+
+@keyframes flow {
+  to {
+    background-position-x: 240px;
+  }
+}
+
+.track {
+  --flow-dark: color-mix(in srgb, var(--color-primary), black 22%);
+  --flow-light: color-mix(in srgb, var(--color-primary), white 38%);
+  --flow: linear-gradient(
+    90deg,
+    var(--flow-dark) 0%,
+    color-mix(in srgb, var(--flow-dark), var(--flow-light) 8%) 8%,
+    color-mix(in srgb, var(--flow-dark), var(--flow-light) 30%) 17%,
+    color-mix(in srgb, var(--flow-dark), var(--flow-light) 62%) 28%,
+    color-mix(in srgb, var(--flow-dark), var(--flow-light) 90%) 40%,
+    var(--flow-light) 50%,
+    color-mix(in srgb, var(--flow-dark), var(--flow-light) 90%) 60%,
+    color-mix(in srgb, var(--flow-dark), var(--flow-light) 62%) 72%,
+    color-mix(in srgb, var(--flow-dark), var(--flow-light) 30%) 83%,
+    color-mix(in srgb, var(--flow-dark), var(--flow-light) 8%) 92%,
+    var(--flow-dark) 100%
+  );
+}
+
+.turbo:not(.paused) .fill {
+  background-image: var(--flow);
+  background-size: 240px 100%;
+  background-repeat: repeat-x;
+  animation: flow 650ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turbo:not(.paused) .fill {
+    animation: none;
+  }
+
+  .searching {
+    width: 100%;
+    transform: none;
+    background-image: var(--flow);
+    background-size: 240px 100%;
+    background-repeat: repeat-x;
+    animation: flow 1000ms linear infinite;
+    animation-duration: 1000ms !important;
+    animation-iteration-count: infinite !important;
+  }
+}

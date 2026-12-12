@@ -1,0 +1,353 @@
+@property --color-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f7f4f1;
+}
+
+@property --color-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --color-surface-raised {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --color-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e6dfd8;
+}
+
+@property --color-border-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d3c9bf;
+}
+
+@property --color-neutral {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e6dfd8;
+}
+
+@property --color-neutral-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ddd4cb;
+}
+
+@property --color-neutral-active {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d3c9bf;
+}
+
+@property --color-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2a1a14;
+}
+
+@property --color-text-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6b5d52;
+}
+
+@property --color-text-disabled {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a39689;
+}
+
+@property --color-text-faint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #85786c;
+}
+
+@property --color-danger {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b5362b;
+}
+
+@property --color-danger-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a32f25;
+}
+
+@property --color-danger-active {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8f281f;
+}
+
+@property --color-danger-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b5362b;
+}
+
+@property --color-danger-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(181, 54, 43, 0.09);
+}
+
+@property --color-danger-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(181, 54, 43, 0.28);
+}
+
+@property --color-preview-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f1ece7;
+}
+
+@property --color-hover-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(226, 105, 49, 0.08);
+}
+
+@property --color-selected-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(226, 105, 49, 0.15);
+}
+
+@property --color-leader-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(226, 105, 49, 0.26);
+}
+
+@property --color-selected-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(226, 105, 49, 0.5);
+}
+
+@property --color-overlay {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(42, 26, 20, 0.42);
+}
+
+@property --color-primary-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b9461b;
+}
+
+@property --color-focus-ring {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(226, 105, 49, 0.28);
+}
+
+:root {
+  color-scheme: light;
+  --theme-fade: 300ms ease;
+  transition:
+    --color-bg var(--theme-fade),
+    --color-surface var(--theme-fade),
+    --color-surface-raised var(--theme-fade),
+    --color-border var(--theme-fade),
+    --color-border-strong var(--theme-fade),
+    --color-neutral var(--theme-fade),
+    --color-neutral-hover var(--theme-fade),
+    --color-neutral-active var(--theme-fade),
+    --color-text var(--theme-fade),
+    --color-text-muted var(--theme-fade),
+    --color-text-disabled var(--theme-fade),
+    --color-text-faint var(--theme-fade),
+    --color-danger var(--theme-fade),
+    --color-danger-hover var(--theme-fade),
+    --color-danger-active var(--theme-fade),
+    --color-danger-ink var(--theme-fade),
+    --color-danger-bg var(--theme-fade),
+    --color-danger-border var(--theme-fade),
+    --color-preview-bg var(--theme-fade),
+    --color-hover-bg var(--theme-fade),
+    --color-selected-bg var(--theme-fade),
+    --color-leader-bg var(--theme-fade),
+    --color-selected-border var(--theme-fade),
+    --color-overlay var(--theme-fade),
+    --color-focus-ring var(--theme-fade),
+    --color-primary-ink var(--theme-fade);
+
+  --color-primary: #e26931;
+  --color-primary-hover: #d25a29;
+  --color-primary-active: #bd4d22;
+  --color-on-primary: #ffffff;
+  --color-primary-ink: #b9461b;
+
+  --color-bg: #f7f4f1;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-border: #e6dfd8;
+  --color-border-strong: #d3c9bf;
+  --color-neutral: #e6dfd8;
+  --color-neutral-hover: #ddd4cb;
+  --color-neutral-active: #d3c9bf;
+
+  --color-text: #2a1a14;
+  --color-text-muted: #6b5d52;
+  --color-text-disabled: #a39689;
+  --color-text-faint: #85786c;
+  /* Faint text shown above the dimming, which greys this theme's background. */
+  --color-text-over-dim: #3e2e27;
+  --color-text-strong-over-dim: var(--color-text);
+  --color-paused: #85786c;
+
+  --color-danger: #b5362b;
+  --color-danger-hover: #a32f25;
+  --color-danger-active: #8f281f;
+  --color-on-danger: #ffffff;
+  --color-danger-ink: #b5362b;
+  --color-danger-bg: rgba(181, 54, 43, 0.09);
+  --color-danger-border: rgba(181, 54, 43, 0.28);
+  --color-badge-disc: #ffffff;
+  --color-badge-ring: #e6dfd8;
+  --color-lock: #cc4a3c;
+  --color-lock-grey: #85786c;
+
+  --color-folder: #fdbd64;
+  --color-folder-back: #f39d3e;
+  --color-folder-paper: #ffffff;
+  --color-file: #8a7b6e;
+  --color-preview-bg: #f1ece7;
+
+  --color-hover-bg: rgba(226, 105, 49, 0.08);
+  --color-selected-bg: rgba(226, 105, 49, 0.15);
+  --color-leader-bg: rgba(226, 105, 49, 0.26);
+  --color-share-bg: rgba(226, 105, 49, 0.12);
+  --color-share-excluded-bg: rgba(133, 120, 108, 0.14);
+
+  --syntax-keyword: #a8431c;
+  --syntax-string: #3d7a2c;
+  --syntax-comment: #8a7b70;
+  --syntax-number: #9b5a00;
+  --syntax-function: #2d5f9a;
+  --syntax-type: #7b3f98;
+  --syntax-property: #7c5418;
+  --syntax-variable: #a03a3a;
+  --color-selected-border: rgba(226, 105, 49, 0.5);
+  --color-overlay: rgba(42, 26, 20, 0.42);
+  /* The same as a solid colour and an opacity, for the dimming built from pieces. */
+  --color-overlay-solid: rgb(42, 26, 20);
+  --overlay-opacity: 0.42;
+  /* The strong border under the overlay, mixed by hand: the site's demo runs in browsers without color-mix(). */
+  --color-border-strong-dimmed: #8c8077;
+  --color-scrollbar: var(--color-text-disabled);
+  --color-scrollbar-hover: var(--color-file);
+  --color-scrollbar-active: var(--color-text-muted);
+  --scrollbar-size: 12px;
+
+  --shadow-sm: 0 1px 2px rgba(42, 26, 20, 0.08);
+  --shadow-primary: 0 1px 3px rgba(42, 26, 20, 0.22);
+  --gradient-primary: linear-gradient(135deg, rgba(181, 54, 43, 0), rgba(181, 54, 43, 0.4));
+  /* The tight layer looks like 0 1px 2px, but WebKit blurs a shadow that small across the whole box on every repaint,
+     which made the results panel slow on Linux. */
+  --shadow-field: 0 1px 6px -2px rgba(42, 26, 20, 0.09), 0 4px 14px rgba(42, 26, 20, 0.06);
+  --shadow-field-hover: 0 1px 6px -2px rgba(42, 26, 20, 0.12), 0 6px 18px rgba(42, 26, 20, 0.1);
+  --color-focus-ring: rgba(226, 105, 49, 0.28);
+  --shadow-menu: 0 10px 30px rgba(42, 26, 20, 0.18), 0 2px 6px rgba(42, 26, 20, 0.08);
+  --shadow-tooltip: 0 3px 10px rgba(42, 26, 20, 0.1), 0 1px 2px rgba(42, 26, 20, 0.06);
+  --shadow-dialog: 0 24px 60px rgba(42, 26, 20, 0.28);
+
+  --window-radius: 14px;
+  --window-border: 1px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  
+  --font: "Inter Variable", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC",
+    "Noto Sans CJK SC", "Noto Sans SC", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #1c1512;
+  --color-surface: #261d19;
+  --color-surface-raised: #2e2420;
+  --color-border: #3a2e28;
+  --color-border-strong: #4d3f37;
+  --color-neutral: #3a2e28;
+  --color-neutral-hover: #463830;
+  --color-neutral-active: #52433a;
+
+  --color-text: #f3ebe4;
+  --color-text-muted: #b3a498;
+  --color-text-disabled: #766a60;
+  --color-text-faint: #9a8d82;
+  --color-text-over-dim: var(--color-text-faint);
+  --color-text-strong-over-dim: var(--color-text-muted);
+
+  --color-primary-ink: #ee7a40;
+
+  --color-danger: #c1402f;
+  --color-danger-hover: #ad3829;
+  --color-danger-active: #98311f;
+  --color-danger-ink: #ea7a68;
+  --color-danger-bg: rgba(234, 122, 104, 0.12);
+  --color-danger-border: rgba(234, 122, 104, 0.35);
+
+  --color-preview-bg: #2f2520;
+
+  --color-hover-bg: rgba(226, 105, 49, 0.14);
+  --color-selected-bg: rgba(226, 105, 49, 0.24);
+  --color-leader-bg: rgba(226, 105, 49, 0.38);
+  --color-share-bg: rgba(226, 105, 49, 0.19);
+  --color-share-excluded-bg: rgba(179, 164, 152, 0.13);
+
+  --syntax-keyword: #ee8a5c;
+  --syntax-string: #a7c97f;
+  --syntax-comment: #8f8177;
+  --syntax-number: #e0b06a;
+  --syntax-function: #8fbbe6;
+  --syntax-type: #cf9de0;
+  --syntax-property: #dcbb86;
+  --syntax-variable: #ec9f93;
+  --color-selected-border: rgba(226, 105, 49, 0.6);
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-overlay-solid: rgb(0, 0, 0);
+  --overlay-opacity: 0.6;
+  --color-border-strong-dimmed: #1f1916;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-primary: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-field: 0 1px 6px -2px rgba(0, 0, 0, 0.45), 0 4px 14px rgba(0, 0, 0, 0.25);
+  --shadow-field-hover: 0 1px 6px -2px rgba(0, 0, 0, 0.525), 0 6px 18px rgba(0, 0, 0, 0.4);
+  --color-focus-ring: rgba(226, 105, 49, 0.4);
+  --shadow-menu: 0 10px 30px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-tooltip: 0 3px 10px rgba(0, 0, 0, 0.26), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-dialog: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition: none;
+  }
+}
+
+:root[data-platform="mac"],
+:root[data-maximized] {
+  --window-radius: 0px;
+  --window-border: 0px;
+}
+
+:root:lang(ja) {
+  --font: "Inter Variable", "Segoe UI", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+}

@@ -1,0 +1,22 @@
+name: Feature request / 功能建议 / 機能の提案
+description: Describe a file search task using fictional examples.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Use synthetic examples.** Treat this issue as public. Do not post vulnerabilities, personal files, paths, queries, indexes, screenshots with private data, credentials or full logs.
+        请用合成示例。请勿提交漏洞、个人文件、路径、索引、凭据、含隐私的截图或完整日志。
+        架空の例を使い、脆弱性、個人情報、ファイル、索引、認証情報、機密を含む画像やログは投稿しないでください。
+        [Security policy · 安全反馈 · セキュリティ方針](https://github.com/IreneStella/SeekGrain/blob/main/SECURITY.md)
+  - type: textarea
+    id: need
+    attributes:
+      label: "What are you trying to find? / 想查找什么？ / 何を探していますか？"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Suggested behavior / 期望的行为 / 希望する動作"
+    validations:
+      required: true

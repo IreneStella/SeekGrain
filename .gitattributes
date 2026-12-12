@@ -1,0 +1,2 @@
+# Preserve the exact bytes of build inputs and license texts on checkout.
+* -text

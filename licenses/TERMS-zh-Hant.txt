@@ -1,0 +1,187 @@
+﻿下附完整英文原文  ·  Ctrl+Home / Ctrl+End
+
+Windows 版尋微（SeekGrain）｜最終使用者條款
+
+選擇「我同意」，即表示您與本副本的散布者約定，依下列方式保護隨附的 Microsoft Visual C++ 執行階段程式碼。請依下方完整的 Microsoft 執行階段條款使用該程式碼，包括授權範圍、限制、聲明及貿易法規條款。請完整保留 Microsoft 及其供應商的聲明。不得聲稱本應用程式獲得 Microsoft 認可，也不得使 Microsoft 程式碼受與其條款牴觸的原始碼揭露或修改條件約束。強制性法律、地區性權利及原條款中的例外均適用。
+
+本協議涵蓋應用程式套件的使用。若要再散布 Microsoft 程式碼，您須另具適用的散布權，並有涵蓋該散布行為的協議。最終使用者的同意不授予此類許可。獲授權的發行者本身對 Microsoft 負有的義務仍由該發行者承擔。
+
+尋微自有原始碼仍依下列 MIT 授權條款提供。每個第三方元件均保留各自的授權條款及聲明。針對 Microsoft 的保護僅適用於 Microsoft 程式碼。您可以拒絕並結束，您的檔案、資料夾權限及索引均不會改變。
+
+MIT 授權條款（參考譯文，以英文原文為準）
+
+Copyright (c) 2026 Biant Shkololli
+Copyright (c) 2026 SeekGrain contributors (SeekGrain modifications)
+
+茲免費授權任何取得本軟體及相關文件（以下稱「軟體」）副本的人，不受限制地處理本軟體，包括但不限於使用、複製、修改、合併、發行、散布、再授權及／或銷售軟體副本的權利，並允許獲提供軟體的人如此處理，但須符合以下條件。
+
+所有軟體副本或實質部分均須包含上述著作權聲明及本授權聲明。
+
+本軟體依「現狀」提供，不附帶任何明示或默示的擔保，包括但不限於適售性、特定用途適用性及不侵權的擔保。在任何情況下，對於因本軟體、使用本軟體或以其他方式處理本軟體所產生或與之相關的任何請求、損害或其他責任，無論基於契約、侵權或其他事由，作者或著作權人均不承擔責任。
+
+Microsoft 官方繁體中文條款
+
+MICROSOFT 軟體授權條款
+
+MICROSOFT VISUAL C++ V14 REDISTRIBUTABLE 與 RUNTIME
+
+上次更新：2025 年 10 月 1 日
+
+本授權條款是貴用戶與 Microsoft Corporation (或其關係企業，視貴用戶所居住的地點而定)之間成立的合約。它們適用於上述軟體。本授權條款亦適用於任何 Microsoft 服務或本軟體之更新，若上述項目另附有不同條款則不在此限。
+
+除非另有規定，本授權條款對本版本軟體及所發行的任何更新或修訂版本均持續有效。Microsoft 得隨時更新或修改本授權條款。貴用戶有責任定期檢閱本授權條款及相關公告。本授權條款的最新版本將一律公布於以下網址：https://aka.ms/VisualStudioLicenses。若貴用戶在條款變更公布後仍持續使用本軟體，即表示貴用戶同意已更新的條款內容。
+
+軟體一經使用，即表示貴用戶同意接受本授權條款。若貴用戶不同意這些授權條款，請不要使用本軟體。
+
+若貴用戶遵守本授權條款，則可享有以下各項權利。
+
+安裝與使用權利。
+
+貴用戶得安裝和使用軟體之任何數量拷貝。
+
+回饋意見。若貴用戶向 Microsoft 提供軟體相關回饋意見、建議或推薦 (以下統稱「回饋意見」)，則貴用戶授予 Microsoft 以任何方式及基於各種目的免費使用、共用與商業化貴用戶回饋意見之權利。若因 Microsoft 納入貴用戶的回饋意見而必須將軟體或文件授權給第三人，則貴用戶不得提供屬於第三方機密資訊的該等回饋意見給 Microsoft。這些權利於本合約終止解除失效或屆滿皆繼續有效。
+
+適用於特定元件之條款。
+
+第三方或開源元件。本軟體得包含具有個別法律聲明或受其他合約拘束之第三方或開源元件，其說明位於隨附於軟體之聲明檔案中。
+
+授權範圍。軟體係授權使用，而非出售賣斷。本授權條款僅給予貴用戶使用軟體的部份權利。Microsoft 保留所有其他權利。除非相關法律賦予貴用戶超出本合約限制的其他權利，否則貴用戶僅得在本授權條款明示許可的範圍內使用軟體。因此，貴用戶必須遵守只允許以特定方式使用軟體的科技保護措施。例如，若 Microsoft 已在技術上限制軟體擴充性或予以停用，則貴用戶不得擴充軟體，尤其不得將任何非 Microsoft 增益集、巨集或套件載入或插入軟體、修改軟體登錄設定，或加入與其他 Microsoft 產品和服務相同之功能。貴用戶不得
+
+規避軟體中所包含的科技保護措施；
+
+對軟體進行還原工程、解編或反向組譯，或以其他方式試圖衍生軟體的原始程式碼，惟軟體內可能包含之特定開放原始碼元件，在其使用受第三方授權條款規範之規定範圍內則不在此限；
+
+於軟體內移除、最小化、封鎖或修改任何 Microsoft 或其供應商之聲明；
+
+以任何違法的方式使用軟體；
+
+分享、發布、出租、租賃或以其他方式散布軟體或其任何副本；或者 
+
+將本軟體做為獨立之服務或與貴用戶的任何應用程式合併供他人之用，或將本軟體或這些授權條款移轉予任何第三方。
+
+遵守貿易法。Microsoft 產品、軟體、技術及服務 (以下統稱「項目」) 可能受到美國及其他國家/地區出口管轄權的約束。各方應遵守所有適用於項目進口或出口的法律法規，包括但不限於美國、歐盟及英國的貿易法律，例如《美國出口管制規定》(U.S. Export Administration Regulations)、由外國資產控制辦公室 (Office of Foreign Assets Control) 管理的制裁條例、《歐盟軍民兩用貨品出口管制規章 2021/821》(EU Dual Use Regulation 2021/821)，以及其他終端使用者、終端用途及目的地限制 (以下統稱「貿易法律」)；同時亦需遵守 Microsoft《商業行為準則》(Standards of Business Conduct) 中詳述的全球法律遵循標準。貴用戶不得採取任何導致 Microsoft 違反適用貿易法律的行為，並應確保貴用戶的關聯企業亦不採取此類行為。Microsoft 得立即暫止或終止本合約，且無須事先通知，前提是 Microsoft 合理認為，履行可能導致違反貿易法，或依該等法律有可能受到制裁和處罰。貴用戶對自身及貴用戶的關聯企業遵守本條款持續負責。如需詳細資訊，請參閱 www.microsoft.com/exporting。
+
+貴用戶必須確保：貴用戶本人、貴用戶的任何董事或高級管理人員，以及(據貴用戶所知)貴用戶的員工或代理人、關聯企業，或關聯企業的董事、高級管理人員、員工或代理人，均非適用貿易法律所指定的受制裁對象。
+
+若貴用戶或貴用戶的任何關聯企業收到任何政府機關發出的通知，內容涉及與本協議所涵蓋活動相關、針對任何已發生或被指稱的貿易法律違規行為的調查、詢問或法律程序，貴用戶應立即以書面形式通知 Microsoft。
+
+貴用戶應遵守 Microsoft 產品或服務條款中與本協議相關的全球使用限制 (該等限制會不定期更新)。
+
+未經貿易法律要求的特定政府授權，貴用戶不得向任何被列入貿易法律下出口或制裁限制清單的實體或個人提供 Microsoft 項目。
+
+就本第 8 節而言，「關係企業」係指任一適用方當事人直接或間接擁有之任何法律實體、直接或間接擁有任一方當事人之任何法律實體，或是直接或間接為任一方當事人共同擁有之任何法律實體。「擁有」係指擁有超過 50% 之所有權，或擁有直接決定該實體之管理的權利。
+
+支援服務。由於本軟體係依「現況」提供，本公司未必均提供支援服務。
+
+整份合約。這些授權條款以及增補程式、更新程式及以網際網路為基礎的服務和支援服務的條款，構成關於軟體和支援服務的整份合約。
+
+準據法。若貴用戶係於美國境內取得軟體，則這些授權條款之解釋或任何違反本合約所衍生之索賠主張，均應以美國華盛頓州之法律為準據法，而其他索賠主張均以貴用戶居住之州/省法律為準據法。若貴用戶在任何其他國家/地區取得軟體，則本合約應以貴用戶取得軟體之國家/地區法律為準據法。
+
+消費者權利；各地區差異。本授權條款說明了特定的法律權利。貴用戶所在州或國家的法律可能會賦予貴用戶其他權利，包括消費者權利。除貴用戶與 Microsoft 之關係外，貴用戶取得軟體的單位可能也會提供相關的權利。若貴用戶所在州或國家/地區的法律不允許，則這些授權條款無法改變貴用戶的上述其他權利。例如，若貴用戶在下列其中一個國家/地區取得本軟體，或具強制性之國家/地區法律適用，則亦適用下列條款：
+
+澳洲。貴用戶依據《澳洲消費者法》(Australian Consumer Law) 享有法定保證，本授權條款並不意圖影響這些權利。
+
+加拿大。貴用戶得關閉裝置的網際網路存取，以停止接收更新。當貴用戶重新連線至網際網路，軟體將繼續檢查並安裝更新。若有產品文件，當中可能詳述如何關閉特定裝置或軟體之更新。
+
+德國及奧地利。
+
+瑕疵擔保。取得正確授權的軟體將大致依照軟體隨附的 Microsoft 任何說明手冊執行。但 Microsoft 不為授權軟體提供契約保證。
+
+賠償責任限制。若為蓄意行為、重大過失、依《產品責任法》(Product Liability Act) 提出之索賠，或造成個人傷亡或實體傷害，Microsoft 將依成文法賠償。
+
+根據前述第 (ii) 款，只有在 Microsoft 違反重大合約義務、違反可助這些授權條款實現之履約、違反行為危及這些授權條款之目的，以及違反任何當事人持續信賴之合約遵循 (亦稱為「基本義務」) 的情況下，Microsoft 方得擔負輕過失賠償責任。至於其他的輕微過失，Microsoft 概不擔負相關過失賠償責任。
+
+無瑕疵擔保責任。軟體係依「現況」授權予貴用戶。貴用戶須自行承擔使用風險。Microsoft 不提供任何明示擔保、保證或條件。在貴用戶所在地區法律的允許範圍內，Microsoft 排除適售性、符合特定目的或未侵權的默示擔保。
+
+損害賠償責任之限制。貴用戶僅得就直接損害，要求 Microsoft 及其供應商負擔損害賠償責任，同時金額不得超過 $5.00 美元。貴用戶無法就其他損害 (包括衍生性損害、利潤損失、特殊損害、間接損害或附隨性損害) 請求損害賠償。
+
+本項限制適用於 (a) 與本軟體、服務、第三人網站上的內容 (包括程式碼) 或第三人應用程式相關的任何事項；以及 (b) 在相關法律許可的範圍之內，因為違反合約、保證、擔保或條件、無過失責任、過失或其他侵權行為所主張之訴訟案件。
+
+即使 Microsoft 已知悉或應知悉此等損害發生的可能性，此項限制仍然適用。上述限制或排除規定得因貴用戶所在國家/地區不允許附隨性損害、衍生性損害或其他損害之排除或限制，而不適用於貴用戶。
+
+EULA ID：Cpp_v14_CHT.1028
+
+━━ English · Original ━━
+
+SeekGrain for Windows | End-user terms
+
+By choosing "I agree", you agree with the distributor of this copy to protect the bundled Microsoft Visual C++ runtime code as follows. Use that code under the complete Microsoft runtime terms below, including their scope of license, restrictions, notices and trade-law provisions. Keep Microsoft's and its suppliers' notices intact. Do not present the application as endorsed by Microsoft or subject Microsoft code to conflicting source-disclosure or modification conditions. Mandatory law, regional rights and the exceptions in the original terms apply.
+
+This agreement covers use of the application package. To redistribute the Microsoft code you need separate applicable distribution rights and an agreement covering that distribution. End-user acceptance gives no such permission. The licensed publisher's own obligations to Microsoft remain with that publisher.
+
+SeekGrain's own source remains available under the MIT license reproduced below. Each third-party component retains its own license and notices. The Microsoft-specific protections apply only to Microsoft code. You can decline and exit without changing your files, folder permissions or index.
+
+MIT License
+
+Copyright (c) 2026 Biant Shkololli
+Copyright (c) 2026 SeekGrain contributors (SeekGrain modifications)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MICROSOFT SOFTWARE LICENSE TERMS
+MICROSOFT VISUAL C++ V14 REDISTRIBUTABLE and RUNTIME 
+Last Updated: October 1, 2025
+These license terms are an agreement between Microsoft Corporation (or based on where you live, one of its affiliates) and you. They apply to the software named above. The terms also apply to any Microsoft services or updates for the software, except to the extent those have different terms.
+Unless otherwise stated, these license terms remain in effect for this version of the software and any updates or revisions released. Microsoft may update or modify these license terms at any time. It is your responsibility to regularly review the license terms and any related announcements. The most current version of the license terms will always be available at https://aka.ms/VisualStudioLicenses. By continuing to use the software after changes are posted, you agree to the updated terms.
+BY USING THE SOFTWARE, YOU ACCEPT THESE TERMS. IF YOU DO NOT ACCEPT THEM, DO NOT USE THE SOFTWARE.
+IF YOU COMPLY WITH THESE LICENSE TERMS, YOU HAVE THE RIGHTS BELOW.
+INSTALLATION AND USE RIGHTS. 
+You may install and use any number of copies of the software.
+FEEDBACK. If you give feedback, suggestions, or recommendations (collectively, “Feedback”) about the software to Microsoft, you give to Microsoft, without charge, the right to use, share, and commercialize your Feedback in any way and for any purpose. You will not give Feedback that is a third party’s confidential information or subject to a license that requires Microsoft to license its software or documentation to third parties because we include your Feedback in them. These rights survive this agreement.
+TERMS FOR SPECIFIC COMPONENTS.
+Third Party or Open Source Components. The software may include third party or open source components with separate legal notices or governed by other agreements, as may be described in the notices file(s) accompanying the software. 
+SCOPE OF LICENSE. The software is licensed, not sold. These license terms only give you some rights to use the software. Microsoft reserves all other rights. Unless applicable law gives you more rights despite this limitation, you may use the software only as expressly permitted in these license terms. In doing so, you must comply with any technical limitations in the software that only allow you to use it in certain ways. For example, if Microsoft technically limits or disables extensibility for the software, you may not extend the software by, among other things, loading or injecting into the software any non-Microsoft add-ins, macros, or packages; modifying the software registry settings; or adding features or functionality equivalent to that found in Microsoft products and services. You may not
+work around any technical limitations in the software;
+reverse engineer, decompile or disassemble the software, or otherwise attempt to derive the source code for the software, except and only to the extent required by third party licensing terms governing use of certain open source components that may be included in the software;
+remove, minimize, block or modify any notices of Microsoft or its suppliers in the software; 
+use the software in any way that is against the law; 
+share, publish, rent, lease, or otherwise distribute the software or any of its code; or 
+provide the software as a stand-alone offering or combined with any of your applications for others to use, or transfer the software or these license terms to any third party.
+COMPLIANCE WITH TRADE LAWS. Microsoft products, software, technology, and services (“Items”) may be subject to U.S. and other countries’ export jurisdictions. Each party will comply with all laws and regulations applicable to the import or export of the Items, including, without limitation, trade laws of the U.S., EU, and UK, such as the U.S. Export Administration Regulations, sanctions regulations administered by the U.S. Office of Foreign Assets Control, the EU Dual Use Regulation 2021/821, and/or other end-user, end use, and destination restrictions (“Trade Laws”) as well as the global legal compliance standards detailed in the Microsoft Standards of Business Conduct. You will not, and will ensure your Affiliates will not, take any action that causes Microsoft to violate applicable Trade Laws. Microsoft may suspend or terminate this agreement immediately without notice to the extent that Microsoft reasonably believes that performance would cause it to violate Trade Laws or put it at risk of becoming subject to sanctions and penalties under such laws. You remain responsible for its and for your Affiliates’ compliance with this section. For additional information, see www.microsoft.com/exporting.
+You must ensure that you, any of your directors or officers, or to the best of your knowledge, your employees or agents, Affiliates, or Affiliates’ directors, officers, employees, or agents are not sanctioned persons designated under applicable Trade Laws.
+You shall provide Microsoft with prompt written notice if you or any of your Affiliates receive notice from any government agency of any investigation, inquiry, or proceeding for any actual or alleged noncompliance of or with any Trade Laws related to activities subject to this Agreement.
+You shall comply with global use restrictions in Microsoft’s product or service terms relevant to this agreement, as updated from time to time.
+You shall not make available Microsoft Items to any entity or individual designated on any export or sanctions restriction lists under Trade Laws, in each case, without specific government authorization required by Trade Laws.
+For the purposes of this Section 8, “Affiliate” means any legal entity that directly or indirectly owns, is owned by, or is commonly owned with the applicable party. “Own” means having more than 50% ownership or the right to direct the management of the entity.
+SUPPORT. Because the software is “as is,” we may not provide support services for it.
+ENTIRE AGREEMENT. These license terms, and the terms for supplements, updates, Internet-based services and support services, are the entire agreement for the software and support services.
+APPLICABLE LAW. If you acquired the software in the United States, Washington state law applies to interpretation of and claims for breach of these license terms, and the laws of the state where you live apply to all other claims. If you acquired the software in any other country, its laws apply.
+CONSUMER RIGHTS; REGIONAL VARIATIONS. These license terms describe certain legal rights. You may have other rights, including consumer rights, under the laws of your state or country. Separate and apart from your relationship with Microsoft, you may also have rights with respect to the party from which you acquired the software. These license terms do not change those other rights if the laws of your state or country do not permit it to do so. For example, if you acquired the software in one of the below regions, or if mandatory country law applies, then the following provisions apply to you:
+Australia. You have statutory guarantees under the Australian Consumer Law and nothing in these license terms is intended to affect those rights.
+Canada. You may stop receiving updates on your device by turning off Internet access. If and when you re-connect to the Internet, the software will resume checking for and installing updates. The product documentation, if any, may also specify how to turn off updates for your specific device or software.
+Germany and Austria.
+Warranty. The properly licensed software will perform substantially as described in any Microsoft materials that accompany the software. However, Microsoft gives no contractual guarantee in relation to the licensed software.
+Limitation of Liability. In case of intentional conduct, gross negligence, claims based on the Product Liability Act, as well as, in case of death or personal or physical injury, Microsoft is liable according to the statutory law.
+Subject to the foregoing clause (ii), Microsoft will only be liable for slight negligence if Microsoft is in breach of such material contractual obligations, the fulfillment of which facilitate the due performance of these license terms, the breach of which would endanger the purpose of these license terms and the compliance with which a party may constantly trust in (so-called "cardinal obligations"). In other cases of slight negligence, Microsoft will not be liable for slight negligence.
+DISCLAIMER OF WARRANTY. The software is licensed “as-is.” You bear the risk of using it. Microsoft gives no express warranties, guarantees or conditions. To the extent permitted under your local laws, Microsoft excludes the implied warranties of merchantability, fitness for a particular purpose and non-infringement.
+LIMITATION ON DAMAGES. You can recover from Microsoft and its suppliers only direct damages up to U.S. $5.00. You cannot recover any other damages, including consequential, lost profits, special, indirect or incidental damages.
+This limitation applies to (a) anything related to the software, services, content (including code) on third party Internet sites, or third party applications; and (b) claims for breach of contract, breach of warranty, guarantee or condition, strict liability, negligence, or other tort to the extent permitted by applicable law.
+It also applies even if Microsoft knew or should have known about the possibility of the damages. The above limitation or exclusion may not apply to you because your country may not allow the exclusion or limitation of incidental, consequential or other damages.
+
+Please note: As this software is distributed in Canada, some of the clauses in this agreement are provided below in French. 
+Remarque: Ce logiciel étant distribué au Canada, certaines des clauses dans ce contrat sont fournies ci-dessous en français. 
+EXONÉRATION DE GARANTIE. Le logiciel visé par une licence est offert « tel quel ». Toute utilisation de ce logiciel est à votre seule risque et péril. Microsoft n’accorde aucune autre garantie expresse. Vous pouvez bénéficier de droits additionnels en vertu du droit local sur la protection des consommateurs, que ce contrat ne peut modifier. La ou elles sont permises par le droit locale, les garanties implicites de qualité marchande, d’adéquation à un usage particulier et d’absence de contrefaçon sont exclues. 
+LIMITATION DES DOMMAGES-INTÉRÊTS ET EXCLUSION DE RESPONSABILITÉ POUR LES DOMMAGES. Vous pouvez obtenir de Microsoft et de ses fournisseurs une indemnisation en cas de dommages directs uniquement à hauteur de 5,00 $ US. Vous ne pouvez prétendre à aucune indemnisation pour les autres dommages, y compris les dommages spéciaux, indirects ou accessoires et pertes de bénéfices. 
+Cette limitation concerne: 
+tout ce qui est relié au logiciel, aux services ou au contenu (y compris le code) figurant sur des sites Internet tiers ou dans des programmes tiers; et 
+les réclamations au titre de violation de contrat ou de garantie, ou au titre de responsabilité stricte, de négligence ou d’une autre faute dans la limite autorisée par la loi en vigueur. 
+Elle s’applique également, même si Microsoft connaissait ou devrait connaître l’éventualité d’un tel dommage. Si votre pays n’autorise pas l’exclusion ou la limitation de responsabilité pour les dommages indirects, accessoires ou de quelque nature que ce soit, il se peut que la limitation ou l’exclusion ci-dessus ne s’appliquera pas à votre égard. 
+EFFET JURIDIQUE. Le présent contrat décrit certains droits juridiques. Vous pourriez avoir d’autres droits prévus par les lois de votre pays. Le présent contrat ne modifie pas les droits que vous confèrent les lois de votre pays si celles-ci ne le permettent pas.
+
+EULA ID: Cpp_v14_ENU.1033

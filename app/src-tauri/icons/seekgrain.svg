@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>寻微 SeekGrain</title>
+  <defs>
+    <linearGradient id="lens" x1="80" y1="80" x2="360" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F88039"/>
+      <stop offset="1" stop-color="#C75027"/>
+    </linearGradient>
+    <linearGradient id="grain" x1="180" y1="150" x2="260" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6C27A"/>
+      <stop offset="1" stop-color="#E08A3A"/>
+    </linearGradient>
+  </defs>
+  <line x1="318" y1="318" x2="436" y2="436" stroke="#A33930" stroke-width="64" stroke-linecap="round"/>
+  <circle cx="216" cy="216" r="142" fill="none" stroke="url(#lens)" stroke-width="46"/>
+  <g transform="rotate(-32 216 216)">
+    <ellipse cx="216" cy="216" rx="44" ry="74" fill="url(#grain)"/>
+    <line x1="216" y1="158" x2="216" y2="274" stroke="#B85A28" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

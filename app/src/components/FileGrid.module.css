@@ -1,0 +1,344 @@
+.grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  align-content: start;
+  gap: 4px;
+  padding: 12px 2px var(--chip-room, 12px) 12px;
+  /* Always show the scrollbar so the tiles don't shift. scrollbar-gutter: stable reserves the system scrollbar's width in WebKit, not ours. */
+  overflow-y: scroll;
+  overflow-x: hidden;
+  transition: opacity 120ms ease;
+}
+
+.grid::-webkit-scrollbar-track {
+  margin-bottom: 8px;
+}
+
+.loading {
+  opacity: 0.55;
+}
+
+.space {
+  grid-column: 1 / -1;
+}
+
+.tile {
+  scroll-margin: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px 6px 3px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  text-align: center;
+  cursor: default;
+}
+
+@property --level {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.filled {
+  background-image: linear-gradient(to top, var(--share-bg) var(--level), transparent var(--level));
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  --share-bg: var(--color-share-bg);
+}
+
+.rising .filled {
+  animation: fill-up 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes fill-up {
+  from {
+    --level: 0%;
+  }
+}
+
+.filled.excludedFill {
+  --share-bg: var(--color-share-excluded-bg);
+}
+
+.tile:not(.unreadable):hover {
+  background-color: var(--color-hover-bg);
+}
+
+.tile.unreadable[data-privacy]:hover {
+  background-color: var(--color-hover-bg);
+}
+
+.tile.unreadable[data-privacy]:active {
+  background-color: var(--color-selected-bg);
+}
+
+.tile.selected {
+  background-color: var(--color-selected-bg);
+  border-color: var(--color-selected-border);
+}
+
+.tile.leader {
+  background-color: var(--color-leader-bg);
+}
+
+.tile:focus-visible {
+  outline: none;
+}
+
+.tile:focus-visible:not(.selected) {
+  background-color: var(--color-hover-bg);
+}
+
+.grid:focus-visible {
+  outline: none;
+}
+
+.preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+}
+
+.picture {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  width: min(100%, 76px);
+  height: calc(100% - 4px);
+  margin-inline: auto;
+}
+
+.picture:not(.waiting) {
+  border-radius: var(--radius-sm);
+  background: var(--color-preview-bg);
+}
+
+/* Own layer: drawing thumbnails into the grid's layers halved the frame rate when scrolling full screen. */
+.thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  will-change: transform;
+  opacity: 0;
+}
+
+.loaded {
+  opacity: 1;
+}
+
+.contain {
+  object-fit: contain;
+}
+
+.iconBox {
+  position: relative;
+  display: grid;
+}
+
+.covered {
+  visibility: hidden;
+}
+
+.badgeCorner {
+  position: absolute;
+  right: -6px;
+  bottom: -2px;
+  display: flex;
+}
+
+.waiting > .badgeCorner {
+  right: calc(50% - 20px - 6px);
+  bottom: calc(4px - 2px);
+}
+
+.add {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.addDisc {
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: transparent;
+  transition: color 120ms ease;
+}
+
+.addDisc circle {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+  transition:
+    fill 120ms ease,
+    stroke 120ms ease;
+}
+
+.addDisc path {
+  stroke: currentColor;
+  stroke-width: 1.52;
+}
+
+.tile:hover .addDisc {
+  color: var(--color-on-primary);
+}
+
+.tile:hover .addDisc circle {
+  fill: var(--color-primary);
+  stroke: var(--color-on-primary);
+}
+
+.tile:hover .add:hover .addDisc circle {
+  fill: var(--color-primary-hover);
+}
+
+.addDisc,
+.addDisc circle {
+  animation: addComes 120ms ease;
+}
+
+@keyframes addComes {
+  from {
+    color: transparent;
+    fill: transparent;
+    stroke: transparent;
+  }
+}
+
+.addOff {
+  cursor: default;
+}
+
+.tile:hover .addOff .addDisc circle,
+.tile:hover .addOff:hover .addDisc circle {
+  fill: var(--color-paused);
+}
+
+.stoppable {
+  position: relative;
+  display: flex;
+}
+
+.status {
+  display: flex;
+  transition: opacity 120ms ease;
+  will-change: opacity;
+}
+
+.stop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  will-change: opacity;
+}
+
+.stop {
+  animation: stopComes 120ms ease;
+}
+
+.engaged .stop {
+  animation: none;
+}
+
+@keyframes stopComes {
+  from {
+    opacity: 0;
+  }
+}
+
+.stopDisc {
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: var(--color-on-danger);
+}
+
+.stopDisc circle {
+  fill: var(--color-danger);
+  stroke: var(--color-on-primary);
+  stroke-width: 2;
+}
+
+.stopDisc path {
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.stop:hover .stopDisc circle {
+  fill: var(--color-danger-hover);
+}
+
+.stoppable:hover .stop {
+  opacity: 1;
+}
+
+.stoppable:hover .status {
+  opacity: 0;
+}
+
+.engaged .stop {
+  opacity: 1;
+}
+
+.engaged .status {
+  opacity: 0;
+  transition: none;
+}
+
+.engaged .stopDisc circle {
+  animation: fromPlus 200ms ease-out backwards;
+}
+
+@keyframes fromPlus {
+  from {
+    fill: var(--color-primary);
+  }
+}
+
+.grid[data-selecting] .stop,
+:global([data-marquee="on"]) .stop {
+  display: none;
+}
+
+.grid[data-selecting] .stoppable:hover .status,
+:global([data-marquee="on"]) .stoppable:hover .status {
+  opacity: 1;
+}
+
+.grid[data-selecting] .add,
+:global([data-marquee="on"]) .add {
+  display: none;
+}
+
+.name {
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  min-height: 2.8em;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.unreadable .iconBox > svg,
+.unreadable .name {
+  opacity: 0.5;
+}

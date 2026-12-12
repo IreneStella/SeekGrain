@@ -1,0 +1,241 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  width: clamp(calc(100% - 1px), var(--window-width, 100%), 100%);
+  height: clamp(calc(100% - 1px), var(--window-height, 100%), 100%);
+  overflow: hidden;
+  border: var(--window-border) solid var(--color-border-strong);
+  border-radius: var(--window-radius);
+  background: var(--color-bg);
+  transition: border-color 360ms ease;
+}
+
+.dimmedWindow {
+  border-color: var(--color-border-strong-dimmed);
+}
+
+.titleArea {
+  position: relative;
+  flex: none;
+  transition:
+    --color-text-muted 360ms ease,
+    --color-text-faint 360ms ease;
+}
+
+/* Not "hidden": the dimming inside must also cover the title bar, or a seam shows at fractional scaling. */
+.screens {
+  --slide-time: 400ms;
+  --slide-curve: cubic-bezier(0.32, 0.72, 0, 1);
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-x: clip;
+}
+
+.pane {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  will-change: transform;
+  transform: translateX(0);
+  --screen-x: 0%;
+  --screen-fade: 1;
+  transition:
+    transform var(--slide-time) var(--slide-curve),
+    opacity 0s,
+    visibility 0s linear 0s;
+}
+
+.pane:focus-visible {
+  outline: none;
+}
+
+.before,
+.after {
+  visibility: hidden;
+  opacity: 0;
+  --screen-fade: 0;
+  transition:
+    transform var(--slide-time) var(--slide-curve),
+    opacity calc(var(--slide-time) * 0.7) cubic-bezier(0.4, 0, 1, 1),
+    visibility 0s linear var(--slide-time);
+}
+
+.before {
+  transform: translateX(-100%);
+  --screen-x: -100%;
+}
+
+.after {
+  transform: translateX(100%);
+  --screen-x: 100%;
+}
+
+.pane.warming {
+  visibility: visible;
+  opacity: 0.001;
+  transform: translateX(0);
+  --screen-x: 0%;
+  pointer-events: none;
+  transition: none;
+}
+
+.fromWidget .pane,
+.fromWidget .before,
+.fromWidget .after {
+  transition: none;
+}
+
+.arrive {
+  animation: arrive 260ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    transition: none;
+  }
+
+  .pane,
+  .before,
+  .after {
+    transform: none;
+    opacity: 1;
+    transition:
+      opacity 150ms linear,
+      visibility 0s linear 0s;
+  }
+
+  .before,
+  .after {
+    opacity: 0;
+    transition:
+      opacity 150ms linear,
+      visibility 0s linear 150ms;
+  }
+}
+
+.totals,
+.legalCorner {
+  transition:
+    opacity 180ms ease-out,
+    visibility 0s,
+    --color-text-faint 360ms ease;
+}
+
+/* The corners are drawn above the search's dimming, which drowns dark text, so in the light theme it darkens. */
+.searchDimmed .totals,
+.searchDimmed .legalCorner {
+  --color-text-faint: var(--color-text-over-dim);
+}
+
+/* The title bar's text and buttons are drawn above the dimming too. */
+.searchDimmed .titleArea {
+  --color-text-muted: var(--color-text-strong-over-dim);
+  --color-text-faint: var(--color-text-over-dim);
+}
+
+.totals {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  bottom: var(--corner-bottom);
+  height: 16px;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-faint);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.totals.cornerAway,
+.legalCorner.cornerAway {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 180ms ease-out,
+    visibility 0s linear 180ms,
+    --color-text-faint 360ms ease;
+}
+
+.legalCorner {
+  position: absolute;
+  z-index: 1;
+  right: 16px;
+  bottom: var(--corner-bottom);
+  height: 16px;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-faint);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.updateHint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 10px;
+}
+
+.divider {
+  width: 1px;
+  height: 11px;
+  background: var(--color-border-strong);
+}
+
+.updateLink {
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary-ink);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 120ms ease;
+}
+
+.updateLink:hover {
+  background: var(--color-hover-bg);
+}
+
+@property --screen-x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --screen-fade {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+/* WebKitGTK stutters starting and ending GPU animations of a whole screen, so there the screens slide on the main
+   thread. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root[data-engine="webkitgtk"]) .pane {
+    opacity: var(--screen-fade);
+    transform: translateX(var(--screen-x));
+    transition-property: --screen-x, --screen-fade, visibility;
+  }
+
+  :global(:root[data-engine="webkitgtk"]) .arrive {
+    animation: none;
+  }
+}

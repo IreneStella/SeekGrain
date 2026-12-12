@@ -1,0 +1,28 @@
+.box {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+/* Keep it on its own layer so WebKit doesn't snap it a pixel sideways when a slide ends. */
+.icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
+
+.icon[data-lane="current"] {
+  transform: translateY(0);
+  transition: transform 380ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.icon[data-lane="gone"] {
+  transform: translateY(-110%);
+  transition: transform 380ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.icon[data-lane="waiting"] {
+  transform: translateY(110%);
+}

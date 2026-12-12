@@ -1,0 +1,56 @@
+.badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+
+.indexed svg {
+  fill: var(--color-primary);
+  stroke: var(--color-badge-disc);
+}
+
+.partly {
+  color: var(--color-primary);
+}
+
+.indexing {
+  color: var(--color-primary);
+}
+
+.indexing svg > * {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: spin 900ms linear infinite;
+}
+
+.paused {
+  color: var(--color-paused);
+}
+
+.lock {
+  color: var(--color-lock);
+}
+
+.lockGrey {
+  color: var(--color-lock-grey);
+}
+
+
+.failed {
+  color: var(--color-danger);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indexing svg > * {
+    animation-duration: 2400ms !important;
+    animation-iteration-count: infinite !important;
+  }
+}

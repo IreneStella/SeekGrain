@@ -1,0 +1,110 @@
+.dialog {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: var(--shadow-dialog);
+}
+
+.dialog:focus-visible {
+  outline: none;
+}
+
+.dialog[open] {
+  --pixel: var(--device-unit, 1px);
+  inset: auto;
+  top: 50%;
+  top: round(nearest, 50%, var(--pixel));
+  left: 50%;
+  left: round(nearest, 50%, var(--pixel));
+  margin: 0;
+  translate: -50% -50%;
+  translate: round(nearest, -50%, var(--pixel)) round(nearest, -50%, var(--pixel));
+  animation: pop 140ms ease-out;
+}
+
+.dialog::backdrop {
+  background: var(--color-overlay);
+  border-radius: var(--window-radius);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+.modeless {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  margin: auto;
+  height: fit-content;
+}
+
+.scrim {
+  position: absolute;
+  inset: -100vh 0 0;
+  z-index: 1;
+  background: var(--color-overlay);
+  opacity: 0;
+  --scrim-fade: 0;
+  pointer-events: none;
+  transition: opacity 360ms ease;
+}
+
+.scrimOpen {
+  opacity: 1;
+  --scrim-fade: 1;
+}
+
+.catcher {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+}
+
+.catcherOpen {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim {
+    transition: none;
+  }
+}
+
+@property --scrim-fade {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --pop {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@keyframes pop-fade {
+  from {
+    --pop: 0;
+  }
+}
+
+/* WebKitGTK stutters starting and ending GPU animations of surfaces this large, so there the backdrop and card fade
+   on the main thread. The card skips its rise, since a transform would move its fixed menus. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root[data-engine="webkitgtk"]) .scrim {
+    opacity: var(--scrim-fade);
+    transition-property: --scrim-fade;
+  }
+
+  :global(:root[data-engine="webkitgtk"]) .dialog[open] {
+    opacity: var(--pop);
+    animation-name: pop-fade;
+  }
+}

@@ -1,0 +1,28 @@
+name: Bug report / 问题反馈 / 不具合
+description: Report unexpected behavior with synthetic examples.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Use synthetic examples.** Treat this issue as public. Do not post vulnerabilities, personal files, paths, queries, indexes, screenshots with private data, credentials or full logs.
+        请用合成示例。请勿提交漏洞、个人文件、路径、索引、凭据、含隐私的截图或完整日志。
+        架空の例を使い、脆弱性、個人情報、ファイル、索引、認証情報、機密を含む画像やログは投稿しないでください。
+        [Security policy · 安全反馈 · セキュリティ方針](https://github.com/IreneStella/SeekGrain/blob/main/SECURITY.md)
+  - type: input
+    id: version
+    attributes:
+      label: "Version, Windows build and edition / 版本、系统与安装方式 / バージョン・環境・配布形式"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce / 复现步骤 / 再現手順"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Expected and actual behavior / 预期与实际结果 / 期待した結果と実際の結果"
+    validations:
+      required: true

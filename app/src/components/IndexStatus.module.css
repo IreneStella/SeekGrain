@@ -1,0 +1,145 @@
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(720px, 100%);
+  height: var(--status-height, 36px);
+}
+
+.slot {
+  pointer-events: none;
+}
+
+.progress,
+.empty {
+  pointer-events: auto;
+  animation: arrive 220ms ease-out backwards;
+}
+
+.progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 6px 10px 6px 14px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.progress:hover {
+  background: var(--color-hover-bg);
+  color: var(--color-text);
+}
+
+.progress {
+  position: relative;
+  isolation: isolate;
+}
+
+.progress::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-border-strong), var(--shadow-field);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--focus-time, 360ms) ease;
+}
+
+.raised {
+  color: var(--color-text);
+}
+
+.raised::before {
+  opacity: 1;
+}
+
+/* Fades in as the field's focus animation runs (see the permanent layers in HomeScreen.module.css). */
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root[data-engine="webkitgtk"]) .progress::before {
+    will-change: opacity;
+  }
+}
+
+.raised:hover::before {
+  background-image: linear-gradient(var(--color-hover-bg), var(--color-hover-bg));
+}
+
+.count {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.figures {
+  display: block;
+  white-space: nowrap;
+}
+
+.chevron {
+  flex: none;
+  color: var(--color-text-faint);
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0px 0px 0px 12px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 1px 3px 5px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary-ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.link:hover {
+  background: var(--color-hover-bg);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.progress.leaving {
+  pointer-events: none;
+  animation: leave 220ms ease-in forwards;
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+
+.storage {
+  flex-wrap: wrap;
+  max-width: 100%;
+  color: var(--color-danger-ink);
+}

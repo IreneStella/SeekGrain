@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SeekGrain",
+  "version": "0.1.0-beta.1",
+  "identifier": "com.seekgrain.desktop",
+  "build": {
+    "beforeDevCommand": "npm run build:runtime && npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build:runtime && npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "title": "寻微",
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI --disable-domain-reliability --disable-sync --no-pings",
+        "width": 1080,
+        "height": 635,
+        "minWidth": 640,
+        "minHeight": 480,
+        "center": true,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "visible": false
+      },
+      {
+        "label": "widget",
+        "title": "寻微搜索",
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI --disable-domain-reliability --disable-sync --no-pings",
+        "width": 992,
+        "height": 600,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "focus": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: thumb: http://thumb.localhost; media-src 'self' blob: media: http://media.localhost; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost thumb: http://thumb.localhost; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'",
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "resources": { "runtime/llama/**/*": "llama/" },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico", "icons/Assets.car"]
+  }
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "name": "cssparser",
+    "version": "0.37.0",
+    "url": "https://static.crates.io/crates/cssparser/cssparser-0.37.0.crate",
+    "sha256": "8c9cdaae01d5ed7882b04d795e7f752f46ff52d2fa3b50a20d28c464510bba98",
+    "modified": false
+  },
+  {
+    "name": "dtoa-short",
+    "version": "0.3.5",
+    "url": "https://static.crates.io/crates/dtoa-short/dtoa-short-0.3.5.crate",
+    "sha256": "cd1511a7b6a56299bd043a9c167a6d2bfb37bf84a6dfceaba651168adfb43c87",
+    "modified": false
+  },
+  {
+    "name": "option-ext",
+    "version": "0.2.0",
+    "url": "https://static.crates.io/crates/option-ext/option-ext-0.2.0.crate",
+    "sha256": "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d",
+    "modified": false
+  },
+  {
+    "name": "selectors",
+    "version": "0.38.0",
+    "url": "https://static.crates.io/crates/selectors/selectors-0.38.0.crate",
+    "sha256": "8adfa1c298912827b8a28b223b3b874357397ae706e6190acd9bf28cee99114d",
+    "modified": false
+  },
+  {
+    "name": "symphonia",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia/symphonia-0.5.5.crate",
+    "sha256": "5773a4c030a19d9bfaa090f49746ff35c75dfddfa700df7a5939d5e076a57039",
+    "modified": false
+  },
+  {
+    "name": "symphonia-bundle-flac",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-bundle-flac/symphonia-bundle-flac-0.5.5.crate",
+    "sha256": "c91565e180aea25d9b80a910c546802526ffd0072d0b8974e3ebe59b686c9976",
+    "modified": false
+  },
+  {
+    "name": "symphonia-bundle-mp3",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-bundle-mp3/symphonia-bundle-mp3-0.5.5.crate",
+    "sha256": "4872dd6bb56bf5eac799e3e957aa1981086c3e613b27e0ac23b176054f7c57ed",
+    "modified": false
+  },
+  {
+    "name": "symphonia-codec-aac",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-codec-aac/symphonia-codec-aac-0.5.5.crate",
+    "sha256": "4c263845aa86881416849c1729a54c7f55164f8b96111dba59de46849e73a790",
+    "modified": false
+  },
+  {
+    "name": "symphonia-codec-adpcm",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-codec-adpcm/symphonia-codec-adpcm-0.5.5.crate",
+    "sha256": "2dddc50e2bbea4cfe027441eece77c46b9f319748605ab8f3443350129ddd07f",
+    "modified": false
+  },
+  {
+    "name": "symphonia-codec-alac",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-codec-alac/symphonia-codec-alac-0.5.5.crate",
+    "sha256": "8413fa754942ac16a73634c9dfd1500ed5c61430956b33728567f667fdd393ab",
+    "modified": false
+  },
+  {
+    "name": "symphonia-codec-pcm",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-codec-pcm/symphonia-codec-pcm-0.5.5.crate",
+    "sha256": "4e89d716c01541ad3ebe7c91ce4c8d38a7cf266a3f7b2f090b108fb0cb031d95",
+    "modified": false
+  },
+  {
+    "name": "symphonia-codec-vorbis",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-codec-vorbis/symphonia-codec-vorbis-0.5.5.crate",
+    "sha256": "f025837c309cd69ffef572750b4a2257b59552c5399a5e49707cc5b1b85d1c73",
+    "modified": false
+  },
+  {
+    "name": "symphonia-core",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-core/symphonia-core-0.5.5.crate",
+    "sha256": "ea00cc4f79b7f6bb7ff87eddc065a1066f3a43fe1875979056672c9ef948c2af",
+    "modified": false
+  },
+  {
+    "name": "symphonia-format-caf",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-format-caf/symphonia-format-caf-0.5.5.crate",
+    "sha256": "b8faf379316b6b6e6bbc274d00e7a592e0d63ff1a7e182ce8ba25e24edd3d096",
+    "modified": false
+  },
+  {
+    "name": "symphonia-format-isomp4",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-format-isomp4/symphonia-format-isomp4-0.5.5.crate",
+    "sha256": "243739585d11f81daf8dac8d9f3d18cc7898f6c09a259675fc364b382c30e0a5",
+    "modified": false
+  },
+  {
+    "name": "symphonia-format-mkv",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-format-mkv/symphonia-format-mkv-0.5.5.crate",
+    "sha256": "122d786d2c43a49beb6f397551b4a050d8229eaa54c7ddf9ee4b98899b8742d0",
+    "modified": false
+  },
+  {
+    "name": "symphonia-format-ogg",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-format-ogg/symphonia-format-ogg-0.5.5.crate",
+    "sha256": "2b4955c67c1ed3aa8ae8428d04ca8397fbef6a19b2b051e73b5da8b1435639cb",
+    "modified": false
+  },
+  {
+    "name": "symphonia-format-riff",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-format-riff/symphonia-format-riff-0.5.5.crate",
+    "sha256": "c2d7c3df0e7d94efb68401d81906eae73c02b40d5ec1a141962c592d0f11a96f",
+    "modified": false
+  },
+  {
+    "name": "symphonia-metadata",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-metadata/symphonia-metadata-0.5.5.crate",
+    "sha256": "36306ff42b9ffe6e5afc99d49e121e0bd62fe79b9db7b9681d48e29fa19e6b16",
+    "modified": false
+  },
+  {
+    "name": "symphonia-utils-xiph",
+    "version": "0.5.5",
+    "url": "https://static.crates.io/crates/symphonia-utils-xiph/symphonia-utils-xiph-0.5.5.crate",
+    "sha256": "ee27c85ab799a338446b68eec77abf42e1a6f1bb490656e121c6e27bfbab9f16",
+    "modified": false
+  }
+]

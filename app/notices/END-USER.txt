@@ -1,0 +1,7 @@
+SeekGrain for Windows | End-user terms
+
+By choosing "I agree", you agree with the distributor of this copy to protect the bundled Microsoft Visual C++ runtime code as follows. Use that code under the complete Microsoft runtime terms below, including their scope of license, restrictions, notices and trade-law provisions. Keep Microsoft's and its suppliers' notices intact. Do not present the application as endorsed by Microsoft or subject Microsoft code to conflicting source-disclosure or modification conditions. Mandatory law, regional rights and the exceptions in the original terms apply.
+
+This agreement covers use of the application package. To redistribute the Microsoft code you need separate applicable distribution rights and an agreement covering that distribution. End-user acceptance gives no such permission. The licensed publisher's own obligations to Microsoft remain with that publisher.
+
+SeekGrain's own source remains available under the MIT license reproduced below. Each third-party component retains its own license and notices. The Microsoft-specific protections apply only to Microsoft code. You can decline and exit without changing your files, folder permissions or index.

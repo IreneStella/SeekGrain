@@ -1,0 +1,13 @@
+.view {
+  position: absolute;
+  inset: 0;
+}
+
+.view:focus-visible {
+  outline: none;
+}
+
+.view[data-off] {
+  visibility: hidden;
+  pointer-events: none;
+}

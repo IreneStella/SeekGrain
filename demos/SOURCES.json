@@ -1,0 +1,181 @@
+{
+  "materials": [
+    {
+      "file": "IMG_0401.jpg",
+      "sha256": "686042c96031e287be2d8e91d8615bd62d2652dc145eca2db5d60e07970c24a7",
+      "bytes": 157368,
+      "origin": {
+        "title": "File:Running (173983295).jpeg",
+        "page": "https://commons.wikimedia.org/wiki/File:Running_(173983295).jpeg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Running_%28173983295%29.jpeg/1280px-Running_%28173983295%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC0",
+        "artist_html": "<div class=\"fn value\">\n<a rel=\"nofollow\" class=\"external text\" href=\"https://500px.com/sandetena\">San Dta</a></div>",
+        "stem": "dog_beach",
+        "sha256": "686042c96031e287be2d8e91d8615bd62d2652dc145eca2db5d60e07970c24a7",
+        "bytes": 157368
+      }
+    },
+    {
+      "file": "IMG_0402.jpg",
+      "sha256": "e1c0586febac64e69bb657f5d6a5dc1e592288c6dc9642f0a0225e0bbbf3714e",
+      "bytes": 371964,
+      "origin": {
+        "title": "File:Moraine Lake 17092005.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/1280px-Moraine_Lake_17092005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "artist_html": "<a href=\"//commons.wikimedia.org/wiki/User:Gorgo\" title=\"User:Gorgo\">Gorgo</a>",
+        "stem": "mountain_lake",
+        "sha256": "e1c0586febac64e69bb657f5d6a5dc1e592288c6dc9642f0a0225e0bbbf3714e",
+        "bytes": 371964
+      }
+    },
+    {
+      "file": "IMG_0403.jpg",
+      "sha256": "0ffdb9674f45904c38084ae06836009b11ad3c210f78553947d96b4cd130ef6e",
+      "bytes": 300752,
+      "origin": {
+        "title": "File:Sunflower field at sunset.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunflower_field_at_sunset.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Sunflower_field_at_sunset.jpg/1280px-Sunflower_field_at_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC0",
+        "artist_html": "Summer Stock",
+        "stem": "sunflower_field",
+        "sha256": "0ffdb9674f45904c38084ae06836009b11ad3c210f78553947d96b4cd130ef6e",
+        "bytes": 300752
+      }
+    },
+    {
+      "file": "IMG_0404.jpg",
+      "sha256": "f4a67947078afbca4af72263876e76c10e8daa63eb0280c0d15e62f6a1d3da84",
+      "bytes": 363340,
+      "origin": {
+        "title": "File:African bush elephant (Loxodonta africana), Masai Mara.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:African_bush_elephant_(Loxodonta_africana),_Masai_Mara.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/African_bush_elephant_%28Loxodonta_africana%29%2C_Masai_Mara.jpg/1280px-African_bush_elephant_%28Loxodonta_africana%29%2C_Masai_Mara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC0",
+        "artist_html": "<a href=\"//commons.wikimedia.org/wiki/User:Hobbyfotowiki\" title=\"User:Hobbyfotowiki\">Hobbyfotowiki</a>",
+        "stem": "elephant",
+        "sha256": "f4a67947078afbca4af72263876e76c10e8daa63eb0280c0d15e62f6a1d3da84",
+        "bytes": 363340
+      }
+    },
+    {
+      "file": "IMG_0405.jpg",
+      "sha256": "337726d08bfae95aaab61fa0646b4b1011e4414cd5a1f236b6082db6c25589e3",
+      "bytes": 232853,
+      "origin": {
+        "title": "File:Chess game Staunton No. 6 perfil view 8.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Chess_game_Staunton_No._6_perfil_view_8.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Chess_game_Staunton_No._6_perfil_view_8.jpg/1280px-Chess_game_Staunton_No._6_perfil_view_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC0",
+        "artist_html": "<bdi>Wilfredo Rodríguez (Wilfredor)</bdi>",
+        "stem": "chess_board",
+        "sha256": "337726d08bfae95aaab61fa0646b4b1011e4414cd5a1f236b6082db6c25589e3",
+        "bytes": 232853
+      }
+    },
+    {
+      "file": "IMG_0406.jpg",
+      "sha256": "4c7470ce52b84103e3b9851cd3928c2ffaccde9f6357ca99476c45e109b071ce",
+      "bytes": 372404,
+      "origin": {
+        "title": "File:Red sports coupe car.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Red_sports_coupe_car.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Red_sports_coupe_car.jpg/1280px-Red_sports_coupe_car.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "artist_html": "Leon Brooks",
+        "stem": "red_car",
+        "sha256": "4c7470ce52b84103e3b9851cd3928c2ffaccde9f6357ca99476c45e109b071ce",
+        "bytes": 372404
+      }
+    },
+    {
+      "file": "recording_01.m4a",
+      "sha256": "83e2f68712e3ea51d7f0f5a59571ad2f26fcafaf6478026962f8262ef9a5a32c",
+      "bytes": 1670497,
+      "origin": "made here: Wikimedia Commons File:JFK Establishment of the Peace Corps.ogg (public domain, Miller Center of Public Affairs), first 45 s; Wikimedia Commons File:Armstrong Small Step.ogg (public domain, Neil Armstrong/NASA), first 24 s; Wikimedia Commons File:Booker T. Washington, Speech, 1895.ogg (public domain, Booker T. Washington), first 60 s; Wikimedia Commons File:Kennedy Welcoming Sukarno 1961.ogg (public domain, Department of Defense. Department of the Army. Office of the Chief Signal Officer. White House Army Signal Agency. (05/01/1954 - 1962)), first 45 s; 1.5 s apart"
+    },
+    {
+      "file": "VID_0210.mp4",
+      "sha256": "70acaae52916013fabc55a391112cbb253de3b5b1950011289c6bfb8ab4d216e",
+      "bytes": 5574988,
+      "origin": "Peter Cooper Jr., Snow falling in Charlton MA 2025-12-14.webm, Wikimedia Commons, CC0. Transcoded to H.264 MP4, 15.04 seconds.",
+      "measuredDurationSeconds": 15.04
+    },
+    {
+      "file": "Coastal weekend.pdf",
+      "sha256": "4af0e4ff319ccee1a43985066efdc90756f1baae3bf2dfe44597eb591d64ddb2",
+      "bytes": 3219,
+      "origin": "Original synthetic text/layout; MIT. CJK: embedded Noto Sans SC/JP Regular subsets under OFL-1.1; font source and notice retained.",
+      "pages": 3,
+      "extractedText": [
+        "SEEKGRAIN / DEMO\nA weekend by the sea\nA little time outdoors\nA short walk, a camera, and room to slow down.\nThis is an imaginary itinerary made for the SeekGrain demo.\nDEMO / en\n1 / 3\n",
+        "SEEKGRAIN / DEMO\nA weekend by the sea\nThe meeting point\nMeet at the lighthouse at 09:30.\nTake the coastal path to the beach.\nBring a camera and water. Leave the afternoon open.\nDEMO / en\n2 / 3\n",
+        "SEEKGRAIN / DEMO\nA weekend by the sea\nBefore we leave\nCheck the weather and charge the camera.\nPack comfortable shoes and a light jacket.\nDEMO / en\n3 / 3\n"
+      ]
+    },
+    {
+      "file": "海边周末.pdf",
+      "sha256": "7c1df6b874edac043bda988f7cd1eec6cec422be2b8cbb0c91189b68cd44a52d",
+      "bytes": 25794,
+      "origin": "Original synthetic text/layout; MIT. CJK: embedded Noto Sans SC/JP Regular subsets under OFL-1.1; font source and notice retained.",
+      "pages": 3,
+      "extractedText": [
+        "SEEKGRAIN / DEMO\n在海边，过一个周末\n出发之前\n带上相机，去海边慢慢走一走。\n这是一份专为寻微演示制作的虚构行程。\nDEMO / zh-CN\n1 / 3\n",
+        "SEEKGRAIN / DEMO\n在海边，过一个周末\n集合与路线\n上午九点半，在灯塔集合。\n沿海岸步道走到沙滩。\n带上饮水和相机，把下午留给散步。\nDEMO / zh-CN\n2 / 3\n",
+        "SEEKGRAIN / DEMO\n在海边，过一个周末\n行前准备\n查看天气，给相机充电。\n准备轻便的鞋和一件外套。\nDEMO / zh-CN\n3 / 3\n"
+      ]
+    },
+    {
+      "file": "海辺の週末.pdf",
+      "sha256": "b4f6cc17646c73135ed72e83ba2760c7d8270c5b571a9924bf123fd0046359a8",
+      "bytes": 27060,
+      "origin": "Original synthetic text/layout; MIT. CJK: embedded Noto Sans SC/JP Regular subsets under OFL-1.1; font source and notice retained.",
+      "pages": 3,
+      "extractedText": [
+        "SEEKGRAIN / DEMO\n海辺で過ごす週末\n出かける前に\nカメラを持って、海辺をゆっくり歩く。\n尋微のデモ用に作成した架空の旅のしおりです。\nDEMO / ja\n1 / 3\n",
+        "SEEKGRAIN / DEMO\n海辺で過ごす週末\n待ち合わせと散歩道\n午前九時半に灯台で集合。\n海沿いの道を通って砂浜へ。\n水とカメラを持って、午後は自由に散歩。\nDEMO / ja\n2 / 3\n",
+        "SEEKGRAIN / DEMO\n海辺で過ごす週末\n持ち物\n天気を確認して、カメラを充電する。\n歩きやすい靴と薄手の上着を用意する。\nDEMO / ja\n3 / 3\n"
+      ]
+    },
+    {
+      "file": "Beach notes.txt",
+      "sha256": "c5c4a0baf04cc9402dc23765338ee28df217f539a46fc693e518bd23cfb05648",
+      "bytes": 109,
+      "origin": "Original synthetic demo text; MIT"
+    },
+    {
+      "file": "海边笔记.txt",
+      "sha256": "4cefcab3d275f22e6bc2793c7e9c8cad16abd30cd70cc3aa714a819111d69f65",
+      "bytes": 113,
+      "origin": "Original synthetic demo text; MIT"
+    },
+    {
+      "file": "海辺のメモ.txt",
+      "sha256": "3960347c9590e01475431131da22e45d8ed1b5fb9948b5cb41b9a06fe1e1cf72",
+      "bytes": 113,
+      "origin": "Original synthetic demo text; MIT"
+    }
+  ],
+  "fonts": [
+    {
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf",
+      "version": "Version 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "sourceSha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f",
+      "embeddedFontSha256": "5d93187a22a7e5b47614a3dca8152afe9e38c8e4ec61fb5f0e7bd2adff8226cd",
+      "license": "OFL-1.1",
+      "change": "Static instance at wght=400 for PDF/font-renderer compatibility; subset embedded by ReportLab",
+      "reservedName": "Source; no derivative primary font named Source"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+      "version": "Version 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "sourceSha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "embeddedFontSha256": "aa6c79a66052f971222808e2b796e71ae205a09130cccbfcc86658eb37db8868",
+      "license": "OFL-1.1",
+      "change": "Static instance at wght=400 for PDF/font-renderer compatibility; subset embedded by ReportLab",
+      "reservedName": "Source; no derivative primary font named Source"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 16px;
+  padding: 16px 20px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.head > button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+
+.folder {
+  min-width: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.folder:first-child {
+  border-top: 0;
+}
+
+.folder > .row {
+  border-top: 0;
+}
+
+.within {
+  padding: 2px 0 2px 34px;
+  border-top: 0;
+}
+
+.within .detail {
+  font-size: 12px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.excluded .detail {
+  font-size: 13px;
+}
+
+.buttons {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  opacity: 0.75;
+  transition: opacity 120ms ease;
+}
+
+.row:hover .buttons,
+.row:focus-within .buttons {
+  opacity: 1;
+}
+
+
+.noticeBox {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: -10px;
+  opacity: 0;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 180ms ease;
+}
+
+.noticeOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.noticeInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 10px;
+}
+
+.said {
+  flex: 1;
+  min-width: 0;
+}
+
+.noticeClose {
+  flex: none;
+  margin: -4px -6px 0 0;
+}
+
+.line {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  animation: said-in 220ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+.refused {
+  color: var(--color-danger-ink);
+}
+
+@keyframes said-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    animation: none;
+  }
+
+  .noticeBox {
+    transition: none;
+  }
+}

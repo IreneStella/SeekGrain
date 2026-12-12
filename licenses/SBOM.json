@@ -1,0 +1,3885 @@
+{
+  "format": "SeekGrain lightweight SBOM v1",
+  "platform": "windows-x64",
+  "version": "0.1.0-beta.1",
+  "components": [
+    {
+      "name": "Mesa",
+      "license": "MIT"
+    },
+    {
+      "name": "DigUp",
+      "by": "Abdur Rahim",
+      "license": "MIT",
+      "note": "The list of sensitive files never read, the shot detection by average hash, the check that the graphics card agrees with the processor, holding searches while an input method composes, and opening a found PDF at its page or a recording at its moment in a reader or player that can be told where are adapted from DigUp. The design of the indexed-folders list (adding several folders, removing one after a confirmation, the folders left out), the default search shortcut, Ctrl+Shift+Space, the indexing state and pause in the tray menu, choosing what a click on the tray icon opens, Space to preview and Ctrl+Enter to show in the folder, and the search window keeping its last search, selected, follow DigUp.",
+      "url": "https://github.com/ARahim3/DigUp"
+    },
+    {
+      "name": "DigUp-RS",
+      "by": "Abdur Rahim",
+      "license": "MIT",
+      "note": "Telling GB18030, Big5 and Shift_JIS text apart and indexing only between set hours of the day are adapted from DigUp-RS. The design of recording the search shortcut (saying at once why keys are refused, keeping the shortcut in use when the new one is refused) and the list of keys in the search window follow DigUp-RS.",
+      "url": "https://github.com/Ocean572/DigUp-RS"
+    },
+    {
+      "name": "DigUpPlus",
+      "by": "Abdur Rahim; fork by Sucotasch",
+      "license": "MIT",
+      "note": "Telling how long a search has been waiting while the model loads follows the design of DigUpPlus.",
+      "url": "https://github.com/Sucotasch/DigUpPlus"
+    },
+    {
+      "name": "EmbeddingGemma 2",
+      "by": "Google DeepMind",
+      "license": "Apache-2.0",
+      "note": "ggml-org supplies the Q8_0 and BF16 GGUF files. Mesa also provides a zstd-compressed copy of Q8_0.",
+      "url": "https://huggingface.co/google/embeddinggemma-2"
+    },
+    {
+      "name": "PP-OCRv6 tiny",
+      "by": "PaddlePaddle Authors; converted to ONNX by RapidOCR",
+      "license": "Apache-2.0",
+      "note": "The detector and recognizer that read the text in pictures, rewritten to run on the graphics card and compressed for Mesa.",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR"
+    },
+    {
+      "name": "Text line filter (mesa_line_filter.onnx)",
+      "by": "Biant Shkololli (Mesa)",
+      "license": "Apache-2.0",
+      "note": "Made for Mesa; it sorts out the lines the recognizer reads. Its author states it is Apache 2.0.",
+      "url": "https://huggingface.co/biantsh/mesa-models"
+    },
+    {
+      "name": "Unicode Han Database (Unihan) 18.0.0",
+      "by": "Unicode, Inc.",
+      "license": "Unicode-3.0",
+      "note": "The common Chinese characters used to tell GB18030 and Big5 text apart are taken from it (kGradeLevel and kSimplifiedVariant).",
+      "url": "https://www.unicode.org/charts/unihan.html"
+    },
+    {
+      "name": "DejaVu Sans PDF fallback fonts",
+      "version": "bundled by pdf_oxide 0.3.78",
+      "by": "Bitstream, Inc.; DejaVu contributors",
+      "license": "Bitstream Vera font license; DejaVu changes are public domain",
+      "note": "Unmodified font assets embedded by the PDF dependency. Their separate license is retained; the application MIT license does not relicense fonts.",
+      "url": "https://crates.io/crates/pdf_oxide/0.3.78"
+    },
+    {
+      "name": "llama.cpp",
+      "version": "b12024",
+      "by": "The ggml authors",
+      "license": "MIT",
+      "note": "Runs the embedding model.",
+      "url": "https://github.com/ggml-org/llama.cpp/tree/ddf48f85c933c1f438212a02eb21e7b001d2d37d"
+    },
+    {
+      "name": "ONNX Runtime",
+      "version": "v1.31.0",
+      "by": "Microsoft Corporation",
+      "license": "MIT",
+      "note": "Runs the models that read the text in pictures. Its notices include those of Dawn, which runs it on the graphics card.",
+      "url": "https://github.com/microsoft/onnxruntime/tree/402979ac1bef89dcd55add41eaa7277c407599eb"
+    },
+    {
+      "name": "DirectX Shader Compiler",
+      "by": "Microsoft Corporation",
+      "license": "NCSA",
+      "note": "Compiles Dawn's shaders for Direct3D 12 (dxcompiler.dll), as Dawn v20260916.214021 pins it.",
+      "url": "https://github.com/microsoft/DirectXShaderCompiler/tree/397ffb2264b4650c97b2418ec9a0f07228719317"
+    },
+    {
+      "name": "@fontsource-variable/inter",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "url": "https://www.npmjs.com/package/@fontsource-variable/inter/v/5.3.0"
+    },
+    {
+      "name": "@tauri-apps/api",
+      "version": "2.12.4",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://www.npmjs.com/package/@tauri-apps/api/v/2.12.4"
+    },
+    {
+      "name": "@tauri-apps/plugin-dialog",
+      "version": "2.8.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://www.npmjs.com/package/@tauri-apps/plugin-dialog/v/2.8.4"
+    },
+    {
+      "name": "lucide-react",
+      "version": "1.66.0",
+      "license": "ISC",
+      "url": "https://www.npmjs.com/package/lucide-react/v/1.66.0"
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "license": "MIT",
+      "url": "https://www.npmjs.com/package/react/v/19.3.1"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "license": "MIT",
+      "url": "https://www.npmjs.com/package/react-dom/v/19.3.1"
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "license": "MIT",
+      "url": "https://www.npmjs.com/package/scheduler/v/0.28.0"
+    },
+    {
+      "name": "ab_glyph_rasterizer",
+      "version": "0.1.10",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/ab_glyph_rasterizer/0.1.10"
+    },
+    {
+      "name": "adler2",
+      "version": "2.0.1",
+      "license": "0BSD OR MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/adler2/2.0.1"
+    },
+    {
+      "name": "aes",
+      "version": "0.8.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/aes/0.8.4"
+    },
+    {
+      "name": "aes",
+      "version": "0.9.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/aes/0.9.4"
+    },
+    {
+      "name": "ahash",
+      "version": "0.8.12",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ahash/0.8.12"
+    },
+    {
+      "name": "aho-corasick",
+      "version": "1.1.5",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/aho-corasick/1.1.5"
+    },
+    {
+      "name": "aligned",
+      "version": "0.4.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/aligned/0.4.3"
+    },
+    {
+      "name": "aligned-vec",
+      "version": "0.6.4",
+      "license": "MIT",
+      "url": "https://crates.io/crates/aligned-vec/0.6.4"
+    },
+    {
+      "name": "alloc-no-stdlib",
+      "version": "2.0.4, 3.0.0",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/alloc-no-stdlib/2.0.4"
+    },
+    {
+      "name": "alloc-stdlib",
+      "version": "0.2.4, 0.3.0",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/alloc-stdlib/0.2.4"
+    },
+    {
+      "name": "anstream",
+      "version": "1.0.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/anstream/1.0.0"
+    },
+    {
+      "name": "anstyle",
+      "version": "1.0.14",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/anstyle/1.0.14"
+    },
+    {
+      "name": "anstyle-parse",
+      "version": "1.0.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/anstyle-parse/1.0.0"
+    },
+    {
+      "name": "anstyle-query",
+      "version": "1.1.5",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/anstyle-query/1.1.5"
+    },
+    {
+      "name": "anstyle-wincon",
+      "version": "3.0.11",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/anstyle-wincon/3.0.11"
+    },
+    {
+      "name": "anyhow",
+      "version": "1.0.104",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/anyhow/1.0.104"
+    },
+    {
+      "name": "approx",
+      "version": "0.5.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/approx/0.5.1"
+    },
+    {
+      "name": "arrayref",
+      "version": "0.3.9",
+      "license": "BSD-2-Clause",
+      "url": "https://crates.io/crates/arrayref/0.3.9"
+    },
+    {
+      "name": "arrayvec",
+      "version": "0.7.8",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/arrayvec/0.7.8"
+    },
+    {
+      "name": "as-slice",
+      "version": "0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/as-slice/0.2.1"
+    },
+    {
+      "name": "ash",
+      "version": "0.38.0+1.3.281",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ash/0.38.0+1.3.281"
+    },
+    {
+      "name": "atoi_simd",
+      "version": "0.18.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/atoi_simd/0.18.1"
+    },
+    {
+      "name": "atomic-waker",
+      "version": "1.1.2",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/atomic-waker/1.1.2"
+    },
+    {
+      "name": "auto-launch",
+      "version": "0.6.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/auto-launch/0.6.0"
+    },
+    {
+      "name": "av-scenechange",
+      "version": "0.14.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/av-scenechange/0.14.1"
+    },
+    {
+      "name": "av1-grain",
+      "version": "0.2.5",
+      "license": "BSD-2-Clause",
+      "url": "https://crates.io/crates/av1-grain/0.2.5"
+    },
+    {
+      "name": "avif-serialize",
+      "version": "0.8.9",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/avif-serialize/0.8.9"
+    },
+    {
+      "name": "az",
+      "version": "1.3.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/az/1.3.0"
+    },
+    {
+      "name": "base64",
+      "version": "0.22.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/base64/0.22.1"
+    },
+    {
+      "name": "base64",
+      "version": "0.23.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/base64/0.23.1"
+    },
+    {
+      "name": "base64ct",
+      "version": "1.8.3",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/base64ct/1.8.3"
+    },
+    {
+      "name": "biblatex",
+      "version": "0.12.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/biblatex/0.12.0"
+    },
+    {
+      "name": "bincode",
+      "version": "1.3.3",
+      "license": "MIT",
+      "url": "https://crates.io/crates/bincode/1.3.3"
+    },
+    {
+      "name": "bit_field",
+      "version": "0.10.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/bit_field/0.10.4"
+    },
+    {
+      "name": "bit-set",
+      "version": "0.8.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/bit-set/0.8.0"
+    },
+    {
+      "name": "bit-vec",
+      "version": "0.8.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/bit-vec/0.8.0"
+    },
+    {
+      "name": "bitflags",
+      "version": "1.3.2, 2.13.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/bitflags/1.3.2"
+    },
+    {
+      "name": "bitstream-io",
+      "version": "4.10.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/bitstream-io/4.10.0"
+    },
+    {
+      "name": "block-buffer",
+      "version": "0.10.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/block-buffer/0.10.4"
+    },
+    {
+      "name": "block-buffer",
+      "version": "0.12.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/block-buffer/0.12.1"
+    },
+    {
+      "name": "block-padding",
+      "version": "0.3.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/block-padding/0.3.3"
+    },
+    {
+      "name": "block-padding",
+      "version": "0.4.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/block-padding/0.4.2"
+    },
+    {
+      "name": "brotli",
+      "version": "8.0.4, 9.1.1",
+      "license": "BSD-3-Clause AND MIT",
+      "url": "https://crates.io/crates/brotli/8.0.4"
+    },
+    {
+      "name": "brotli-decompressor",
+      "version": "5.0.3, 6.2.0",
+      "license": "BSD-3-Clause OR MIT",
+      "url": "https://crates.io/crates/brotli-decompressor/5.0.3"
+    },
+    {
+      "name": "bs58",
+      "version": "0.5.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/bs58/0.5.1"
+    },
+    {
+      "name": "bstr",
+      "version": "1.13.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/bstr/1.13.1"
+    },
+    {
+      "name": "bumpalo",
+      "version": "3.20.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/bumpalo/3.20.3"
+    },
+    {
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/bytemuck/1.25.2"
+    },
+    {
+      "name": "byteorder",
+      "version": "1.5.0",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/byteorder/1.5.0"
+    },
+    {
+      "name": "byteorder-lite",
+      "version": "0.1.0",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/byteorder-lite/0.1.0"
+    },
+    {
+      "name": "bytes",
+      "version": "1.12.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/bytes/1.12.1"
+    },
+    {
+      "name": "camino",
+      "version": "1.2.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/camino/1.2.6"
+    },
+    {
+      "name": "cargo_metadata",
+      "version": "0.19.2",
+      "license": "MIT",
+      "url": "https://crates.io/crates/cargo_metadata/0.19.2"
+    },
+    {
+      "name": "cargo-platform",
+      "version": "0.1.9",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/cargo-platform/0.1.9"
+    },
+    {
+      "name": "cbc",
+      "version": "0.1.2, 0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/cbc/0.1.2"
+    },
+    {
+      "name": "cfb",
+      "version": "0.10.0, 0.14.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/cfb/0.10.0"
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.5",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/cfg-if/1.0.5"
+    },
+    {
+      "name": "charset",
+      "version": "0.1.5",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/charset/0.1.5"
+    },
+    {
+      "name": "chinese-number",
+      "version": "0.7.8",
+      "license": "MIT",
+      "url": "https://crates.io/crates/chinese-number/0.7.8"
+    },
+    {
+      "name": "chinese-variant",
+      "version": "1.1.6",
+      "license": "MIT",
+      "url": "https://crates.io/crates/chinese-variant/1.1.6"
+    },
+    {
+      "name": "chrono",
+      "version": "0.4.45",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/chrono/0.4.45"
+    },
+    {
+      "name": "ciborium",
+      "version": "0.2.2",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/ciborium/0.2.2"
+    },
+    {
+      "name": "ciborium-io",
+      "version": "0.2.2",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/ciborium-io/0.2.2"
+    },
+    {
+      "name": "ciborium-ll",
+      "version": "0.2.2",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/ciborium-ll/0.2.2"
+    },
+    {
+      "name": "cipher",
+      "version": "0.4.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/cipher/0.4.4"
+    },
+    {
+      "name": "cipher",
+      "version": "0.5.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/cipher/0.5.2"
+    },
+    {
+      "name": "citationberg",
+      "version": "0.7.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/citationberg/0.7.0"
+    },
+    {
+      "name": "cobs",
+      "version": "0.3.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/cobs/0.3.0"
+    },
+    {
+      "name": "codex",
+      "version": "0.3.0",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/codex/0.3.0"
+    },
+    {
+      "name": "color",
+      "version": "0.3.3",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/color/0.3.3"
+    },
+    {
+      "name": "color_quant",
+      "version": "1.1.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/color_quant/1.1.0"
+    },
+    {
+      "name": "colorchoice",
+      "version": "1.0.5",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/colorchoice/1.0.5"
+    },
+    {
+      "name": "comemo",
+      "version": "0.5.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/comemo/0.5.1"
+    },
+    {
+      "name": "const-oid",
+      "version": "0.10.2",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/const-oid/0.10.2"
+    },
+    {
+      "name": "constant_time_eq",
+      "version": "0.6.1",
+      "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+      "url": "https://crates.io/crates/constant_time_eq/0.6.1"
+    },
+    {
+      "name": "cookie",
+      "version": "0.18.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/cookie/0.18.2"
+    },
+    {
+      "name": "core_detect",
+      "version": "1.0.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/core_detect/1.0.0"
+    },
+    {
+      "name": "core_maths",
+      "version": "0.1.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/core_maths/0.1.1"
+    },
+    {
+      "name": "cpubits",
+      "version": "0.1.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/cpubits/0.1.1"
+    },
+    {
+      "name": "cpufeatures",
+      "version": "0.2.17",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/cpufeatures/0.2.17"
+    },
+    {
+      "name": "cpufeatures",
+      "version": "0.3.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/cpufeatures/0.3.1"
+    },
+    {
+      "name": "crc32fast",
+      "version": "1.5.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/crc32fast/1.5.3"
+    },
+    {
+      "name": "crossbeam-channel",
+      "version": "0.5.17",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/crossbeam-channel/0.5.17"
+    },
+    {
+      "name": "crossbeam-deque",
+      "version": "0.8.8",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/crossbeam-deque/0.8.8"
+    },
+    {
+      "name": "crossbeam-epoch",
+      "version": "0.9.21",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/crossbeam-epoch/0.9.21"
+    },
+    {
+      "name": "crossbeam-utils",
+      "version": "0.8.23",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/crossbeam-utils/0.8.23"
+    },
+    {
+      "name": "crypto-common",
+      "version": "0.1.7",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/crypto-common/0.1.7"
+    },
+    {
+      "name": "crypto-common",
+      "version": "0.2.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/crypto-common/0.2.2"
+    },
+    {
+      "name": "cssparser",
+      "version": "0.37.0",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/cssparser/0.37.0"
+    },
+    {
+      "name": "csv",
+      "version": "1.4.0",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/csv/1.4.0"
+    },
+    {
+      "name": "csv-core",
+      "version": "0.1.13",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/csv-core/0.1.13"
+    },
+    {
+      "name": "ctor",
+      "version": "1.0.13",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/ctor/1.0.13"
+    },
+    {
+      "name": "data-encoding",
+      "version": "2.11.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/data-encoding/2.11.1"
+    },
+    {
+      "name": "data-url",
+      "version": "0.3.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/data-url/0.3.2"
+    },
+    {
+      "name": "debug_unsafe",
+      "version": "0.1.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/debug_unsafe/0.1.4"
+    },
+    {
+      "name": "defmt",
+      "version": "1.2.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/defmt/1.2.0"
+    },
+    {
+      "name": "der",
+      "version": "0.8.3",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/der/0.8.3"
+    },
+    {
+      "name": "deranged",
+      "version": "0.5.9",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/deranged/0.5.9"
+    },
+    {
+      "name": "derive_more",
+      "version": "2.1.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/derive_more/2.1.1"
+    },
+    {
+      "name": "digest",
+      "version": "0.10.7",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/digest/0.10.7"
+    },
+    {
+      "name": "digest",
+      "version": "0.11.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/digest/0.11.3"
+    },
+    {
+      "name": "dirs",
+      "version": "6.0.0, 7.0.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/dirs/6.0.0"
+    },
+    {
+      "name": "dirs-sys",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/dirs-sys/0.5.0"
+    },
+    {
+      "name": "doc-comment",
+      "version": "0.3.4",
+      "license": "MIT",
+      "url": "https://crates.io/crates/doc-comment/0.3.4"
+    },
+    {
+      "name": "docxide-pdf",
+      "version": "0.21.0",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/docxide-pdf/0.21.0"
+    },
+    {
+      "name": "dom_query",
+      "version": "0.28.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/dom_query/0.28.0"
+    },
+    {
+      "name": "dpi",
+      "version": "0.1.2",
+      "license": "Apache-2.0 AND MIT",
+      "url": "https://crates.io/crates/dpi/0.1.2"
+    },
+    {
+      "name": "dtoa",
+      "version": "1.0.11",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/dtoa/1.0.11"
+    },
+    {
+      "name": "dtoa-short",
+      "version": "0.3.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/dtoa-short/0.3.5"
+    },
+    {
+      "name": "dunce",
+      "version": "1.0.5",
+      "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+      "url": "https://crates.io/crates/dunce/1.0.5"
+    },
+    {
+      "name": "dyn-clone",
+      "version": "1.0.20",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/dyn-clone/1.0.20"
+    },
+    {
+      "name": "ecow",
+      "version": "0.2.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ecow/0.2.6"
+    },
+    {
+      "name": "either",
+      "version": "1.19.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/either/1.19.0"
+    },
+    {
+      "name": "encoding_rs",
+      "version": "0.8.44",
+      "license": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+      "url": "https://crates.io/crates/encoding_rs/0.8.44"
+    },
+    {
+      "name": "enum-ordinalize",
+      "version": "4.4.2",
+      "license": "MIT",
+      "url": "https://crates.io/crates/enum-ordinalize/4.4.2"
+    },
+    {
+      "name": "env_filter",
+      "version": "2.0.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/env_filter/2.0.0"
+    },
+    {
+      "name": "env_logger",
+      "version": "0.11.11",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/env_logger/0.11.11"
+    },
+    {
+      "name": "equator",
+      "version": "0.4.2",
+      "license": "MIT",
+      "url": "https://crates.io/crates/equator/0.4.2"
+    },
+    {
+      "name": "equivalent",
+      "version": "1.0.3",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/equivalent/1.0.3"
+    },
+    {
+      "name": "erased-serde",
+      "version": "0.4.11",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/erased-serde/0.4.11"
+    },
+    {
+      "name": "euclid",
+      "version": "0.22.14",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/euclid/0.22.14"
+    },
+    {
+      "name": "exr",
+      "version": "1.74.3",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/exr/1.74.3"
+    },
+    {
+      "name": "extended",
+      "version": "0.1.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/extended/0.1.0"
+    },
+    {
+      "name": "fallible-iterator",
+      "version": "0.3.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/fallible-iterator/0.3.0"
+    },
+    {
+      "name": "fallible-streaming-iterator",
+      "version": "0.1.9",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/fallible-streaming-iterator/0.1.9"
+    },
+    {
+      "name": "fancy-regex",
+      "version": "0.14.0, 0.16.2",
+      "license": "MIT",
+      "url": "https://crates.io/crates/fancy-regex/0.14.0"
+    },
+    {
+      "name": "fast_image_resize",
+      "version": "5.5.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/fast_image_resize/5.5.0"
+    },
+    {
+      "name": "fast-float2",
+      "version": "0.2.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/fast-float2/0.2.4"
+    },
+    {
+      "name": "fastrand",
+      "version": "2.5.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/fastrand/2.5.0"
+    },
+    {
+      "name": "fax",
+      "version": "0.2.7, 0.3.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/fax/0.2.7"
+    },
+    {
+      "name": "fdeflate",
+      "version": "0.3.7",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/fdeflate/0.3.7"
+    },
+    {
+      "name": "fearless_simd",
+      "version": "0.4.1, 0.7.0, 1.2.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/fearless_simd/0.4.1"
+    },
+    {
+      "name": "flate2",
+      "version": "1.1.10",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/flate2/1.1.10"
+    },
+    {
+      "name": "float-cmp",
+      "version": "0.9.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/float-cmp/0.9.0"
+    },
+    {
+      "name": "fnv",
+      "version": "1.0.7",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/fnv/1.0.7"
+    },
+    {
+      "name": "foldhash",
+      "version": "0.2.0",
+      "license": "Zlib",
+      "url": "https://crates.io/crates/foldhash/0.2.0"
+    },
+    {
+      "name": "font-types",
+      "version": "0.11.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/font-types/0.11.3"
+    },
+    {
+      "name": "font-types",
+      "version": "0.12.7",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/font-types/0.12.7"
+    },
+    {
+      "name": "fontdb",
+      "version": "0.23.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/fontdb/0.23.0"
+    },
+    {
+      "name": "form_urlencoded",
+      "version": "1.2.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/form_urlencoded/1.2.3"
+    },
+    {
+      "name": "futures-channel",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/futures-channel/0.3.34"
+    },
+    {
+      "name": "futures-core",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/futures-core/0.3.34"
+    },
+    {
+      "name": "futures-io",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/futures-io/0.3.34"
+    },
+    {
+      "name": "futures-sink",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/futures-sink/0.3.34"
+    },
+    {
+      "name": "futures-task",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/futures-task/0.3.34"
+    },
+    {
+      "name": "futures-util",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/futures-util/0.3.34"
+    },
+    {
+      "name": "generic-array",
+      "version": "0.14.7",
+      "license": "MIT",
+      "url": "https://crates.io/crates/generic-array/0.14.7"
+    },
+    {
+      "name": "getrandom",
+      "version": "0.2.17",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/getrandom/0.2.17"
+    },
+    {
+      "name": "getrandom",
+      "version": "0.3.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/getrandom/0.3.4"
+    },
+    {
+      "name": "getrandom",
+      "version": "0.4.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/getrandom/0.4.3"
+    },
+    {
+      "name": "gif",
+      "version": "0.14.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/gif/0.14.2"
+    },
+    {
+      "name": "glidesort",
+      "version": "0.1.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/glidesort/0.1.2"
+    },
+    {
+      "name": "glifo",
+      "version": "0.1.1, 0.4.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/glifo/0.1.1"
+    },
+    {
+      "name": "glob",
+      "version": "0.3.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/glob/0.3.4"
+    },
+    {
+      "name": "global-hotkey",
+      "version": "0.8.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/global-hotkey/0.8.0"
+    },
+    {
+      "name": "globset",
+      "version": "0.4.21",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/globset/0.4.21"
+    },
+    {
+      "name": "guillotiere",
+      "version": "0.7.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/guillotiere/0.7.0"
+    },
+    {
+      "name": "half",
+      "version": "2.7.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/half/2.7.1"
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.12.3, 0.17.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/hashbrown/0.12.3"
+    },
+    {
+      "name": "hashlink",
+      "version": "0.12.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/hashlink/0.12.3"
+    },
+    {
+      "name": "hayagriva",
+      "version": "0.10.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/hayagriva/0.10.1"
+    },
+    {
+      "name": "hayro",
+      "version": "0.7.1, 0.9.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/hayro/0.7.1"
+    },
+    {
+      "name": "hayro-ccitt",
+      "version": "0.3.0, 0.4.0, 0.5.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/hayro-ccitt/0.3.0"
+    },
+    {
+      "name": "hayro-cmap",
+      "version": "0.1.1",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/hayro-cmap/0.1.1"
+    },
+    {
+      "name": "hayro-font",
+      "version": "0.5.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/hayro-font/0.5.0"
+    },
+    {
+      "name": "hayro-interpret",
+      "version": "0.7.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/hayro-interpret/0.7.0"
+    },
+    {
+      "name": "hayro-interpret",
+      "version": "0.9.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/hayro-interpret/0.9.0"
+    },
+    {
+      "name": "hayro-jbig2",
+      "version": "0.3.1, 0.4.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/hayro-jbig2/0.3.1"
+    },
+    {
+      "name": "hayro-jpeg2000",
+      "version": "0.3.5, 0.5.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/hayro-jpeg2000/0.3.5"
+    },
+    {
+      "name": "hayro-postscript",
+      "version": "0.2.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/hayro-postscript/0.2.0"
+    },
+    {
+      "name": "hayro-svg",
+      "version": "0.7.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/hayro-svg/0.7.0"
+    },
+    {
+      "name": "hayro-syntax",
+      "version": "0.7.2, 0.9.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/hayro-syntax/0.7.2"
+    },
+    {
+      "name": "hayro-write",
+      "version": "0.7.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/hayro-write/0.7.0"
+    },
+    {
+      "name": "heck",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/heck/0.5.0"
+    },
+    {
+      "name": "hex",
+      "version": "0.4.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/hex/0.4.3"
+    },
+    {
+      "name": "hmac",
+      "version": "0.12.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/hmac/0.12.1"
+    },
+    {
+      "name": "html_parser",
+      "version": "0.7.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/html_parser/0.7.0"
+    },
+    {
+      "name": "html5ever",
+      "version": "0.39.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/html5ever/0.39.0"
+    },
+    {
+      "name": "http",
+      "version": "1.5.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/http/1.5.0"
+    },
+    {
+      "name": "http-body",
+      "version": "1.1.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/http-body/1.1.0"
+    },
+    {
+      "name": "http-body-util",
+      "version": "0.1.5",
+      "license": "MIT",
+      "url": "https://crates.io/crates/http-body-util/0.1.5"
+    },
+    {
+      "name": "httparse",
+      "version": "1.10.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/httparse/1.10.1"
+    },
+    {
+      "name": "hybrid-array",
+      "version": "0.4.15",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/hybrid-array/0.4.15"
+    },
+    {
+      "name": "hyper",
+      "version": "1.12.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/hyper/1.12.0"
+    },
+    {
+      "name": "hyper-rustls",
+      "version": "0.27.10",
+      "license": "Apache-2.0 OR ISC OR MIT",
+      "url": "https://crates.io/crates/hyper-rustls/0.27.10"
+    },
+    {
+      "name": "hyper-util",
+      "version": "0.1.21",
+      "license": "MIT",
+      "url": "https://crates.io/crates/hyper-util/0.1.21"
+    },
+    {
+      "name": "hypher",
+      "version": "0.1.8",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/hypher/0.1.8"
+    },
+    {
+      "name": "icu_collator",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_collator/2.4.0"
+    },
+    {
+      "name": "icu_collator_data",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_collator_data/2.4.0"
+    },
+    {
+      "name": "icu_collections",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_collections/2.4.0"
+    },
+    {
+      "name": "icu_locale",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_locale/2.4.0"
+    },
+    {
+      "name": "icu_locale_core",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_locale_core/2.4.0"
+    },
+    {
+      "name": "icu_locale_data",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_locale_data/2.4.0"
+    },
+    {
+      "name": "icu_locale_fallback",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_locale_fallback/2.4.0"
+    },
+    {
+      "name": "icu_locale_fallback_data",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_locale_fallback_data/2.4.0"
+    },
+    {
+      "name": "icu_normalizer",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_normalizer/2.4.0"
+    },
+    {
+      "name": "icu_normalizer_data",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_normalizer_data/2.4.0"
+    },
+    {
+      "name": "icu_properties",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_properties/2.4.0"
+    },
+    {
+      "name": "icu_properties_data",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_properties_data/2.4.0"
+    },
+    {
+      "name": "icu_provider",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_provider/2.4.0"
+    },
+    {
+      "name": "icu_provider_blob",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_provider_blob/2.4.0"
+    },
+    {
+      "name": "icu_segmenter",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_segmenter/2.4.0"
+    },
+    {
+      "name": "icu_segmenter_data",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/icu_segmenter_data/2.4.0"
+    },
+    {
+      "name": "idna",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/idna/1.1.0"
+    },
+    {
+      "name": "idna_adapter",
+      "version": "1.2.2",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/idna_adapter/1.2.2"
+    },
+    {
+      "name": "ignore",
+      "version": "0.4.34",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/ignore/0.4.34"
+    },
+    {
+      "name": "image",
+      "version": "0.25.10",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/image/0.25.10"
+    },
+    {
+      "name": "image-webp",
+      "version": "0.2.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/image-webp/0.2.4"
+    },
+    {
+      "name": "imagesize",
+      "version": "0.14.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/imagesize/0.14.0"
+    },
+    {
+      "name": "imgref",
+      "version": "1.12.3",
+      "license": "CC0-1.0 OR Apache-2.0",
+      "url": "https://crates.io/crates/imgref/1.12.3"
+    },
+    {
+      "name": "indexmap",
+      "version": "1.9.3, 2.14.2",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/indexmap/1.9.3"
+    },
+    {
+      "name": "infer",
+      "version": "0.19.0, 0.22.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/infer/0.19.0"
+    },
+    {
+      "name": "inout",
+      "version": "0.1.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/inout/0.1.4"
+    },
+    {
+      "name": "inout",
+      "version": "0.2.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/inout/0.2.6"
+    },
+    {
+      "name": "ipnet",
+      "version": "2.12.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ipnet/2.12.2"
+    },
+    {
+      "name": "is_terminal_polyfill",
+      "version": "1.70.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/is_terminal_polyfill/1.70.2"
+    },
+    {
+      "name": "itertools",
+      "version": "0.14.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/itertools/0.14.0"
+    },
+    {
+      "name": "itoa",
+      "version": "1.0.18",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/itoa/1.0.18"
+    },
+    {
+      "name": "iwork",
+      "version": "0.4.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/iwork/0.4.0"
+    },
+    {
+      "name": "jiff",
+      "version": "0.2.38",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/jiff/0.2.38"
+    },
+    {
+      "name": "jiff-core",
+      "version": "0.1.1",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/jiff-core/0.1.1"
+    },
+    {
+      "name": "jiff-tzdb",
+      "version": "0.1.9",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/jiff-tzdb/0.1.9"
+    },
+    {
+      "name": "jiff-tzdb-platform",
+      "version": "0.1.3",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/jiff-tzdb-platform/0.1.3"
+    },
+    {
+      "name": "jpeg-decoder",
+      "version": "0.3.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/jpeg-decoder/0.3.2"
+    },
+    {
+      "name": "json-patch",
+      "version": "4.2.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/json-patch/4.2.0"
+    },
+    {
+      "name": "jsonptr",
+      "version": "0.7.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/jsonptr/0.7.1"
+    },
+    {
+      "name": "kamadak-exif",
+      "version": "0.6.2",
+      "license": "BSD-2-Clause",
+      "url": "https://crates.io/crates/kamadak-exif/0.6.2"
+    },
+    {
+      "name": "keyboard-types",
+      "version": "0.7.0, 0.8.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/keyboard-types/0.7.0"
+    },
+    {
+      "name": "krilla",
+      "version": "0.8.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/krilla/0.8.2"
+    },
+    {
+      "name": "krilla-svg",
+      "version": "0.8.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/krilla-svg/0.8.1"
+    },
+    {
+      "name": "kurbo",
+      "version": "0.13.1",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/kurbo/0.13.1"
+    },
+    {
+      "name": "lazy_static",
+      "version": "1.5.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/lazy_static/1.5.1"
+    },
+    {
+      "name": "lebe",
+      "version": "0.5.3",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/lebe/0.5.3"
+    },
+    {
+      "name": "libc",
+      "version": "0.2.191",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/libc/0.2.191"
+    },
+    {
+      "name": "libloading",
+      "version": "0.8.9",
+      "license": "ISC",
+      "url": "https://crates.io/crates/libloading/0.8.9"
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "license": "MIT",
+      "url": "https://crates.io/crates/libm/0.2.16"
+    },
+    {
+      "name": "libsqlite3-sys",
+      "version": "0.39.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/libsqlite3-sys/0.39.1"
+    },
+    {
+      "name": "linebender_resource_handle",
+      "version": "0.1.1",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/linebender_resource_handle/0.1.1"
+    },
+    {
+      "name": "linked-hash-map",
+      "version": "0.5.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/linked-hash-map/0.5.6"
+    },
+    {
+      "name": "lipsum",
+      "version": "0.9.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/lipsum/0.9.1"
+    },
+    {
+      "name": "litemap",
+      "version": "0.8.3",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/litemap/0.8.3"
+    },
+    {
+      "name": "lock_api",
+      "version": "0.4.14",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/lock_api/0.4.14"
+    },
+    {
+      "name": "log",
+      "version": "0.4.35",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/log/0.4.35"
+    },
+    {
+      "name": "loop9",
+      "version": "0.1.5",
+      "license": "MIT",
+      "url": "https://crates.io/crates/loop9/0.1.5"
+    },
+    {
+      "name": "mailparse",
+      "version": "0.18.0",
+      "license": "0BSD",
+      "url": "https://crates.io/crates/mailparse/0.18.0"
+    },
+    {
+      "name": "markup5ever",
+      "version": "0.39.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/markup5ever/0.39.0"
+    },
+    {
+      "name": "markup5ever_rcdom",
+      "version": "0.39.0+unofficial",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/markup5ever_rcdom/0.39.0+unofficial"
+    },
+    {
+      "name": "matrixmultiply",
+      "version": "0.3.11",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/matrixmultiply/0.3.11"
+    },
+    {
+      "name": "maybe-rayon",
+      "version": "0.1.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/maybe-rayon/0.1.1"
+    },
+    {
+      "name": "md-5",
+      "version": "0.10.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/md-5/0.10.6"
+    },
+    {
+      "name": "md-5",
+      "version": "0.11.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/md-5/0.11.0"
+    },
+    {
+      "name": "memchr",
+      "version": "2.8.3",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/memchr/2.8.3"
+    },
+    {
+      "name": "memmap2",
+      "version": "0.9.12",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/memmap2/0.9.12"
+    },
+    {
+      "name": "mime",
+      "version": "0.3.17",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/mime/0.3.17"
+    },
+    {
+      "name": "minisign-verify",
+      "version": "0.3.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/minisign-verify/0.3.0"
+    },
+    {
+      "name": "miniz_oxide",
+      "version": "0.8.9, 0.9.1",
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "url": "https://crates.io/crates/miniz_oxide/0.8.9"
+    },
+    {
+      "name": "mio",
+      "version": "1.2.4",
+      "license": "MIT",
+      "url": "https://crates.io/crates/mio/1.2.4"
+    },
+    {
+      "name": "moxcms",
+      "version": "0.8.1",
+      "license": "BSD-3-Clause OR Apache-2.0",
+      "url": "https://crates.io/crates/moxcms/0.8.1"
+    },
+    {
+      "name": "muda",
+      "version": "0.20.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/muda/0.20.0"
+    },
+    {
+      "name": "multiversion",
+      "version": "0.8.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/multiversion/0.8.1"
+    },
+    {
+      "name": "mutate_once",
+      "version": "0.1.2",
+      "license": "BSD-2-Clause",
+      "url": "https://crates.io/crates/mutate_once/0.1.2"
+    },
+    {
+      "name": "native-tls",
+      "version": "0.2.18",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/native-tls/0.2.18"
+    },
+    {
+      "name": "ndarray",
+      "version": "0.17.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ndarray/0.17.2"
+    },
+    {
+      "name": "new_debug_unreachable",
+      "version": "1.0.6",
+      "license": "MIT",
+      "url": "https://crates.io/crates/new_debug_unreachable/1.0.6"
+    },
+    {
+      "name": "no_std_io2",
+      "version": "0.9.4",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/no_std_io2/0.9.4"
+    },
+    {
+      "name": "nom",
+      "version": "8.0.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/nom/8.0.0"
+    },
+    {
+      "name": "notify",
+      "version": "8.2.1",
+      "license": "CC0-1.0",
+      "url": "https://crates.io/crates/notify/8.2.1"
+    },
+    {
+      "name": "notify-types",
+      "version": "2.2.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/notify-types/2.2.0"
+    },
+    {
+      "name": "num-bigint",
+      "version": "0.4.8",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/num-bigint/0.4.8"
+    },
+    {
+      "name": "num-complex",
+      "version": "0.4.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/num-complex/0.4.6"
+    },
+    {
+      "name": "num-conv",
+      "version": "0.2.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/num-conv/0.2.2"
+    },
+    {
+      "name": "num-integer",
+      "version": "0.1.47",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/num-integer/0.1.47"
+    },
+    {
+      "name": "num-rational",
+      "version": "0.4.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/num-rational/0.4.2"
+    },
+    {
+      "name": "num-traits",
+      "version": "0.2.19",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/num-traits/0.2.19"
+    },
+    {
+      "name": "office_oxide",
+      "version": "0.1.16",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/office_oxide/0.1.16"
+    },
+    {
+      "name": "office2pdf",
+      "version": "0.11.0",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/office2pdf/0.11.0"
+    },
+    {
+      "name": "office2pdf-docx-rs",
+      "version": "0.2.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/office2pdf-docx-rs/0.2.0"
+    },
+    {
+      "name": "office2pdf-umya-spreadsheet",
+      "version": "0.2.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/office2pdf-umya-spreadsheet/0.2.0"
+    },
+    {
+      "name": "once_cell",
+      "version": "1.21.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/once_cell/1.21.4"
+    },
+    {
+      "name": "once_cell_polyfill",
+      "version": "1.70.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/once_cell_polyfill/1.70.2"
+    },
+    {
+      "name": "open",
+      "version": "5.4.5",
+      "license": "MIT",
+      "url": "https://crates.io/crates/open/5.4.5"
+    },
+    {
+      "name": "option-ext",
+      "version": "0.2.0",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/option-ext/0.2.0"
+    },
+    {
+      "name": "ort",
+      "version": "2.0.0-rc.15",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ort/2.0.0-rc.15"
+    },
+    {
+      "name": "ort-sys",
+      "version": "2.0.0-rc.15",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ort-sys/2.0.0-rc.15"
+    },
+    {
+      "name": "os_info",
+      "version": "3.15.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/os_info/3.15.0"
+    },
+    {
+      "name": "palette",
+      "version": "0.7.7",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/palette/0.7.7"
+    },
+    {
+      "name": "palette_math",
+      "version": "0.7.7",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/palette_math/0.7.7"
+    },
+    {
+      "name": "parking_lot",
+      "version": "0.12.5",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/parking_lot/0.12.5"
+    },
+    {
+      "name": "parking_lot_core",
+      "version": "0.9.12",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/parking_lot_core/0.9.12"
+    },
+    {
+      "name": "pdf_oxide",
+      "version": "0.3.78",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/pdf_oxide/0.3.78"
+    },
+    {
+      "name": "pdf-writer",
+      "version": "0.14.0, 0.15.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/pdf-writer/0.14.0"
+    },
+    {
+      "name": "pem-rfc7468",
+      "version": "1.0.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/pem-rfc7468/1.0.0"
+    },
+    {
+      "name": "peniko",
+      "version": "0.6.1",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/peniko/0.6.1"
+    },
+    {
+      "name": "percent-encoding",
+      "version": "2.3.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/percent-encoding/2.3.2"
+    },
+    {
+      "name": "pest",
+      "version": "2.9.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/pest/2.9.6"
+    },
+    {
+      "name": "pest_stack_guard",
+      "version": "1.0.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/pest_stack_guard/1.0.1"
+    },
+    {
+      "name": "phf",
+      "version": "0.13.1, 0.14.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/phf/0.13.1"
+    },
+    {
+      "name": "phf_shared",
+      "version": "0.13.1, 0.14.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/phf_shared/0.13.1"
+    },
+    {
+      "name": "pic-scale",
+      "version": "0.7.12",
+      "license": "BSD-3-Clause OR Apache-2.0",
+      "url": "https://crates.io/crates/pic-scale/0.7.12"
+    },
+    {
+      "name": "pico-args",
+      "version": "0.5.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/pico-args/0.5.0"
+    },
+    {
+      "name": "pin-project-lite",
+      "version": "0.2.17",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/pin-project-lite/0.2.17"
+    },
+    {
+      "name": "plist",
+      "version": "1.10.3",
+      "license": "MIT",
+      "url": "https://crates.io/crates/plist/1.10.3"
+    },
+    {
+      "name": "png",
+      "version": "0.18.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/png/0.18.1"
+    },
+    {
+      "name": "polycool",
+      "version": "0.4.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/polycool/0.4.0"
+    },
+    {
+      "name": "portable-atomic",
+      "version": "1.15.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/portable-atomic/1.15.0"
+    },
+    {
+      "name": "postcard",
+      "version": "1.1.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/postcard/1.1.3"
+    },
+    {
+      "name": "potential_utf",
+      "version": "0.1.6",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/potential_utf/0.1.6"
+    },
+    {
+      "name": "powerfmt",
+      "version": "0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/powerfmt/0.2.1"
+    },
+    {
+      "name": "ppv-lite86",
+      "version": "0.2.21",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ppv-lite86/0.2.21"
+    },
+    {
+      "name": "precomputed-hash",
+      "version": "0.1.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/precomputed-hash/0.1.1"
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/proc-macro2/1.0.107"
+    },
+    {
+      "name": "profiling",
+      "version": "1.0.18",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/profiling/1.0.18"
+    },
+    {
+      "name": "psm",
+      "version": "0.1.32",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/psm/0.1.32"
+    },
+    {
+      "name": "pxfm",
+      "version": "0.1.30",
+      "license": "BSD-3-Clause OR Apache-2.0",
+      "url": "https://crates.io/crates/pxfm/0.1.30"
+    },
+    {
+      "name": "qoi",
+      "version": "0.4.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/qoi/0.4.1"
+    },
+    {
+      "name": "quick-error",
+      "version": "2.0.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/quick-error/2.0.1"
+    },
+    {
+      "name": "quick-xml",
+      "version": "0.38.4, 0.41.0, 0.42.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/quick-xml/0.38.4"
+    },
+    {
+      "name": "quote",
+      "version": "1.0.47",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/quote/1.0.47"
+    },
+    {
+      "name": "quoted_printable",
+      "version": "0.5.2",
+      "license": "0BSD",
+      "url": "https://crates.io/crates/quoted_printable/0.5.2"
+    },
+    {
+      "name": "rand",
+      "version": "0.8.8",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/rand/0.8.8"
+    },
+    {
+      "name": "rand_chacha",
+      "version": "0.3.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/rand_chacha/0.3.1"
+    },
+    {
+      "name": "rand_core",
+      "version": "0.6.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/rand_core/0.6.4"
+    },
+    {
+      "name": "rav1e",
+      "version": "0.8.1",
+      "license": "BSD-2-Clause",
+      "url": "https://crates.io/crates/rav1e/0.8.1"
+    },
+    {
+      "name": "ravif",
+      "version": "0.13.0",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/ravif/0.13.0"
+    },
+    {
+      "name": "raw-window-handle",
+      "version": "0.6.2",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "url": "https://crates.io/crates/raw-window-handle/0.6.2"
+    },
+    {
+      "name": "rawpointer",
+      "version": "0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/rawpointer/0.2.1"
+    },
+    {
+      "name": "rayon",
+      "version": "1.12.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/rayon/1.12.0"
+    },
+    {
+      "name": "rayon-core",
+      "version": "1.13.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/rayon-core/1.13.0"
+    },
+    {
+      "name": "read-fonts",
+      "version": "0.39.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/read-fonts/0.39.2"
+    },
+    {
+      "name": "read-fonts",
+      "version": "0.41.0, 0.46.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/read-fonts/0.41.0"
+    },
+    {
+      "name": "ref-cast",
+      "version": "1.0.27",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ref-cast/1.0.27"
+    },
+    {
+      "name": "regex",
+      "version": "1.13.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/regex/1.13.1"
+    },
+    {
+      "name": "regex-automata",
+      "version": "0.4.18",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/regex-automata/0.4.18"
+    },
+    {
+      "name": "regex-syntax",
+      "version": "0.8.11",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/regex-syntax/0.8.11"
+    },
+    {
+      "name": "reqwest",
+      "version": "0.13.5",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/reqwest/0.13.5"
+    },
+    {
+      "name": "resvg",
+      "version": "0.47.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/resvg/0.47.0"
+    },
+    {
+      "name": "rfd",
+      "version": "0.17.2",
+      "license": "MIT",
+      "url": "https://crates.io/crates/rfd/0.17.2"
+    },
+    {
+      "name": "rgb",
+      "version": "0.8.53",
+      "license": "MIT",
+      "url": "https://crates.io/crates/rgb/0.8.53"
+    },
+    {
+      "name": "ring",
+      "version": "0.17.14",
+      "license": "Apache-2.0 AND ISC",
+      "url": "https://crates.io/crates/ring/0.17.14"
+    },
+    {
+      "name": "roman-numerals-rs",
+      "version": "3.1.0",
+      "license": "0BSD OR CC0-1.0",
+      "url": "https://crates.io/crates/roman-numerals-rs/3.1.0"
+    },
+    {
+      "name": "roxmltree",
+      "version": "0.21.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/roxmltree/0.21.2"
+    },
+    {
+      "name": "rusqlite",
+      "version": "0.41.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/rusqlite/0.41.1"
+    },
+    {
+      "name": "rust_decimal",
+      "version": "1.43.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/rust_decimal/1.43.0"
+    },
+    {
+      "name": "rustc-hash",
+      "version": "2.1.3",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/rustc-hash/2.1.3"
+    },
+    {
+      "name": "rustls",
+      "version": "0.23.46",
+      "license": "Apache-2.0 OR ISC OR MIT",
+      "url": "https://crates.io/crates/rustls/0.23.46"
+    },
+    {
+      "name": "rustls-pki-types",
+      "version": "1.15.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/rustls-pki-types/1.15.1"
+    },
+    {
+      "name": "rustls-platform-verifier",
+      "version": "0.7.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/rustls-platform-verifier/0.7.1"
+    },
+    {
+      "name": "rustls-webpki",
+      "version": "0.103.16",
+      "license": "ISC",
+      "url": "https://crates.io/crates/rustls-webpki/0.103.16"
+    },
+    {
+      "name": "rusty-opus",
+      "version": "1.1.1",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/rusty-opus/1.1.1"
+    },
+    {
+      "name": "rustybuzz",
+      "version": "0.20.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/rustybuzz/0.20.1"
+    },
+    {
+      "name": "ryu",
+      "version": "1.0.23",
+      "license": "Apache-2.0 OR BSL-1.0",
+      "url": "https://crates.io/crates/ryu/1.0.23"
+    },
+    {
+      "name": "same-file",
+      "version": "1.0.6",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/same-file/1.0.6"
+    },
+    {
+      "name": "schannel",
+      "version": "0.1.30",
+      "license": "MIT",
+      "url": "https://crates.io/crates/schannel/0.1.30"
+    },
+    {
+      "name": "schemars",
+      "version": "0.8.22, 0.9.0, 1.2.3",
+      "license": "MIT",
+      "url": "https://crates.io/crates/schemars/0.8.22"
+    },
+    {
+      "name": "scopeguard",
+      "version": "1.2.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/scopeguard/1.2.0"
+    },
+    {
+      "name": "selectors",
+      "version": "0.38.0",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/selectors/0.38.0"
+    },
+    {
+      "name": "semver",
+      "version": "1.0.28",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/semver/1.0.28"
+    },
+    {
+      "name": "serde",
+      "version": "1.0.229",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/serde/1.0.229"
+    },
+    {
+      "name": "serde_core",
+      "version": "1.0.229",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/serde_core/1.0.229"
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.157",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/serde_json/1.0.157"
+    },
+    {
+      "name": "serde_path_to_error",
+      "version": "0.1.20",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/serde_path_to_error/0.1.20"
+    },
+    {
+      "name": "serde_spanned",
+      "version": "0.6.9, 1.1.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/serde_spanned/0.6.9"
+    },
+    {
+      "name": "serde_with",
+      "version": "3.24.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/serde_with/3.24.0"
+    },
+    {
+      "name": "serde_yaml",
+      "version": "0.9.34+deprecated",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/serde_yaml/0.9.34+deprecated"
+    },
+    {
+      "name": "serde-untagged",
+      "version": "0.1.9",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/serde-untagged/0.1.9"
+    },
+    {
+      "name": "serialize-to-javascript",
+      "version": "0.1.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/serialize-to-javascript/0.1.2"
+    },
+    {
+      "name": "servo_arc",
+      "version": "0.4.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/servo_arc/0.4.3"
+    },
+    {
+      "name": "sha2",
+      "version": "0.10.9",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/sha2/0.10.9"
+    },
+    {
+      "name": "sha2",
+      "version": "0.11.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/sha2/0.11.1"
+    },
+    {
+      "name": "simd-adler32",
+      "version": "0.3.10",
+      "license": "MIT",
+      "url": "https://crates.io/crates/simd-adler32/0.3.10"
+    },
+    {
+      "name": "simdutf8",
+      "version": "0.1.5",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/simdutf8/0.1.5"
+    },
+    {
+      "name": "simplecss",
+      "version": "0.2.2",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/simplecss/0.2.2"
+    },
+    {
+      "name": "siphasher",
+      "version": "1.0.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/siphasher/1.0.4"
+    },
+    {
+      "name": "skrifa",
+      "version": "0.42.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/skrifa/0.42.1"
+    },
+    {
+      "name": "skrifa",
+      "version": "0.44.0, 0.49.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/skrifa/0.44.0"
+    },
+    {
+      "name": "slab",
+      "version": "0.4.12",
+      "license": "MIT",
+      "url": "https://crates.io/crates/slab/0.4.12"
+    },
+    {
+      "name": "slotmap",
+      "version": "1.1.1",
+      "license": "Zlib",
+      "url": "https://crates.io/crates/slotmap/1.1.1"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/smallvec/1.16.4"
+    },
+    {
+      "name": "snap",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/snap/1.1.2"
+    },
+    {
+      "name": "socket2",
+      "version": "0.6.5",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/socket2/0.6.5"
+    },
+    {
+      "name": "softbuffer",
+      "version": "0.4.8",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/softbuffer/0.4.8"
+    },
+    {
+      "name": "spin",
+      "version": "0.9.9",
+      "license": "MIT",
+      "url": "https://crates.io/crates/spin/0.9.9"
+    },
+    {
+      "name": "stable_deref_trait",
+      "version": "1.2.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/stable_deref_trait/1.2.1"
+    },
+    {
+      "name": "stacker",
+      "version": "0.1.25",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/stacker/0.1.25"
+    },
+    {
+      "name": "strict-num",
+      "version": "0.1.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/strict-num/0.1.1"
+    },
+    {
+      "name": "string_cache",
+      "version": "0.9.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/string_cache/0.9.0"
+    },
+    {
+      "name": "stringprep",
+      "version": "0.1.5",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/stringprep/0.1.5"
+    },
+    {
+      "name": "strum",
+      "version": "0.27.2",
+      "license": "MIT",
+      "url": "https://crates.io/crates/strum/0.27.2"
+    },
+    {
+      "name": "subsetter",
+      "version": "0.2.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/subsetter/0.2.6"
+    },
+    {
+      "name": "subtle",
+      "version": "2.6.1",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/subtle/2.6.1"
+    },
+    {
+      "name": "svgtypes",
+      "version": "0.16.2",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/svgtypes/0.16.2"
+    },
+    {
+      "name": "symphonia",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia/0.5.5"
+    },
+    {
+      "name": "symphonia-bundle-flac",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-bundle-flac/0.5.5"
+    },
+    {
+      "name": "symphonia-bundle-mp3",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-bundle-mp3/0.5.5"
+    },
+    {
+      "name": "symphonia-codec-aac",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-codec-aac/0.5.5"
+    },
+    {
+      "name": "symphonia-codec-adpcm",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-codec-adpcm/0.5.5"
+    },
+    {
+      "name": "symphonia-codec-alac",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-codec-alac/0.5.5"
+    },
+    {
+      "name": "symphonia-codec-pcm",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-codec-pcm/0.5.5"
+    },
+    {
+      "name": "symphonia-codec-vorbis",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-codec-vorbis/0.5.5"
+    },
+    {
+      "name": "symphonia-core",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-core/0.5.5"
+    },
+    {
+      "name": "symphonia-format-caf",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-format-caf/0.5.5"
+    },
+    {
+      "name": "symphonia-format-isomp4",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-format-isomp4/0.5.5"
+    },
+    {
+      "name": "symphonia-format-mkv",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-format-mkv/0.5.5"
+    },
+    {
+      "name": "symphonia-format-ogg",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-format-ogg/0.5.5"
+    },
+    {
+      "name": "symphonia-format-riff",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-format-riff/0.5.5"
+    },
+    {
+      "name": "symphonia-metadata",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-metadata/0.5.5"
+    },
+    {
+      "name": "symphonia-utils-xiph",
+      "version": "0.5.5",
+      "license": "MPL-2.0",
+      "url": "https://crates.io/crates/symphonia-utils-xiph/0.5.5"
+    },
+    {
+      "name": "sync_wrapper",
+      "version": "1.0.2",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/sync_wrapper/1.0.2"
+    },
+    {
+      "name": "syntect",
+      "version": "5.3.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/syntect/5.3.0"
+    },
+    {
+      "name": "taffy",
+      "version": "0.14.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/taffy/0.14.0"
+    },
+    {
+      "name": "tao",
+      "version": "0.37.2",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/tao/0.37.2"
+    },
+    {
+      "name": "target-features",
+      "version": "0.1.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/target-features/0.1.6"
+    },
+    {
+      "name": "tauri",
+      "version": "2.12.5",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/tauri/2.12.5"
+    },
+    {
+      "name": "tauri-plugin-autostart",
+      "version": "2.7.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/tauri-plugin-autostart/2.7.0"
+    },
+    {
+      "name": "tauri-plugin-dialog",
+      "version": "2.8.4",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/tauri-plugin-dialog/2.8.4"
+    },
+    {
+      "name": "tauri-plugin-fs",
+      "version": "2.7.1",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/tauri-plugin-fs/2.7.1"
+    },
+    {
+      "name": "tauri-plugin-global-shortcut",
+      "version": "2.4.1",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/tauri-plugin-global-shortcut/2.4.1"
+    },
+    {
+      "name": "tauri-plugin-opener",
+      "version": "2.7.2",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/tauri-plugin-opener/2.7.2"
+    },
+    {
+      "name": "tauri-plugin-single-instance",
+      "version": "2.5.5",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/tauri-plugin-single-instance/2.5.5"
+    },
+    {
+      "name": "tauri-plugin-updater",
+      "version": "2.14.1",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/tauri-plugin-updater/2.14.1"
+    },
+    {
+      "name": "tauri-runtime",
+      "version": "2.12.2",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/tauri-runtime/2.12.2"
+    },
+    {
+      "name": "tauri-runtime-wry",
+      "version": "2.12.3",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/tauri-runtime-wry/2.12.3"
+    },
+    {
+      "name": "tauri-utils",
+      "version": "2.10.2",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/tauri-utils/2.10.2"
+    },
+    {
+      "name": "tempfile",
+      "version": "3.27.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/tempfile/3.27.0"
+    },
+    {
+      "name": "tendril",
+      "version": "0.5.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/tendril/0.5.1"
+    },
+    {
+      "name": "thin-vec",
+      "version": "0.2.21",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/thin-vec/0.2.21"
+    },
+    {
+      "name": "thiserror",
+      "version": "1.0.69, 2.0.21",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/thiserror/1.0.69"
+    },
+    {
+      "name": "thousands",
+      "version": "0.2.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/thousands/0.2.0"
+    },
+    {
+      "name": "tiff",
+      "version": "0.11.3",
+      "license": "MIT",
+      "url": "https://crates.io/crates/tiff/0.11.3"
+    },
+    {
+      "name": "time",
+      "version": "0.3.55",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/time/0.3.55"
+    },
+    {
+      "name": "time-core",
+      "version": "0.1.9",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/time-core/0.1.9"
+    },
+    {
+      "name": "tiny-skia",
+      "version": "0.12.0",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/tiny-skia/0.12.0"
+    },
+    {
+      "name": "tiny-skia-path",
+      "version": "0.12.0",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/tiny-skia-path/0.12.0"
+    },
+    {
+      "name": "tinystr",
+      "version": "0.8.5",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/tinystr/0.8.5"
+    },
+    {
+      "name": "tinyvec",
+      "version": "1.13.3",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/tinyvec/1.13.3"
+    },
+    {
+      "name": "tokio",
+      "version": "1.54.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/tokio/1.54.1"
+    },
+    {
+      "name": "tokio-rustls",
+      "version": "0.26.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/tokio-rustls/0.26.6"
+    },
+    {
+      "name": "tokio-util",
+      "version": "0.7.20",
+      "license": "MIT",
+      "url": "https://crates.io/crates/tokio-util/0.7.20"
+    },
+    {
+      "name": "toml",
+      "version": "0.8.2, 1.1.8+spec-1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/toml/0.8.2"
+    },
+    {
+      "name": "toml_datetime",
+      "version": "0.6.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/toml_datetime/0.6.3"
+    },
+    {
+      "name": "toml_datetime",
+      "version": "1.1.2+spec-1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/toml_datetime/1.1.2+spec-1.1.0"
+    },
+    {
+      "name": "toml_edit",
+      "version": "0.20.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/toml_edit/0.20.2"
+    },
+    {
+      "name": "toml_parser",
+      "version": "1.1.5+spec-1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/toml_parser/1.1.5+spec-1.1.0"
+    },
+    {
+      "name": "toml_writer",
+      "version": "1.1.3+spec-1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/toml_writer/1.1.3+spec-1.1.0"
+    },
+    {
+      "name": "tower",
+      "version": "0.5.3",
+      "license": "MIT",
+      "url": "https://crates.io/crates/tower/0.5.3"
+    },
+    {
+      "name": "tower-http",
+      "version": "0.6.11",
+      "license": "MIT",
+      "url": "https://crates.io/crates/tower-http/0.6.11"
+    },
+    {
+      "name": "tower-layer",
+      "version": "0.3.3",
+      "license": "MIT",
+      "url": "https://crates.io/crates/tower-layer/0.3.3"
+    },
+    {
+      "name": "tower-service",
+      "version": "0.3.3",
+      "license": "MIT",
+      "url": "https://crates.io/crates/tower-service/0.3.3"
+    },
+    {
+      "name": "tracing",
+      "version": "0.1.44",
+      "license": "MIT",
+      "url": "https://crates.io/crates/tracing/0.1.44"
+    },
+    {
+      "name": "tracing-core",
+      "version": "0.1.36",
+      "license": "MIT",
+      "url": "https://crates.io/crates/tracing-core/0.1.36"
+    },
+    {
+      "name": "tray-icon",
+      "version": "0.25.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/tray-icon/0.25.1"
+    },
+    {
+      "name": "try-lock",
+      "version": "0.2.5",
+      "license": "MIT",
+      "url": "https://crates.io/crates/try-lock/0.2.5"
+    },
+    {
+      "name": "ttf-parser",
+      "version": "0.25.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ttf-parser/0.25.1"
+    },
+    {
+      "name": "two-face",
+      "version": "0.4.5",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/two-face/0.4.5"
+    },
+    {
+      "name": "typed-arena",
+      "version": "2.0.2",
+      "license": "MIT",
+      "url": "https://crates.io/crates/typed-arena/2.0.2"
+    },
+    {
+      "name": "typed-path",
+      "version": "0.13.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/typed-path/0.13.0"
+    },
+    {
+      "name": "typeid",
+      "version": "1.0.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/typeid/1.0.3"
+    },
+    {
+      "name": "typenum",
+      "version": "1.20.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/typenum/1.20.1"
+    },
+    {
+      "name": "typst",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst/0.15.1"
+    },
+    {
+      "name": "typst-assets",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst-assets/0.15.1"
+    },
+    {
+      "name": "typst-eval",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst-eval/0.15.1"
+    },
+    {
+      "name": "typst-html",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst-html/0.15.1"
+    },
+    {
+      "name": "typst-kit",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst-kit/0.15.1"
+    },
+    {
+      "name": "typst-layout",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst-layout/0.15.1"
+    },
+    {
+      "name": "typst-library",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst-library/0.15.1"
+    },
+    {
+      "name": "typst-pdf",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst-pdf/0.15.1"
+    },
+    {
+      "name": "typst-realize",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst-realize/0.15.1"
+    },
+    {
+      "name": "typst-svg",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst-svg/0.15.1"
+    },
+    {
+      "name": "typst-syntax",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst-syntax/0.15.1"
+    },
+    {
+      "name": "typst-timing",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst-timing/0.15.1"
+    },
+    {
+      "name": "typst-utils",
+      "version": "0.15.1",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/typst-utils/0.15.1"
+    },
+    {
+      "name": "ucd-trie",
+      "version": "0.1.7",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ucd-trie/0.1.7"
+    },
+    {
+      "name": "unic-langid",
+      "version": "0.9.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/unic-langid/0.9.6"
+    },
+    {
+      "name": "unic-langid-impl",
+      "version": "0.9.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/unic-langid-impl/0.9.6"
+    },
+    {
+      "name": "unic-langid-macros",
+      "version": "0.9.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/unic-langid-macros/0.9.6"
+    },
+    {
+      "name": "unicode-bidi",
+      "version": "0.3.18",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/unicode-bidi/0.3.18"
+    },
+    {
+      "name": "unicode-bidi-mirroring",
+      "version": "0.4.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/unicode-bidi-mirroring/0.4.0"
+    },
+    {
+      "name": "unicode-ccc",
+      "version": "0.4.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/unicode-ccc/0.4.0"
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.27",
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "url": "https://crates.io/crates/unicode-ident/1.0.27"
+    },
+    {
+      "name": "unicode-linebreak",
+      "version": "0.1.5",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/unicode-linebreak/0.1.5"
+    },
+    {
+      "name": "unicode-math-class",
+      "version": "0.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/unicode-math-class/0.1.0"
+    },
+    {
+      "name": "unicode-normalization",
+      "version": "0.1.26",
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "url": "https://crates.io/crates/unicode-normalization/0.1.26"
+    },
+    {
+      "name": "unicode-properties",
+      "version": "0.1.5",
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "url": "https://crates.io/crates/unicode-properties/0.1.5"
+    },
+    {
+      "name": "unicode-script",
+      "version": "0.5.9",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/unicode-script/0.5.9"
+    },
+    {
+      "name": "unicode-segmentation",
+      "version": "1.13.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/unicode-segmentation/1.13.3"
+    },
+    {
+      "name": "unicode-vo",
+      "version": "0.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/unicode-vo/0.1.0"
+    },
+    {
+      "name": "unsafe-libyaml",
+      "version": "0.2.11",
+      "license": "MIT",
+      "url": "https://crates.io/crates/unsafe-libyaml/0.2.11"
+    },
+    {
+      "name": "unscanny",
+      "version": "0.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/unscanny/0.1.0"
+    },
+    {
+      "name": "untrusted",
+      "version": "0.9.0",
+      "license": "ISC",
+      "url": "https://crates.io/crates/untrusted/0.9.0"
+    },
+    {
+      "name": "ureq",
+      "version": "3.5.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ureq/3.5.0"
+    },
+    {
+      "name": "ureq-proto",
+      "version": "0.6.5",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/ureq-proto/0.6.5"
+    },
+    {
+      "name": "url",
+      "version": "2.5.9",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/url/2.5.9"
+    },
+    {
+      "name": "urlpattern",
+      "version": "0.6.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/urlpattern/0.6.0"
+    },
+    {
+      "name": "usvg",
+      "version": "0.47.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/usvg/0.47.0"
+    },
+    {
+      "name": "utf_types",
+      "version": "1.0.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/utf_types/1.0.0"
+    },
+    {
+      "name": "utf16_iter",
+      "version": "1.1.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/utf16_iter/1.1.0"
+    },
+    {
+      "name": "utf8_iter",
+      "version": "1.1.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/utf8_iter/1.1.0"
+    },
+    {
+      "name": "utf8-zero",
+      "version": "0.8.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/utf8-zero/0.8.1"
+    },
+    {
+      "name": "utf8parse",
+      "version": "0.2.2",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/utf8parse/0.2.2"
+    },
+    {
+      "name": "uuid",
+      "version": "1.29.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/uuid/1.29.0"
+    },
+    {
+      "name": "v_frame",
+      "version": "0.3.9",
+      "license": "BSD-2-Clause",
+      "url": "https://crates.io/crates/v_frame/0.3.9"
+    },
+    {
+      "name": "vello_common",
+      "version": "0.0.8, 0.0.9, 0.3.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/vello_common/0.0.8"
+    },
+    {
+      "name": "vello_cpu",
+      "version": "0.0.8, 0.3.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/vello_cpu/0.0.8"
+    },
+    {
+      "name": "walkdir",
+      "version": "2.5.0",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/walkdir/2.5.0"
+    },
+    {
+      "name": "want",
+      "version": "0.3.2",
+      "license": "MIT",
+      "url": "https://crates.io/crates/want/0.3.2"
+    },
+    {
+      "name": "wasm-bindgen",
+      "version": "0.2.130",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/wasm-bindgen/0.2.130"
+    },
+    {
+      "name": "wasm-bindgen-shared",
+      "version": "0.2.130",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/wasm-bindgen-shared/0.2.130"
+    },
+    {
+      "name": "wasmi",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/wasmi/1.1.0"
+    },
+    {
+      "name": "wasmi_collections",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/wasmi_collections/1.1.0"
+    },
+    {
+      "name": "wasmi_core",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/wasmi_core/1.1.0"
+    },
+    {
+      "name": "wasmi_ir",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/wasmi_ir/1.1.0"
+    },
+    {
+      "name": "wasmparser",
+      "version": "0.239.0",
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/wasmparser/0.239.0"
+    },
+    {
+      "name": "web_atoms",
+      "version": "0.2.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/web_atoms/0.2.6"
+    },
+    {
+      "name": "web-time",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/web-time/1.1.0"
+    },
+    {
+      "name": "webpki-root-certs",
+      "version": "1.0.12",
+      "license": "CDLA-Permissive-2.0",
+      "url": "https://crates.io/crates/webpki-root-certs/1.0.12"
+    },
+    {
+      "name": "webpki-roots",
+      "version": "1.0.11",
+      "license": "CDLA-Permissive-2.0",
+      "url": "https://crates.io/crates/webpki-roots/1.0.11"
+    },
+    {
+      "name": "webview2-com",
+      "version": "0.39.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/webview2-com/0.39.1"
+    },
+    {
+      "name": "webview2-com-sys",
+      "version": "0.39.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/webview2-com-sys/0.39.1"
+    },
+    {
+      "name": "weezl",
+      "version": "0.1.12, 0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/weezl/0.1.12"
+    },
+    {
+      "name": "winapi-util",
+      "version": "0.1.11",
+      "license": "Unlicense OR MIT",
+      "url": "https://crates.io/crates/winapi-util/0.1.11"
+    },
+    {
+      "name": "window-vibrancy",
+      "version": "0.8.1",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/window-vibrancy/0.8.1"
+    },
+    {
+      "name": "windows",
+      "version": "0.62.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows/0.62.2"
+    },
+    {
+      "name": "windows_x86_64_msvc",
+      "version": "0.52.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows_x86_64_msvc/0.52.6"
+    },
+    {
+      "name": "windows-collections",
+      "version": "0.3.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows-collections/0.3.2"
+    },
+    {
+      "name": "windows-core",
+      "version": "0.62.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows-core/0.62.2"
+    },
+    {
+      "name": "windows-future",
+      "version": "0.3.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows-future/0.3.2"
+    },
+    {
+      "name": "windows-link",
+      "version": "0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows-link/0.2.1"
+    },
+    {
+      "name": "windows-numerics",
+      "version": "0.3.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows-numerics/0.3.1"
+    },
+    {
+      "name": "windows-registry",
+      "version": "0.6.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows-registry/0.6.1"
+    },
+    {
+      "name": "windows-result",
+      "version": "0.4.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows-result/0.4.1"
+    },
+    {
+      "name": "windows-strings",
+      "version": "0.5.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows-strings/0.5.1"
+    },
+    {
+      "name": "windows-sys",
+      "version": "0.59.0, 0.61.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows-sys/0.59.0"
+    },
+    {
+      "name": "windows-targets",
+      "version": "0.52.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows-targets/0.52.6"
+    },
+    {
+      "name": "windows-threading",
+      "version": "0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows-threading/0.2.1"
+    },
+    {
+      "name": "windows-version",
+      "version": "0.1.7",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/windows-version/0.1.7"
+    },
+    {
+      "name": "winnow",
+      "version": "0.5.40, 1.0.4",
+      "license": "MIT",
+      "url": "https://crates.io/crates/winnow/0.5.40"
+    },
+    {
+      "name": "winreg",
+      "version": "0.56.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/winreg/0.56.0"
+    },
+    {
+      "name": "write-fonts",
+      "version": "0.48.1",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/write-fonts/0.48.1"
+    },
+    {
+      "name": "write16",
+      "version": "1.0.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/write16/1.0.0"
+    },
+    {
+      "name": "writeable",
+      "version": "0.6.4",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/writeable/0.6.4"
+    },
+    {
+      "name": "wry",
+      "version": "0.57.1",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/wry/0.57.1"
+    },
+    {
+      "name": "xml5ever",
+      "version": "0.39.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/xml5ever/0.39.0"
+    },
+    {
+      "name": "xmlwriter",
+      "version": "0.1.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/xmlwriter/0.1.0"
+    },
+    {
+      "name": "xmp-writer",
+      "version": "0.3.3",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/xmp-writer/0.3.3"
+    },
+    {
+      "name": "y4m",
+      "version": "0.8.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/y4m/0.8.0"
+    },
+    {
+      "name": "yaml-rust",
+      "version": "0.4.5",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://crates.io/crates/yaml-rust/0.4.5"
+    },
+    {
+      "name": "yoke",
+      "version": "0.8.4",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/yoke/0.8.4"
+    },
+    {
+      "name": "zerocopy",
+      "version": "0.8.63",
+      "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/zerocopy/0.8.63"
+    },
+    {
+      "name": "zerofrom",
+      "version": "0.1.8",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/zerofrom/0.1.8"
+    },
+    {
+      "name": "zeroize",
+      "version": "1.9.1",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://crates.io/crates/zeroize/1.9.1"
+    },
+    {
+      "name": "zerotrie",
+      "version": "0.2.5",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/zerotrie/0.2.5"
+    },
+    {
+      "name": "zerovec",
+      "version": "0.11.9",
+      "license": "Unicode-3.0",
+      "url": "https://crates.io/crates/zerovec/0.11.9"
+    },
+    {
+      "name": "zip",
+      "version": "2.6.1",
+      "license": "MIT",
+      "url": "https://crates.io/crates/zip/2.6.1"
+    },
+    {
+      "name": "zip",
+      "version": "9.5.0",
+      "license": "MIT",
+      "url": "https://crates.io/crates/zip/9.5.0"
+    },
+    {
+      "name": "zlib-rs",
+      "version": "0.6.8",
+      "license": "Zlib",
+      "url": "https://crates.io/crates/zlib-rs/0.6.8"
+    },
+    {
+      "name": "zmij",
+      "version": "1.0.23",
+      "license": "MIT",
+      "url": "https://crates.io/crates/zmij/1.0.23"
+    },
+    {
+      "name": "zopfli",
+      "version": "0.8.4",
+      "license": "Apache-2.0",
+      "url": "https://crates.io/crates/zopfli/0.8.4"
+    },
+    {
+      "name": "zstd",
+      "version": "0.13.4",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/zstd/0.13.4"
+    },
+    {
+      "name": "zstd-safe",
+      "version": "7.4.0",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/zstd-safe/7.4.0"
+    },
+    {
+      "name": "zstd-sys",
+      "version": "2.1.2+zstd.1.5.7",
+      "license": "BSD-3-Clause",
+      "url": "https://crates.io/crates/zstd-sys/2.1.2+zstd.1.5.7"
+    },
+    {
+      "name": "zune-core",
+      "version": "0.5.3",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "url": "https://crates.io/crates/zune-core/0.5.3"
+    },
+    {
+      "name": "zune-inflate",
+      "version": "0.2.54",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "url": "https://crates.io/crates/zune-inflate/0.2.54"
+    },
+    {
+      "name": "zune-jpeg",
+      "version": "0.5.15",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "url": "https://crates.io/crates/zune-jpeg/0.5.15"
+    }
+  ],
+  "mplSources": [
+    {
+      "name": "cssparser",
+      "version": "0.37.0",
+      "url": "https://static.crates.io/crates/cssparser/cssparser-0.37.0.crate",
+      "sha256": "8c9cdaae01d5ed7882b04d795e7f752f46ff52d2fa3b50a20d28c464510bba98",
+      "modified": false
+    },
+    {
+      "name": "dtoa-short",
+      "version": "0.3.5",
+      "url": "https://static.crates.io/crates/dtoa-short/dtoa-short-0.3.5.crate",
+      "sha256": "cd1511a7b6a56299bd043a9c167a6d2bfb37bf84a6dfceaba651168adfb43c87",
+      "modified": false
+    },
+    {
+      "name": "option-ext",
+      "version": "0.2.0",
+      "url": "https://static.crates.io/crates/option-ext/option-ext-0.2.0.crate",
+      "sha256": "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d",
+      "modified": false
+    },
+    {
+      "name": "selectors",
+      "version": "0.38.0",
+      "url": "https://static.crates.io/crates/selectors/selectors-0.38.0.crate",
+      "sha256": "8adfa1c298912827b8a28b223b3b874357397ae706e6190acd9bf28cee99114d",
+      "modified": false
+    },
+    {
+      "name": "symphonia",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia/symphonia-0.5.5.crate",
+      "sha256": "5773a4c030a19d9bfaa090f49746ff35c75dfddfa700df7a5939d5e076a57039",
+      "modified": false
+    },
+    {
+      "name": "symphonia-bundle-flac",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-bundle-flac/symphonia-bundle-flac-0.5.5.crate",
+      "sha256": "c91565e180aea25d9b80a910c546802526ffd0072d0b8974e3ebe59b686c9976",
+      "modified": false
+    },
+    {
+      "name": "symphonia-bundle-mp3",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-bundle-mp3/symphonia-bundle-mp3-0.5.5.crate",
+      "sha256": "4872dd6bb56bf5eac799e3e957aa1981086c3e613b27e0ac23b176054f7c57ed",
+      "modified": false
+    },
+    {
+      "name": "symphonia-codec-aac",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-codec-aac/symphonia-codec-aac-0.5.5.crate",
+      "sha256": "4c263845aa86881416849c1729a54c7f55164f8b96111dba59de46849e73a790",
+      "modified": false
+    },
+    {
+      "name": "symphonia-codec-adpcm",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-codec-adpcm/symphonia-codec-adpcm-0.5.5.crate",
+      "sha256": "2dddc50e2bbea4cfe027441eece77c46b9f319748605ab8f3443350129ddd07f",
+      "modified": false
+    },
+    {
+      "name": "symphonia-codec-alac",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-codec-alac/symphonia-codec-alac-0.5.5.crate",
+      "sha256": "8413fa754942ac16a73634c9dfd1500ed5c61430956b33728567f667fdd393ab",
+      "modified": false
+    },
+    {
+      "name": "symphonia-codec-pcm",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-codec-pcm/symphonia-codec-pcm-0.5.5.crate",
+      "sha256": "4e89d716c01541ad3ebe7c91ce4c8d38a7cf266a3f7b2f090b108fb0cb031d95",
+      "modified": false
+    },
+    {
+      "name": "symphonia-codec-vorbis",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-codec-vorbis/symphonia-codec-vorbis-0.5.5.crate",
+      "sha256": "f025837c309cd69ffef572750b4a2257b59552c5399a5e49707cc5b1b85d1c73",
+      "modified": false
+    },
+    {
+      "name": "symphonia-core",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-core/symphonia-core-0.5.5.crate",
+      "sha256": "ea00cc4f79b7f6bb7ff87eddc065a1066f3a43fe1875979056672c9ef948c2af",
+      "modified": false
+    },
+    {
+      "name": "symphonia-format-caf",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-format-caf/symphonia-format-caf-0.5.5.crate",
+      "sha256": "b8faf379316b6b6e6bbc274d00e7a592e0d63ff1a7e182ce8ba25e24edd3d096",
+      "modified": false
+    },
+    {
+      "name": "symphonia-format-isomp4",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-format-isomp4/symphonia-format-isomp4-0.5.5.crate",
+      "sha256": "243739585d11f81daf8dac8d9f3d18cc7898f6c09a259675fc364b382c30e0a5",
+      "modified": false
+    },
+    {
+      "name": "symphonia-format-mkv",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-format-mkv/symphonia-format-mkv-0.5.5.crate",
+      "sha256": "122d786d2c43a49beb6f397551b4a050d8229eaa54c7ddf9ee4b98899b8742d0",
+      "modified": false
+    },
+    {
+      "name": "symphonia-format-ogg",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-format-ogg/symphonia-format-ogg-0.5.5.crate",
+      "sha256": "2b4955c67c1ed3aa8ae8428d04ca8397fbef6a19b2b051e73b5da8b1435639cb",
+      "modified": false
+    },
+    {
+      "name": "symphonia-format-riff",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-format-riff/symphonia-format-riff-0.5.5.crate",
+      "sha256": "c2d7c3df0e7d94efb68401d81906eae73c02b40d5ec1a141962c592d0f11a96f",
+      "modified": false
+    },
+    {
+      "name": "symphonia-metadata",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-metadata/symphonia-metadata-0.5.5.crate",
+      "sha256": "36306ff42b9ffe6e5afc99d49e121e0bd62fe79b9db7b9681d48e29fa19e6b16",
+      "modified": false
+    },
+    {
+      "name": "symphonia-utils-xiph",
+      "version": "0.5.5",
+      "url": "https://static.crates.io/crates/symphonia-utils-xiph/symphonia-utils-xiph-0.5.5.crate",
+      "sha256": "ee27c85ab799a338446b68eec77abf42e1a6f1bb490656e121c6e27bfbab9f16",
+      "modified": false
+    }
+  ],
+  "runtimeFiles": [
+    {
+      "path": "concrt140.dll",
+      "bytes": 368064,
+      "sha256": "8efda0374a4b4df975feeefbea3d86cafdd36802a0144c3d261295bd268071c7"
+    },
+    {
+      "path": "dxcompiler.dll",
+      "bytes": 16791552,
+      "sha256": "c38231ce775691d23b69771bff3b46c47cd1c54ebb4da926f4f5aec4dea4b314"
+    },
+    {
+      "path": "msvcp140.dll",
+      "bytes": 652136,
+      "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+    },
+    {
+      "path": "msvcp140_1.dll",
+      "bytes": 35696,
+      "sha256": "1c6522f4d005539109aa040f063659704bfda94a224142f50942573cfbcf7ec9"
+    },
+    {
+      "path": "msvcp140_2.dll",
+      "bytes": 271800,
+      "sha256": "56318c983acc3914f8523be61f6b1f1c91e6c1ae4b6c531169882aa59baaec6b"
+    },
+    {
+      "path": "msvcp140_atomic_wait.dll",
+      "bytes": 58736,
+      "sha256": "8b10c6bd4c3c427ce7c8be96ef0fef0f8187bc236962be62a03caef834b37dcd"
+    },
+    {
+      "path": "msvcp140_codecvt_ids.dll",
+      "bytes": 31080,
+      "sha256": "695dbb4921cc1536429d238488cbee73581357a2fa05bb5c87b0f6ae48efcaca"
+    },
+    {
+      "path": "vccorlib140.dll",
+      "bytes": 351600,
+      "sha256": "d247b63cf9b93a5769b5ac205e10fe29029c8ddce1b800159dc6061a36a1c149"
+    },
+    {
+      "path": "vcruntime140.dll",
+      "bytes": 176488,
+      "sha256": "eb1ee979bf02324712346e5bdbfc59c785388bc50d18cc2688aae4b0734915a0"
+    },
+    {
+      "path": "vcruntime140_1.dll",
+      "bytes": 50544,
+      "sha256": "a14b4a42a2c6df04d6d53a8340816023d953406f7f3d94996c7cab30c414ff63"
+    },
+    {
+      "path": "vcruntime140_threads.dll",
+      "bytes": 38840,
+      "sha256": "44a0a0b925242699f2b31bf40a43b54ab3513584dfe7869521d1983e40ea1f06"
+    },
+    {
+      "path": "webgpu_dawn.dll",
+      "bytes": 6517760,
+      "sha256": "e894993b3a840f358862d2d71ecf39cdc4c3cef9e8fccc9777ccfac2fb955525"
+    },
+    {
+      "path": "llama/concrt140.dll",
+      "bytes": 368064,
+      "sha256": "8efda0374a4b4df975feeefbea3d86cafdd36802a0144c3d261295bd268071c7"
+    },
+    {
+      "path": "llama/ggml-base.dll",
+      "bytes": 719872,
+      "sha256": "69b350499568bd7bf134546c174c198474b048a2b78ec5e342d6bb79519ed11d"
+    },
+    {
+      "path": "llama/ggml-cpu-alderlake.dll",
+      "bytes": 1142784,
+      "sha256": "430f514bf1c3af97e5c3e2d734cf8dba9985e4b493ad962ef477e651d014fc3e"
+    },
+    {
+      "path": "llama/ggml-cpu-cannonlake.dll",
+      "bytes": 1261568,
+      "sha256": "d41edb652d5ce00f8e0ace315c0b5ad708e1647c5feeb38ab8aee3fbdf8f0c66"
+    },
+    {
+      "path": "llama/ggml-cpu-cascadelake.dll",
+      "bytes": 1264640,
+      "sha256": "bcc083386d5c14e323b586ca62c533fe2d60ba408e16aa13820f04f3c06849f0"
+    },
+    {
+      "path": "llama/ggml-cpu-haswell.dll",
+      "bytes": 1144320,
+      "sha256": "9a4c7bed8a303895b148632d75d96da8a51568e74a26796e4166561c901b2efc"
+    },
+    {
+      "path": "llama/ggml-cpu-icelake.dll",
+      "bytes": 1264640,
+      "sha256": "e84b702563c26e5b7ba26f65a208c502719002e74d146c94a8cb93aede98861e"
+    },
+    {
+      "path": "llama/ggml-cpu-sandybridge.dll",
+      "bytes": 1152512,
+      "sha256": "459d9f7a13de31f725037b9c45c154c112c867d05c1c649665e658a7281424df"
+    },
+    {
+      "path": "llama/ggml-cpu-skylakex.dll",
+      "bytes": 1261568,
+      "sha256": "693eb8361f89da86f87afa43dcc3428a98a98d0e1581289cefbfcf1e61b17627"
+    },
+    {
+      "path": "llama/ggml-cpu-sse42.dll",
+      "bytes": 864256,
+      "sha256": "618aa6b7432702110b7c4df7600c45942b50fc7894a67ea2275b7918095be84e"
+    },
+    {
+      "path": "llama/ggml-cpu-x64.dll",
+      "bytes": 870400,
+      "sha256": "a4e4d77e279daed20bfa79db82f19fec44e3daa7d5bd42b34351b989f2600e2a"
+    },
+    {
+      "path": "llama/ggml-vulkan.dll",
+      "bytes": 41877504,
+      "sha256": "5f68dce1914a5dad5cf87de5a3bba43a5c91bdbde7d8fd844c6678d3c5d87985"
+    },
+    {
+      "path": "llama/ggml.dll",
+      "bytes": 59904,
+      "sha256": "ef960a8c41c55cb717f68e431acb678d54ecce148f098f76e37bc899e6ec2546"
+    },
+    {
+      "path": "llama/llama-common.dll",
+      "bytes": 8650752,
+      "sha256": "196cfe239337d5f11373182ce6521a9fbc81e5aaf4dd6825229de9b2f7dc7c88"
+    },
+    {
+      "path": "llama/llama-server-impl.dll",
+      "bytes": 3897344,
+      "sha256": "4951d4815d3786d22b118dd9bec25839d58dc612b701cf3f4b923063620eb30f"
+    },
+    {
+      "path": "llama/llama-server.exe",
+      "bytes": 10752,
+      "sha256": "257f2432a433bea12fc2cd08af11a2d00922f96425bc39b67b4bd0bc6c795d5b"
+    },
+    {
+      "path": "llama/llama.dll",
+      "bytes": 3054080,
+      "sha256": "05da2ba456ce156a461a4bda371359069f1e10deaf01cff8e6eb1c823ad41fe0"
+    },
+    {
+      "path": "llama/msvcp140.dll",
+      "bytes": 652136,
+      "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+    },
+    {
+      "path": "llama/msvcp140_1.dll",
+      "bytes": 35696,
+      "sha256": "1c6522f4d005539109aa040f063659704bfda94a224142f50942573cfbcf7ec9"
+    },
+    {
+      "path": "llama/msvcp140_2.dll",
+      "bytes": 271800,
+      "sha256": "56318c983acc3914f8523be61f6b1f1c91e6c1ae4b6c531169882aa59baaec6b"
+    },
+    {
+      "path": "llama/msvcp140_atomic_wait.dll",
+      "bytes": 58736,
+      "sha256": "8b10c6bd4c3c427ce7c8be96ef0fef0f8187bc236962be62a03caef834b37dcd"
+    },
+    {
+      "path": "llama/msvcp140_codecvt_ids.dll",
+      "bytes": 31080,
+      "sha256": "695dbb4921cc1536429d238488cbee73581357a2fa05bb5c87b0f6ae48efcaca"
+    },
+    {
+      "path": "llama/mtmd.dll",
+      "bytes": 2874368,
+      "sha256": "51aa5d3dc083964b7b625ac59ecacea4579367b6fabdd495175d2668b5991bf2"
+    },
+    {
+      "path": "llama/vccorlib140.dll",
+      "bytes": 351600,
+      "sha256": "d247b63cf9b93a5769b5ac205e10fe29029c8ddce1b800159dc6061a36a1c149"
+    },
+    {
+      "path": "llama/vcomp140.dll",
+      "bytes": 213864,
+      "sha256": "294397f642d824a97de354aa625f993a97f34d729eca1bde56d5a897ae574888"
+    },
+    {
+      "path": "llama/vcruntime140.dll",
+      "bytes": 176488,
+      "sha256": "eb1ee979bf02324712346e5bdbfc59c785388bc50d18cc2688aae4b0734915a0"
+    },
+    {
+      "path": "llama/vcruntime140_1.dll",
+      "bytes": 50544,
+      "sha256": "a14b4a42a2c6df04d6d53a8340816023d953406f7f3d94996c7cab30c414ff63"
+    },
+    {
+      "path": "llama/vcruntime140_threads.dll",
+      "bytes": 38840,
+      "sha256": "44a0a0b925242699f2b31bf40a43b54ab3513584dfe7869521d1983e40ea1f06"
+    }
+  ],
+  "microsoftRuntime": {
+    "license": "Microsoft Visual Studio Distributable Code terms; not MIT",
+    "distributionList": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution",
+    "sourceFolder": "VC\\Redist\\MSVC\\14.52.37025\\x64\\Microsoft.VC145.CRT",
+    "openmpSourceFolder": "VC\\Redist\\MSVC\\14.52.37025\\x64\\Microsoft.VC145.OpenMP",
+    "files": [
+      "concrt140.dll",
+      "msvcp140.dll",
+      "msvcp140_1.dll",
+      "msvcp140_2.dll",
+      "msvcp140_atomic_wait.dll",
+      "msvcp140_codecvt_ids.dll",
+      "vccorlib140.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll",
+      "vcruntime140_threads.dll",
+      "llama/concrt140.dll",
+      "llama/msvcp140.dll",
+      "llama/msvcp140_1.dll",
+      "llama/msvcp140_2.dll",
+      "llama/msvcp140_atomic_wait.dll",
+      "llama/msvcp140_codecvt_ids.dll",
+      "llama/vccorlib140.dll",
+      "llama/vcruntime140.dll",
+      "llama/vcruntime140_1.dll",
+      "llama/vcruntime140_threads.dll",
+      "llama/vcomp140.dll"
+    ],
+    "unmodified": true
+  }
+}

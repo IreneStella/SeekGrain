@@ -1,0 +1,38 @@
+{
+  "runtime": "Visual C++ V14 Redistributable and Runtime 2026 / VC145",
+  "official": [
+    {
+      "language": "zh-CN",
+      "id": "Cpp_v14_CHS.2052",
+      "updated": "2025-10-01",
+      "paragraphs": 41,
+      "page": "https://visualstudio.microsoft.com/zh-hans/license-terms/vs2026-ga-visualcpp-v14-redist-runtime/",
+      "docx": "https://visualstudio.microsoft.com/wp-content/uploads/2026/08/Visual-C-V14-License-Redistributable_and_Runtime_CHS-1.docx",
+      "sha256": "dfc55ca59c0285805dbfaacf933c8446453318e2fdf2415b7cf9664ecf5104f2",
+      "textSha256": "a0dfb01aca6754c7db0c17c478adfcbb2ae77c2f5d5ba7e462676fd577197f0f"
+    },
+    {
+      "language": "zh-Hant",
+      "id": "Cpp_v14_CHT.1028",
+      "updated": "2025-10-01",
+      "paragraphs": 41,
+      "page": "https://visualstudio.microsoft.com/zh-hant/license-terms/vs2026-ga-visualcpp-v14-redist-runtime/",
+      "docx": "https://visualstudio.microsoft.com/wp-content/uploads/2026/08/Visual-C-V14-License-Redistributable_and_Runtime_CHT-1.docx",
+      "sha256": "8c90c9103e40d17ee373c8f1f7d9da9dbb68394bf247df689187e28bb567f313",
+      "textSha256": "a4e2af16d306414d03e3003bf739816cb3bdc1bf244a77e9f7487498fc4225ff"
+    },
+    {
+      "language": "ja",
+      "id": "Cpp_v14_JPN.1041",
+      "updated": "2025-10-01",
+      "paragraphs": 41,
+      "page": "https://visualstudio.microsoft.com/ja/license-terms/vs2026-ga-visualcpp-v14-redist-runtime/",
+      "docx": "https://visualstudio.microsoft.com/wp-content/uploads/2026/08/Visual-C-V14-License-Redistributable_and_Runtime_JPN-1.docx",
+      "sha256": "1f0b8fc6cd1013a6d55a74ad2450e0b47615b27cb46172361cea1c10e0be9b92",
+      "textSha256": "e631695c2a40d308f8cc7921c7c44abb905d36559d122d28c815d7f8103d6223"
+    }
+  ],
+  "reference": "Cpp_v14_ENU.1033 including the Canadian French clauses. The official localized documents end at their respective EULA IDs. Both Traditional Chinese locales use CHT.1028.",
+  "method": "Word visible paragraphs in document order with blank lines for readability. No generated list labels, fonts or layout.",
+  "other": "SeekGrain project translations of END-USER.txt and reference translations of the root MIT LICENSE. Canonical texts alone determine the receipt."
+}

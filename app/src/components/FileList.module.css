@@ -1,0 +1,266 @@
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: scroll;
+  padding: 0 2px var(--chip-room, 12px) 12px;
+  transition: opacity 120ms ease;
+}
+
+.list::-webkit-scrollbar-track {
+  margin-bottom: 8px;
+}
+
+.loading {
+  opacity: 0.55;
+}
+
+.header,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12px 152px 12px 96px 12px 80px 12px 168px;
+  align-items: center;
+  padding: 0 9px;
+  transition: grid-template-columns 260ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.header > :nth-child(1),
+.row > :nth-child(1) {
+  grid-column: 1;
+}
+
+.header > :nth-child(2),
+.row > :nth-child(2) {
+  grid-column: 3;
+}
+
+.header > :nth-child(3),
+.row > :nth-child(3) {
+  grid-column: 5;
+}
+
+.header > :nth-child(4),
+.row > :nth-child(4) {
+  grid-column: 7;
+}
+
+.header > :nth-child(5),
+.row > :nth-child(5) {
+  grid-column: 9;
+}
+
+.header > *,
+.row > * {
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity 160ms ease, visibility 0s;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 34px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sortButton {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sortButton:hover,
+.sorted {
+  color: var(--color-text);
+}
+
+.row {
+  scroll-margin: 36px 0 12px;
+  width: 100%;
+  height: 36px;
+  margin-bottom: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: default;
+}
+
+.header + * {
+  margin-top: 4px;
+}
+
+.row:not(.unreadable):hover {
+  background: var(--color-hover-bg);
+}
+
+.row.unreadable[data-privacy]:hover {
+  background: var(--color-hover-bg);
+}
+
+.row.unreadable[data-privacy]:active {
+  background: var(--color-selected-bg);
+}
+
+.row.selected {
+  background: var(--color-selected-bg);
+  border-color: var(--color-selected-border);
+}
+
+.row.leader {
+  background: var(--color-leader-bg);
+}
+
+.row:focus-visible {
+  outline: none;
+}
+
+.row:focus-visible:not(.selected) {
+  background: var(--color-hover-bg);
+}
+
+.list:focus-visible {
+  outline: none;
+}
+
+.nameCell,
+.statusCell {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon {
+  position: relative;
+  flex: none;
+  width: 30px;
+  display: grid;
+  place-items: center;
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--color-preview-bg);
+  opacity: 0;
+}
+
+.loaded {
+  opacity: 1;
+}
+
+.contain {
+  object-fit: contain;
+}
+
+.name,
+.truncate,
+.cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  min-width: 0;
+}
+
+.cell,
+.statusCell {
+  color: var(--color-text-muted);
+}
+.size {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sortButton.size {
+  justify-content: flex-end;
+}
+
+.unreadable .icon,
+.unreadable .name {
+  opacity: 0.5;
+}
+
+/* Columns are hidden by width via data-narrow rather than @container: WebKit scrolls a container back to the top when its contents change a lot. */
+.statusText,
+.sortLabel {
+  transition: opacity 160ms ease;
+}
+
+.list[data-narrow~="760"] .header,
+.list[data-narrow~="760"] .row {
+  grid-template-columns: minmax(0, 1fr) 12px 152px 0 0 12px 80px 12px 168px;
+}
+
+.list[data-narrow~="760"] .type {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, visibility 0s linear 160ms;
+}
+
+.list[data-narrow~="652"] .header,
+.list[data-narrow~="652"] .row {
+  grid-template-columns: minmax(0, 1fr) 12px 152px 0 0 0 0 12px 168px;
+}
+
+.list[data-narrow~="652"] .size {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, visibility 0s linear 160ms;
+}
+
+.list[data-narrow~="560"] .header,
+.list[data-narrow~="560"] .row {
+  grid-template-columns: minmax(0, 1fr) 12px 152px 0 0 0 0 0 0;
+}
+
+.list[data-narrow~="560"] .modified {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, visibility 0s linear 160ms;
+}
+
+.list[data-narrow~="380"] .header,
+.list[data-narrow~="380"] .row {
+  grid-template-columns: minmax(0, 1fr) 12px 28px 0 0 0 0 0 0;
+}
+
+.list[data-narrow~="380"] .statusText,
+.list[data-narrow~="380"] .status .sortLabel {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .row,
+  .header > *,
+  .row > * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "build": {
+    "beforeBundleCommand": "node scripts/copy-windows-runtime.mjs"
+  },
+  "bundle": {
+    "licenseFile": "runtime/licenses/INSTALLER-LICENSE.txt",
+    "resources": {
+      "runtime/ocr/": "",
+      "runtime/guides/START-HERE.txt": "START-HERE.txt",
+      "runtime/licenses/": "licenses/"
+    },
+    "windows": {
+      "nsis": {
+        "languages": [
+          "English",
+          "SimpChinese",
+          "TradChinese",
+          "Japanese"
+        ],
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "customLanguageFiles": {
+          "TradChinese": "installer/TradChinese.nsh"
+        },
+        "template": "installer/seekgrain.nsi"
+      },
+      "allowDowngrades": false
+    }
+  }
+}

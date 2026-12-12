@@ -1,0 +1,66 @@
+.group {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.button:hover {
+  background: var(--color-hover-bg);
+  color: var(--color-text);
+}
+
+.selected,
+.selected:hover {
+  background: var(--color-selected-bg);
+  color: var(--color-primary);
+}
+
+.entering {
+  animation: toggle-in 260ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+@keyframes toggle-in {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+}
+
+.leaving {
+  animation: toggle-out 200ms cubic-bezier(0.3, 0, 1, 1) forwards;
+}
+
+@keyframes toggle-out {
+  60% {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entering {
+    animation: none;
+  }
+}
