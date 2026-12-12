@@ -1,6 +1,6 @@
 # Download SeekGrain · 下载寻微 · ダウンロード
 
-[GitHub Releases](https://github.com/IreneStella/SeekGrain/releases) · [Terms](licenses/INSTALLER-LICENSE.txt) · [Model comparison](MODELS.md) · [Quick start](QUICKSTART.md) · [Space requirements](SIZES.md)
+[GitHub Releases](https://github.com/IreneStella/SeekGrain/releases) · [Terms](licenses/INSTALLER-LICENSE.txt) · [Model comparison](MODELS.md) · [模型指南](MODELS.zh-CN.md) · [モデルガイド](MODELS.ja.md) · [Quick start](QUICKSTART.md) · [Space requirements](SIZES.md)
 
 | Windows x64 | Download bytes | Installed or extracted bytes |
 |---|---:|---:|

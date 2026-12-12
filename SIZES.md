@@ -19,4 +19,4 @@ The estimates assume an empty model library, compressed OCR files and compressed
 
 インストール後のサイズにはアンインストーラーが含まれます。モデルは別途必要です。ポータブル版には必要なモデルがすべて入っています。展開中は ZIP と展開先の両方に空き容量が必要です。再試行や非圧縮版の取得で通信量が増える場合があります。インデックスや切り替え時の一時ファイルの容量は別途必要です。
 
-[Downloads](DOWNLOADS.md) · [Model comparison](MODELS.md)
+[Downloads](DOWNLOADS.md) · [Model comparison](MODELS.md) · [模型指南](MODELS.zh-CN.md) · [モデルガイド](MODELS.ja.md)

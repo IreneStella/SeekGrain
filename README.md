@@ -2,52 +2,87 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-Find files on your Windows PC by name, by a phrase you remember, or by describing what you saw or heard. SeekGrain searches the folders you choose. Your files stay on your computer.
+SeekGrain is a local multimodal file search application for Windows. It searches documents, photos, recordings and videos by filename, exact text or a natural language description. It can locate relevant pages and passages within files. It indexes only the folders you select. All processing takes place on your computer.
 
-[Download for Windows](DOWNLOADS.md) · [Quick start](QUICKSTART.md) · [Compare models](MODELS.md)
+[Windows downloads](DOWNLOADS.md) · [Quick start](QUICKSTART.md) · [Model guide](MODELS.md)
 
 ![Searching for a beach photo, then finding a video from a notebook](demos/seekgrain-en.gif)
 
 [Watch the full demo](demos/README.md) for examples of searching with an attachment, finding a PDF page and previewing a recording.
 
-## What can I search for?
+## Search features
 
-- **A photo you can picture.** Try “a dog running on the beach”. You can also attach a photo to find similar files or add a few words to narrow the search.
-- **A detail in a document or screenshot.** Type an invoice number, an error code or a line from the text. Open the preview to check the passage or page. OCR makes text in images searchable.
-- **A moment in a recording or video.** Describe a scene or enter a phrase. The suggested starting point can be off, so listen or watch to check it.
+- Search for a photo by describing its content, such as “a dog running on the beach”. OCR also makes text in images searchable.
+- Find words inside a document, then inspect the matching passage and page. Filenames, exact strings and semantic clues work together.
+- Search a recording or video and preview the suggested passage. Playback positions are approximate. SeekGrain does not produce a verbatim transcript.
+- Attach an image or another supported file, add words to narrow the query, or find similar files from a result.
+- Open the global search box with **Ctrl+Shift+Space**. Move through results with the arrow keys, preview with **Space**, and show the file's folder with **Ctrl+Enter**.
 
-Press **Ctrl+Shift+Space** from another app. Use the arrow keys to move through results, **Space** to preview and **Ctrl+Enter** to open the containing folder.
+## Downloads
 
-## Choose a download
+[GitHub Releases](https://github.com/IreneStella/SeekGrain/releases) · **SeekGrain 0.1.0-beta.1** · Windows 11 x64
 
-SeekGrain 0.1.0-beta.1 requires Windows 11 x64 and WebView2. Get it from [GitHub Releases](https://github.com/IreneStella/SeekGrain/releases). Read the [terms](licenses/INSTALLER-LICENSE.txt) and compare the package with `SHA256SUMS.txt`. This Beta is [unsigned](CODE-SIGNING.md). If Windows or your organization blocks it, leave those protections in place.
-
-| Package | What you get |
+| File | Contents and use |
 |---|---|
-| Installer | Installs for your Windows account. Choose a model on first use or import files you already have. |
-| Portable Q8_0 | The standard models are included. Extract the entire ZIP to a writable folder. |
-| Portable BF16 | The higher-precision models are included. This is the largest download. |
+| `SeekGrain_0.1.0-beta.1_x64-setup.exe` | Current-user installer. Choose a model on first use or import local files. |
+| `SeekGrain_0.1.0-beta.1_x64-portable-Q8_0.zip` | Portable edition with the standard Q8_0 models and OCR files. |
+| `SeekGrain_0.1.0-beta.1_x64-portable-BF16.zip` | Portable edition with the high-precision BF16 models and OCR files. |
+| `SeekGrain_0.1.0-beta.1-source.zip` | Source code, license texts and build instructions. Models and application binaries are excluded. |
+| `SHA256SUMS.txt` | Compare the downloaded file with its entry using `Get-FileHash -Algorithm SHA256`. |
 
-**Start with the default Q8_0.** Both Q8_0 and BF16 are supported download presets. In a comparison of 239 searches with known answers on an RTX 5060 Ti, Q8_0 and BF16 each showed a target as the first result 161 times without using **Show more**. The rankings differed on some queries. BF16 uses about 644 MiB more disk space for the models. [See the results and limitations](MODELS.md).
+Before installation or use, read the [full end-user agreement, MIT license and Microsoft runtime terms](licenses/INSTALLER-LICENSE.txt). The localized installer includes the English original after the translation. The application’s terms dialog also lets you view the original. Each Windows user confirms the terms locally. Model downloads and folder access require separate approval. Silent and passive deployments require prior agreement and `/ACCEPTTERMS=1`. [Deployment and distribution terms](DISTRIBUTION-TERMS.md)
 
-For a smaller main file, you can import the listed Q4_K_M with the Q8_0 projector. The Q5_K_M, Q6_K and mixed Q8_0/BF16 pairs in the guide are experimental. Use only trusted files. Switch in **Settings → Index → Model settings**. Changing the pair restarts the app and rebuilds search vectors.
+**This Beta is unsigned.** Windows or your organization may block it. SHA-256 verifies file integrity only. Keep system protections enabled. [Signing policy](CODE-SIGNING.md)
 
-## Start searching
+Both **Standard (Q8_0)** and **High precision (BF16)** are supported download presets. Q8_0 is the default. BF16 preserves more weight precision and takes about 644 MiB more disk space. On one RTX 5060 Ti system, both presets ranked the target first in the initial results for 161 of 239 searches with known targets. [Model comparison and limitations](MODELS.md)
 
-1. Choose your language and read the agreement. For the installer, approve the missing model files or choose **Use local models**.
-2. Add a folder and choose which file types to index. You can exclude subfolders, pause indexing and remove folders later.
-3. Type a search when the first results are ready. Let indexing finish before judging what is missing.
+## Get started
+
+1. Install the application or extract the entire portable ZIP to a writable folder. Keep the runtime and license files. Choose the interface language and review the terms. For the installed edition, approve the missing files or choose **Use local models**.
+2. Add only folders you have permission to read. Exclude sensitive material, choose file types and let initial indexing finish. You can pause indexing or remove folders and indexed data.
+3. Type a name, exact phrase or description and check the preview. Attach a supported file to combine clues.
+4. Adjust language, GPU acceleration, indexing hours and startup behavior in Settings. Indexing may continue after you close the window. Use the tray menu to quit.
 
 > By default, SeekGrain indexes files in the background with reduced resource usage to minimize disruption to your everyday work. If you are indexing a large collection of files and would like to finish sooner, you can enable **Start indexing at full speed** in **Settings → Index**. This mode may use more system resources while indexing.
 
-## What stays on this PC?
+In **Settings → Index → Model settings**, select a preset or import trusted files. Local import also supports the specified Q4_K_M main model with the Q8_0 projector. After verification, restart to switch. Search pauses while vectors are rebuilt. [Supported and experimental pairs](MODELS.md)
 
-Parsing, OCR, indexing and search run locally. Once the models and runtime are installed, you can search offline. No account or telemetry is required. Model downloads contact Hugging Face after you approve them. WebView2 has its own network services.
+Before updating, quit the app and back up its data. Uninstalling keeps data unless you explicitly choose deletion. Original files in indexed folders are preserved. For portable use, back up the entire adjacent `data` folder and keep original files outside it. Review the [quick start guide](QUICKSTART.md) before moving a portable copy or changing startup settings.
 
-The index can reveal file names and contents. Portable copies keep it in the adjacent `data` folder. Quit from the tray and back up your data before updating. [Privacy](PRIVACY.md) · [Known limitations](KNOWN-ISSUES.md)
+## Privacy
 
-## Source and support
+Parsing, OCR, inference, indexing and search run locally. SeekGrain has no account system, telemetry or automatic update service. Model downloads contact Hugging Face only after approval. WebView2 has its own network services. Once the required models and runtimes are present, core search works offline.
 
-SeekGrain is an independent project based on [Mesa](https://github.com/biantsh/mesa), with contributions adapted from [DigUp](https://github.com/ARahim3/DigUp), [DigUp-RS](https://github.com/Ocean572/DigUp-RS) and [DigUpPlus](https://github.com/Sucotasch/DigUpPlus). It uses EmbeddingGemma 2 through llama.cpp. [Build instructions](BUILD.md) · [MIT license](LICENSE) · [Third-party notices](THIRD-PARTY.md)
+The index is unencrypted. Indexes, previews, OCR text, queries and logs can contain sensitive information. Keep them private and avoid sharing a real library or full logs in a public issue. [Privacy details](PRIVACY.md)
+
+## Languages and requirements
+
+The app supports **English, 简体中文, 日本語, 繁體中文（港澳地區） and 繁體中文（台灣地區）**. The installer offers English, Simplified Chinese, a shared Traditional Chinese translation and Japanese.
+
+SeekGrain targets **Windows 11 x64** with Microsoft Edge WebView2 Runtime. GPU inference uses Vulkan. OCR uses Direct3D 12/WebGPU. CPU fallback is available. Testing used an RTX 5060 Ti. Performance and compatibility vary by device.
+
+For an empty model library, estimated downloads are **556.1 MiB** for Q8_0 and **1,474.7 MiB** for BF16. The five files occupy **831.2 MiB** and **1,475.3 MiB** respectively. Allow additional space for extraction, indexes, caches and model changes. The installer may download WebView2 if missing. [Storage requirements](SIZES.md)
+
+## Beta limits
+
+Search can miss files or return weak matches. OCR with mixed scripts, complex Japanese filters, environmental sounds and abstract descriptions remain challenging. Suggested media positions can point to the wrong passage. External page and time navigation and media playback depend on viewer and codec support. [Known limitations](KNOWN-ISSUES.md)
+
+Testing was limited to one Windows system. A clean virtual machine, other devices and a physically disconnected setup were not tested. The document reader can still run out of resources despite its 4 GiB memory limit. Dependency advisories, including those for quick-xml 0.38.4, remain open. [Security policy](SECURITY.md)
+
+## Build from source
+
+Build on Windows x64 with a properly licensed Visual Studio C++ toolchain, Windows SDK, Rust MSVC, Node/npm, CMake/Ninja and Vulkan SDK. Exact versions, locked dependencies and runtime provenance are documented in [BUILD.md](BUILD.md).
+
+```powershell
+Set-Location app
+npm ci
+& ./scripts/build-beta.ps1
+```
+
+## Credits, license and feedback
+
+SeekGrain is an independent project based on [Mesa](https://github.com/biantsh/mesa), retaining its Tauri + React + Rust and llama.cpp foundation. It draws on selected implementations and interaction designs from [DigUp](https://github.com/ARahim3/DigUp), [DigUp-RS](https://github.com/Ocean572/DigUp-RS) and [DigUpPlus](https://github.com/Sucotasch/DigUpPlus). Search uses EmbeddingGemma 2 and OCR. No upstream endorsement is implied.
+
+SeekGrain's own code uses the [MIT license](LICENSE), with Mesa and other upstream notices retained. Models, Microsoft runtimes and other third-party content have separate terms. [Sources and obligations](THIRD-PARTY.md) include model policies and MPL corresponding source.
 
 [Report a bug or suggest a feature](https://github.com/IreneStella/SeekGrain/issues/new/choose) with a small, non-sensitive example. Keep vulnerabilities out of public issues. [Security policy](SECURITY.md)

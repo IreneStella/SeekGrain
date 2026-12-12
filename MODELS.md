@@ -1,62 +1,71 @@
-# Choose a model · 选择模型 · モデルの選び方
+# SeekGrain model guide
 
-[Downloads](DOWNLOADS.md) · [First steps](QUICKSTART.md) · [Model sources and licenses](THIRD-PARTY.md)
+[English](MODELS.md) · [简体中文](MODELS.zh-CN.md) · [日本語](MODELS.ja.md)
 
-## English
+[Project overview](README.md) · [Downloads](DOWNLOADS.md) · [Quick start](QUICKSTART.md) · [Storage](SIZES.md)
 
-**Start with Standard (Q8_0).** It needs 831 MiB for all five files. High precision (BF16) uses 1,475 MiB. On our Windows test PC each preset showed the target first in 161 of 239 searches. Counting results available through **Show more**, each ranked a target first in 166 searches and in the top ten in 207. The order sometimes changed. Choose BF16 if you want to retain more of the original weights’ precision and have the space. The difference in file size does not predict RAM, GPU memory or ranking quality.
+## Choosing a model
 
-- Both Standard (Q8_0 main model and projector, the default) and High precision (BF16 for both files) are supported download presets. Choose either one in the installer edition. A portable copy already has the corresponding pair and all three OCR files. Missing files require your approval, even if you have downloaded other models before.
-- To use your own files, choose **Use local models** or open **Settings → Index → Model settings**. Select the main GGUF, the multimodal projector and the three listed OCR files. Verify the pair and restart. Identical files are reused. Keep the original files available when switching. Search pauses while the app rebuilds vectors.
-- For a smaller main model, SeekGrain supports local import of the exact Q4_K_M file below with the Q8_0 projector. If the GPU check switches processing to the CPU, searches may take longer even with the smaller model. The other four pairs in the tables are experimental. These use Q5_K_M or Q6_K with the Q8_0 projector, or mix Q8_0 and BF16. They require local files, confirmation and a compatibility check. Only import files you trust.
-- To resume a canceled transfer, keep the app open and approve again. If you restart the app, incomplete files will download again. For missing or damaged files, restart and restore the same contents or approve the missing files. Check free space and preserve the originals. [Storage details](SIZES.md)
+**Standard (Q8_0)** is the recommended default. **High precision (BF16)** preserves more of the original weight precision and needs about 644 MiB more disk space. On one Windows PC with automatic backend selection, each preset placed a target first in the initial results for **161 of 239** searches. Rankings differed on individual queries.
 
-## 简体中文
+Both presets are officially supported. The installed edition offers both on first use. Each portable edition includes its own pair and the same three OCR files. Each row lists the main model first and the multimodal projector second.
 
-**建议先用标准精度 Q8_0。** 五个文件共约 831 MiB，高精度 BF16 约 1,475 MiB。在同一台 Windows 电脑上，239 条有目标查询中，两种预设各有 161 条直接把目标排在首位。计入「查看更多」中的候选后，各有 166 条首位命中，207 条进入前十。个别查询的排序有所不同。如果想尽量保留原始权重的精度、磁盘空间也足够，可以选 BF16。文件大小不能直接说明内存、显存用量或检索效果。
+| Main + projector | Availability | Files incl. OCR (MiB) |
+| --- | --- | ---: |
+| Q8_0 + Q8_0 | Standard · default | 831.2 |
+| BF16 + BF16 | High precision | 1475.3 |
+| Q4_K_M + Q8_0 | Supported local import | 709.0 |
+| Q5_K_M + Q8_0 | Experimental import | 738.7 |
+| Q6_K + Q8_0 | Experimental import | 770.1 |
+| BF16 + Q8_0 | Experimental import | 1067.9 |
+| Q8_0 + BF16 | Experimental import | 1238.7 |
 
-- 正式支持两种下载预设。默认的标准精度使用 Q8_0 主模型和投影，高精度的两个文件均为 BF16。安装版首次使用即可任选一种。便携版已包含对应组合和三个 OCR 文件。即使以前下载过其他模型，补齐缺项仍需重新同意。
-- 首次设置时选择「使用本地模型」，或进入「设置 → 索引 → 模型配置」。选取主模型、投影和三个 OCR 文件。应用会复用内容相同的文件。验证后重启即可切换。重建向量期间会暂停搜索，请保持原始文件可用。
-- 如需更小的主模型，寻微支持从本地导入下表指定的 Q4_K_M，搭配 Q8_0 投影。显卡校验未通过时会改用 CPU，可能更慢。表中 Q5_K_M、Q6_K 搭配 Q8_0 投影，以及 Q8_0 和 BF16 混用的两种组合仅供实验，需导入可信文件、确认来源并通过兼容性验证。
-- 取消后保持应用开启，重新同意即可在本次运行中续传。重启后，未完成的文件需要重新下载。如有缺失或损坏，请重启并恢复内容相同的副本，或同意补齐缺项。请保留原件并预留[足够空间](SIZES.md)。
+Q4_K_M is supported only with the specific local file listed below and the Q8_0 projector. A smaller model can still be slower if the GPU check triggers a switch to CPU processing. The four experimental pairs require trusted local files, explicit confirmation and a compatibility check. Neither file size nor weight precision predicts memory use or search quality.
 
-## 繁體中文（港澳地區）
+## Setup and recovery
 
-建議先用標準精度 Q8_0。五個檔案共約 831 MiB。高精度 BF16 約佔 1,475 MiB，未必搜得更準。在同一部電腦測試的 239 次搜尋中，兩者各有 161 次直接將目標排在首位。計入展開後的結果，則各有 166 次。安裝版首次使用可直接選擇，便攜版已包含所需模型。如要轉換組合，可在設定的索引頁匯入可信的主模型、投影及三個 OCR 檔案，核對後重新啟動。重新建立向量期間會暫停搜尋。兩款下載預設均獲正式支援。主模型和投影預設均為 Q8_0，高精度則同為 BF16。另支援從本機匯入下表指定的 Q4_K_M，配合 Q8_0 投影使用。表中其餘四款組合只供實驗，須自行匯入、確認來源並通過相容性檢查。取消下載後，請保持程式開啟並再次同意，便可續傳。
+1. Select a preset or **Use local models** on first use. Later, open **Settings → Index → Model settings**. For a local import, select the main GGUF, projector and three OCR files, or the folder containing them. SeekGrain reuses identical files and leaves the originals in place.
+2. Check the source and approve any missing downloads separately, even after a previous download. With an empty library, estimated transfers are 556.1 MiB for Q8_0 and 1,474.7 MiB for BF16. Retries or uncompressed downloads can increase these totals.
+3. Finish indexing before switching. Keep the indexed files accessible and allow space for both pairs and temporary copies of the index. Verify the selection, confirm the change and restart. Changing the pair, including switching back, pauses search while SeekGrain rebuilds the vectors.
 
-## 繁體中文（台灣地區）
+### Interrupted download
 
-建議先使用標準精度 Q8_0。五個檔案共約 831 MiB。高精度 BF16 約占 1,475 MiB，搜尋結果不一定更準。在同一台電腦測試的 239 次搜尋中，兩者各有 161 次直接將目標排在第一位。計入展開後的結果，則各有 166 次。安裝版首次使用即可選擇，免安裝版已包含所需模型。您可在設定的索引頁面匯入可信的主模型、投影和三個 OCR 檔案，通過驗證後重新啟動。重建向量期間會暫停搜尋。兩種下載預設皆正式支援。主模型和投影預設皆為 Q8_0，高精度則皆為 BF16。也支援從本機匯入下表指定的 Q4_K_M，搭配 Q8_0 投影使用。表中其餘四種組合僅供實驗，須自行匯入、確認來源並通過相容性檢查。取消下載後，請保持程式開啟並再次同意，即可續傳。
+After canceling, leave the app open and approve the transfer again to resume it. After a restart, incomplete files download from the beginning.
 
-## 日本語
+### Missing or damaged files
 
-**まずは標準の Q8_0 がおすすめです。** ダウンロード用のプリセットは 2 種類を正式にサポートしています。メインモデルとプロジェクターは標準設定では両方とも Q8_0、高精度では両方とも BF16 です。 必要なファイルは五つで、合計約 831 MiB です。高精度の BF16 は約 1,475 MiB です。1 台の Windows パソコンで検索した 239 件のうち、どちらも 161 件で目的のファイルが最初から先頭に表示されました。「さらに表示」で見られる候補も含めると、それぞれ 166 件で先頭に、207 件で上位 10 件に入りました。個々の順位は変わることがあります。重みの精度を重視し、空き容量に余裕がある場合は BF16 を選べます。ファイルサイズだけではメモリ使用量や検索の精度は判断できません。
+Restart and restore identical copies through local import to reuse the index, or approve the missing preset files. If a switch is canceled or fails, the previous selection and vectors are retained. Check available space and file access before retrying.
 
-- インストーラー版では初回にどちらでも選べます。ポータブル版には対応するモデルと OCR ファイルが入っています。以前に別のモデルを取得した場合でも、不足分のダウンロードには同意が必要です。
-- 初回に手元のファイルを使うか、「設定 → インデックス → モデル設定」でメインモデル、プロジェクター、三つの OCR ファイルを選んでください。同じ内容のファイルは再利用されます。検証後に再起動すると組み合わせが変わります。ベクトルの再作成中は検索が一時停止するため、元のファイルを移動しないでください。
-- 下表で指定した Q4_K_M と Q8_0 プロジェクターの組み合わせは、ローカルからの取り込みに対応しています。GPU の整合性チェックで CPU に切り替わるとかえって時間がかかることがあります。表の残りの 4 通りは実験用です。Q5_K_M または Q6_K に Q8_0 プロジェクターを使う場合と、Q8_0 と BF16 を混在させる場合が該当します。信頼できるファイルを取り込み、入手元を確認して検証してください。
-- ダウンロードを中止しても、アプリを閉じずにもう一度同意すれば続きから取得できます。再起動後は途中のファイルを使いません。破損や不足がある場合は再起動し、同じ内容のファイルを戻すか、不足分を取得してください。[必要な空き容量](SIZES.md)
+## Search results
 
-## Results · 对比结果 · 比較結果
+### Test setup and metrics
 
-Main + projector · 主模型 + 投影 · メイン + プロジェクター
+- Windows 11 x64, AMD Ryzen AI 7 H 450, 31.2 GiB usable RAM, NVIDIA GeForce RTX 5060 Ti, EmbeddingGemma 2, 256 dimensions, llama.cpp b12024.
+- Each pair and backend policy used a fresh full-speed index of the same 243 files spanning text, images, documents, audio and video. Four were skipped and ten failed, including empty or damaged inputs. The remaining 229 files produced 1,277 vectors. All target files had vectors.
+- The 239 searches with known targets covered Chinese, English, Japanese, exact strings and file attachments. There were 21 separate searches without a target. Both runs of the 260 queries used the same index for each configuration. No first correct rank changed on the repeat run. Related queries and the small sample limit generalization.
 
-| Pair | Files incl. OCR, MiB | Auto | First | Top 5 | Top 10 | MRR@10 | Index, min | Warm p50, ms |
-|---|---:|---|---:|---:|---:|---:|---:|---:|
-| Q4_K_M + Q8_0 | 709.0 | CPU* | 165 | 191 | 205 | 0.744 | 14.0 | 14.0 |
-| Q5_K_M + Q8_0 | 738.7 | CPU* | 166 | 189 | 209 | 0.745 | 15.6 | 22.0 |
-| Q6_K + Q8_0 | 770.1 | CPU* | 169 | 193 | 208 | 0.753 | 15.4 | 21.0 |
-| Q8_0 + Q8_0 | 831.2 | GPU | 166 | 192 | 207 | 0.747 | 2.0 | 9.0 |
-| BF16 + Q8_0 | 1067.9 | GPU | 166 | 191 | 207 | 0.748 | 2.3 | 8.0 |
-| Q8_0 + BF16 | 1238.7 | GPU | 168 | 191 | 208 | 0.752 | 2.1 | 8.0 |
-| BF16 + BF16 | 1475.3 | GPU | 166 | 191 | 207 | 0.748 | 2.2 | 10.0 |
+**Top 1, 5 and 10** count searches with at least one correct file within each cutoff, including candidates available through **Show more**. **Initial #1** counts only targets shown first without expansion. These metrics measure file retrieval. They do not measure page or timestamp accuracy. **MRR@10** averages the reciprocal rank of the first correct file, with zero for a miss in the top ten.
 
-`CPU*` means the embedding model switched to CPU after the GPU check. OCR still used the GPU. 显卡一致性未通过，嵌入模型自动改用 CPU，文字识别仍用显卡。GPU の整合性チェックで、埋め込みモデルの処理が CPU に切り替わった組み合わせです。文字認識には引き続き GPU を使いました。
+### Automatic backend selection
 
-The next table keeps every pair on the same CPU. Its final column measures mean similarity of matched index vectors to BF16. 下面统一使用 CPU。最后一列为相同片段的索引向量与全 BF16 的平均余弦相似度。次の表はすべて同じ CPU での比較です。右端は同じ区間の索引ベクトルを BF16 と比べた平均コサイン類似度です。
+| Main + projector | Initial #1 | Top 1 | Top 5 | Top 10 | MRR@10 | False matches |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q4_K_M + Q8_0 | 160 | 165 | 191 | 205 | 0.744 | 9 |
+| Q5_K_M + Q8_0 | 161 | 166 | 189 | 209 | 0.745 | 10 |
+| Q6_K + Q8_0 | 162 | 169 | 193 | 208 | 0.753 | 9 |
+| Q8_0 + Q8_0 | 161 | 166 | 192 | 207 | 0.747 | 8 |
+| BF16 + Q8_0 | 160 | 166 | 191 | 207 | 0.748 | 8 |
+| Q8_0 + BF16 | 162 | 168 | 191 | 208 | 0.752 | 9 |
+| BF16 + BF16 | 161 | 166 | 191 | 207 | 0.748 | 8 |
 
-| Pair | First | Top 5 | Top 10 | MRR@10 | Cosine |
-|---|---:|---:|---:|---:|---:|
+The **False matches** column counts how often a match appeared by default in the 21 searches without a target. For both presets this happened 8 times, with another 12 showing candidates only after expansion. Of the 239 searches with targets, 170 showed a target in the first ten results without expansion for each preset. Expanding the results brought the first-place count from 161 to 166 and the top-ten count to 207. Audio was more difficult. Both presets found a target in the top ten for 63 of 90 audio queries.
+
+### Common CPU comparison
+
+Both embeddings and OCR ran on the same CPU for all seven pairs. This comparison reduces the effect of different backend choices.
+
+| Main + projector | Top 1 | Top 5 | Top 10 | MRR@10 | Mean cosine |
+| --- | ---: | ---: | ---: | ---: | ---: |
 | Q4_K_M + Q8_0 | 165 | 192 | 205 | 0.744 | 0.989908 |
 | Q5_K_M + Q8_0 | 167 | 188 | 208 | 0.746 | 0.996565 |
 | Q6_K + Q8_0 | 169 | 190 | 209 | 0.754 | 0.998393 |
@@ -65,43 +74,106 @@ The next table keeps every pair on the same CPU. Its final column measures mean 
 | Q8_0 + BF16 | 165 | 191 | 209 | 0.744 | 0.999808 |
 | BF16 + BF16 | 167 | 191 | 206 | 0.750 | 1.000000 |
 
-With both presets on CPU, BF16 ranked the target first in two more searches, while Q8_0 placed it in the top ten in three more. Neither preset led on both measures.
+BF16 placed a target first in two more searches than Q8_0. Q8_0 placed a target in the top ten in three more. Q6_K with the Q8_0 projector had the most first-place hits in this sample and remains experimental.
 
-在同一台电脑上都用 CPU 检索，BF16 把目标排在首位的次数比 Q8_0 多 2 次，Q8_0 把目标排进前十的次数则多 3 次。这些小差距不足以判断哪一种更适合你的文件库。
+To measure **vector fidelity**, we paired 1,277 index vectors by file and position and calculated their mean cosine similarity to the all-BF16 CPU reference. A value near 1 indicates similar vectors. It does not guarantee a better rank or a correct result.
 
-CPU にそろえると、先頭に正解が来た検索は BF16 が 2 件多く、上位 10 件に入った検索は Q8_0 が 3 件多くなりました。わずかな差なので、どちらが適しているかはファイルの内容によって変わります。
+## GPU check and CPU fallback
 
-### Reading the numbers · 如何解读 · 見方
+With automatic selection, each GPU probe must reach a cosine similarity of at least 0.999 against its CPU counterpart for the **same pair**. This check is separate from the BF16 comparison above. On this PC the first three pairs fell back to CPU embeddings. OCR continued on the GPU.
 
-Windows 11 x64 · Ryzen AI 7 H 450 · 31.2 GiB usable RAM · RTX 5060 Ti · EmbeddingGemma 2 · 256 dimensions · llama.cpp b12024 · full-speed indexing
+| Main + projector | Minimum cosine | Embedding backend | OCR |
+| --- | ---: | ---: | ---: |
+| Q4_K_M + Q8_0 | 0.995505 | CPU | GPU |
+| Q5_K_M + Q8_0 | 0.997949 | CPU | GPU |
+| Q6_K + Q8_0 | 0.996823 | CPU | GPU |
+| Q8_0 + Q8_0 | 0.999247 | GPU | GPU |
+| BF16 + Q8_0 | 0.999676 | GPU | GPU |
+| Q8_0 + BF16 | 0.999334 | GPU | GPU |
+| BF16 + BF16 | 0.999872 | GPU | GPU |
 
-The model server alone used up to about 1,289 MiB of dedicated GPU memory with Q8_0 and 1,812 MiB with BF16 in the automatic runs. These sampled peaks exclude the rest of the app and can vary by PC.
+## Indexing, latency and memory
 
-自动选择处理设备时，模型服务的专用显存用量采样峰值约为 1,289 MiB（Q8_0）和 1,812 MiB（BF16）。实际运行还要为应用的其他部分留出空间。
+### Automatic selection
 
-処理デバイスを自動選択したとき、モデルの処理だけで使用した専用 GPU メモリの観測値は、最大で Q8_0 が約 1,289 MiB、BF16 が約 1,812 MiB でした。アプリ全体の必要量はこれより大きくなる場合があります。
+| Main + projector | Index (min) | Cold (ms) | Warm p50 / p95 (ms) | RAM (MiB) | VRAM (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q4_K_M + Q8_0 | 14.0 | 4879 | 14.0 / 24 | 1351.9 | 1210.8 |
+| Q5_K_M + Q8_0 | 15.6 | 5619 | 22.0 / 39 | 1297.9 | 1229.2 |
+| Q6_K + Q8_0 | 15.4 | 6015 | 21.0 / 37 | 1289.8 | 1237.7 |
+| Q8_0 + Q8_0 | 2.0 | 3501 | 9.0 / 23 | 952.2 | 1289.3 |
+| BF16 + Q8_0 | 2.3 | 11098 | 8.0 / 22 | 1169.7 | 1404.3 |
+| Q8_0 + BF16 | 2.1 | 3296 | 8.0 / 36 | 1467.8 | 1699.5 |
+| BF16 + BF16 | 2.2 | 3196 | 10.0 / 39 | 1475.1 | 1811.8 |
 
-Each pair built a new index of the same collection of text, images, documents, audio and video. Of 243 files, four were skipped and ten failed, leaving 229 with embeddings. The 239 searches with targets included Chinese, English, Japanese, exact strings and attachments. Both tables include results available through **Show more**. Audio was harder to find. With automatic backend selection both presets placed the target in the top ten in 63 of 90 audio searches. MRR@10 averages 1 divided by the first correct rank, with zero for a miss. Higher vector similarity does not ensure a better rank. For 21 separate searches without a target, both presets showed a match by default on 8 with automatic backend selection. A suggestion can be wrong. Warm latency measures the search engine’s first page after indexing. System load varied, so timings are approximate. This small collection cannot predict your results.
+### Common CPU
 
-每种组合均用同一批 243 个文件单独建库。4 个未收录，10 个处理失败，229 个成功生成向量。239 条有目标的查询涵盖中英日文、精确字符串及附件。两张表都计入「查看更多」中的候选。音频较难找。自动选择处理设备时，90 条音频查询中，两种预设各有 63 条在前十找到了目标。MRR@10 是首个正确结果排名的倒数均值，前十未命中记零。相似度衡量向量接近程度，不能代表检索正确率。另有 21 条无目标查询，在自动后端下两种预设各有 8 条默认显示匹配项，请核对原件。耗时按全速索引及预热后检索引擎首屏计算，系统负载有波动。样本有限，结果不代表所有设备和文件库。
+| Main + projector | Index (min) | Cold (ms) | Warm p50 / p95 (ms) | RAM (MiB) | VRAM (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q4_K_M + Q8_0 | 12.4 | 1742 | 13.0 / 23 | 1330.2 | 1.4 |
+| Q5_K_M + Q8_0 | 13.4 | 1801 | 18.0 / 33 | 1279.4 | 1.4 |
+| Q6_K + Q8_0 | 13.6 | 1761 | 19.0 / 37 | 1294.2 | 1.4 |
+| Q8_0 + Q8_0 | 15.1 | 1761 | 16.0 / 30 | 1337.6 | 1.4 |
+| BF16 + Q8_0 | 14.7 | 1775 | 16.0 / 28 | 1455.9 | 1.4 |
+| Q8_0 + BF16 | 14.0 | 2216 | 16.0 / 27 | 1731.3 | 1.4 |
+| BF16 + BF16 | 15.3 | 3235 | 17.0 / 30 | 1874.4 | 1.4 |
 
-同じ 243 ファイルで組み合わせごとにインデックスを作り直しました。4 件は対象外、10 件は処理できず、229 件でベクトルを作成できました。正解を決めた 239 件には中国語、英語、日本語、文字列、添付ファイルの検索が含まれます。両方の表で「さらに表示」の候補も数えました。音声の検索は難しく、処理デバイスを自動選択した場合、両プリセットとも 90 件中 63 件で上位 10 件に入りました。MRR@10 は最初の正解の順位の逆数を平均したもので、上位 10 件に正解がなければ 0 とします。ベクトルが似ていても順位が良くなるとは限りません。該当ファイルのない別の 21 件では、自動選択時に両プリセットとも 8 件で一致候補が最初から表示されました。時間は高速モードでのインデックス作成と、その後の検索エンジンの初回表示分を測った目安です。負荷や環境、ファイルの内容によって結果は変わります。
+- **Index** measures time from adding the folder to completion at full speed. This mode is off by default. **Cold** measures the time from reopening an existing index after stopping the model service to receiving the first ten results. System file caches were left intact.
+- **Warm** measures the search engine’s first page after indexing, including attachments or filters and excluding interface animation. The first of three consecutive requests per query contributed to the median (p50) and 95th percentile (p95).
+- **RAM** is the model server’s peak working set. **VRAM** is its sampled peak dedicated GPU memory, including startup checks even for fallback pairs. Samples roughly 1.3 seconds apart can miss brief peaks. These figures exclude the rest of the application and cannot be added to estimate total memory.
+- Each configuration had one independent index build and one cold search. System load varied. Timings, memory and rankings may differ on other devices or collections.
 
-## Files · 文件核对 · ファイルの照合
+## Files, sources and licenses
 
-[Google](https://huggingface.co/google/embeddinggemma-2) · [ggml-org Q8_0 / BF16](https://huggingface.co/ggml-org/embeddinggemma-2-GGUF/tree/6ea3e3a309d12a4779cfda98b8c19800d2d5da71) · [Community imports](https://huggingface.co/prithivMLmods/EmbeddingGemma-2-GGUF/tree/ca17235333e975cb5044987c18316b83258b57e4) · [OCR](https://huggingface.co/biantsh/mesa-models/tree/4523db2f59999b543f29ed799c3970e8227b28c5/onnx/ocr)
+- [Google EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) · [ggml-org Q8_0 and BF16](https://huggingface.co/ggml-org/embeddinggemma-2-GGUF/tree/6ea3e3a309d12a4779cfda98b8c19800d2d5da71) · [Mesa compressed Q8_0](https://huggingface.co/biantsh/mesa-models/tree/4523db2f59999b543f29ed799c3970e8227b28c5/llama.cpp) · [Mesa OCR files](https://huggingface.co/biantsh/mesa-models/tree/4523db2f59999b543f29ed799c3970e8227b28c5/onnx/ocr)
+- [Community conversions for local import](https://huggingface.co/prithivMLmods/EmbeddingGemma-2-GGUF/tree/ca17235333e975cb5044987c18316b83258b57e4) include Q4_K_M, Q5_K_M and Q6_K. SeekGrain downloads only the two supported presets and OCR files, with approval.
+- See the [model notices](licenses/models/SOURCES.md), [Apache 2.0 license](licenses/models/Apache-2.0.txt), [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy) and [third-party notices](THIRD-PARTY.md) for the model cards, OCR sources and applicable terms.
 
-The app downloads only the two supported presets and the three OCR files, with your approval. [Mesa](https://huggingface.co/biantsh/mesa-models/tree/4523db2f59999b543f29ed799c3970e8227b28c5/llama.cpp) provides compressed Q8_0 copies. These hashes identify the uncompressed files. Check the [model notices](licenses/models/SOURCES.md) and [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy). A matching hash confirms file identity only.
+| Unpacked file | Bytes |
+| --- | ---: |
+| `embeddinggemma-2-Q8_0.gguf` | 309,855,456 |
+| `embeddinggemma-2-BF16.gguf` | 557,950,176 |
+| `embeddinggemma-2.Q4_K_M.gguf` | 181,694,752 |
+| `embeddinggemma-2.Q5_K_M.gguf` | 212,758,816 |
+| `embeddinggemma-2.Q6_K.gguf` | 245,764,384 |
+| `mmproj-embeddinggemma-2-Q8_0.gguf` | 554,821,056 |
+| `mmproj-embeddinggemma-2-BF16.gguf` | 982,074,816 |
+| `PP-OCRv6_det_tiny.onnx` | 1,760,696 |
+| `PP-OCRv6_rec_tiny.onnx` | 4,470,077 |
+| `mesa_line_filter.onnx` | 720,412 |
 
-| File | Bytes | SHA-256 |
-|---|---:|---|
-| `PP-OCRv6_det_tiny.onnx` | 1,760,696 | `e987bf563858fea8c3480f4a0377d70d170cd231cab8348f1928b1d29525635f` |
-| `PP-OCRv6_rec_tiny.onnx` | 4,470,077 | `356408c28c7d7134b79bb34da8794ba34b43995d36bc9c161e27650fe8085833` |
-| `embeddinggemma-2-BF16.gguf` | 557,950,176 | `68bae29d62fb8c7d23e98d21fd4662753ddd636e6b62b8a70dfe059a9844f216` |
-| `embeddinggemma-2-Q8_0.gguf` | 309,855,456 | `2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135` |
-| `embeddinggemma-2.Q4_K_M.gguf` | 181,694,752 | `b4cbc2f1035be555f2a98fdf93fe707d5cca75c8b94a30841199ca6de2f465bb` |
-| `embeddinggemma-2.Q5_K_M.gguf` | 212,758,816 | `9984b908bd9a1d8a3c18c61f6ce5d85e5c5521eb0e2489fc3e612d60c490a85b` |
-| `embeddinggemma-2.Q6_K.gguf` | 245,764,384 | `b279ed4cae655b06a2e46fb277ef333dc4e6ba4315a47e021b870c1d4b9b2f1a` |
-| `mesa_line_filter.onnx` | 720,412 | `60f707748d1282b48ee19eeec4b81cc7e01218d1bfc38622824ee4e83f8fc2f4` |
-| `mmproj-embeddinggemma-2-BF16.gguf` | 982,074,816 | `cc8d7eb30a9984c5128d6b1ccdec7510bfce213dc92a840be0d20e2a62b26bcd` |
-| `mmproj-embeddinggemma-2-Q8_0.gguf` | 554,821,056 | `0531309472a6bc6f4b146c3736eee7795ec9db1903c25490d3c937490cef6dd8` |
+### SHA-256
+
+Use `Get-FileHash -Algorithm SHA256` on each unpacked file. A matching digest confirms file identity only. Import files from trusted sources.
+
+```text
+embeddinggemma-2-Q8_0.gguf
+2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135
+
+embeddinggemma-2-BF16.gguf
+68bae29d62fb8c7d23e98d21fd4662753ddd636e6b62b8a70dfe059a9844f216
+
+embeddinggemma-2.Q4_K_M.gguf
+b4cbc2f1035be555f2a98fdf93fe707d5cca75c8b94a30841199ca6de2f465bb
+
+embeddinggemma-2.Q5_K_M.gguf
+9984b908bd9a1d8a3c18c61f6ce5d85e5c5521eb0e2489fc3e612d60c490a85b
+
+embeddinggemma-2.Q6_K.gguf
+b279ed4cae655b06a2e46fb277ef333dc4e6ba4315a47e021b870c1d4b9b2f1a
+
+mmproj-embeddinggemma-2-Q8_0.gguf
+0531309472a6bc6f4b146c3736eee7795ec9db1903c25490d3c937490cef6dd8
+
+mmproj-embeddinggemma-2-BF16.gguf
+cc8d7eb30a9984c5128d6b1ccdec7510bfce213dc92a840be0d20e2a62b26bcd
+
+PP-OCRv6_det_tiny.onnx
+e987bf563858fea8c3480f4a0377d70d170cd231cab8348f1928b1d29525635f
+
+PP-OCRv6_rec_tiny.onnx
+356408c28c7d7134b79bb34da8794ba34b43995d36bc9c161e27650fe8085833
+
+mesa_line_filter.onnx
+60f707748d1282b48ee19eeec4b81cc7e01218d1bfc38622824ee4e83f8fc2f4
+```
