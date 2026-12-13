@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,7 +50,7 @@ const standard = (id) => file(noticesDir, 'standard', `${id}.txt`);
 
 function gather() {
   const mesaLicense = file(app, '..', 'LICENSE');
-  return [
+  const sections = [
   { id: 'mesa', title: 'Mesa', items: [{ name: 'Mesa', license: 'MIT', texts: [mesaLicense] }] },
   // Keep notices for both adapted code and interaction design. DigUpPlus
   // retains the original DigUp copyright notice.
@@ -129,8 +130,13 @@ function gather() {
   },
   { id: 'programs', title: 'Included programs', items: programs() },
   { id: 'javascript', title: 'JavaScript packages', items: merge(npmPackages()) },
-  { id: 'rust', title: 'Rust crates', items: merge(crates()) },
   ];
+  const fonts = [];
+  const rust = merge(crates(fonts));
+  if (fonts.length !== 5) fail('Expected five office2pdf font notices');
+  sections.push({ id: 'document-fonts', title: 'Document fonts', items: fonts });
+  sections.push({ id: 'rust', title: 'Rust crates', items: rust });
+  return sections;
 }
 
 function programs() {
@@ -242,7 +248,46 @@ function programs() {
   return items;
 }
 
-function crates() {
+// Use the license files next to the actual faces. The Noto OFL file has no
+// copyright header, so retain the notices from the fonts' name tables too.
+function documentFonts(pkg) {
+  if (pkg.version !== '0.11.0') fail('Check bundled faces for office2pdf ' + pkg.version);
+  const dir = join(dirname(pkg.manifest_path), 'fonts');
+  function verified(name, digest) {
+    const data = readFileSync(join(dir, name));
+    if (createHash('sha256').update(data).digest('hex') !== digest) fail('Unexpected font resource ' + name);
+    return data;
+  }
+  const ofl = text(verified('OFL-1.1.txt', '6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2').toString());
+  const selawik = text(verified('Selawik-LICENSE.txt', '77b7c2506d4efb22e09c8ccf10159f4956eab3ef7c007fef95de136bcf45300c').toString());
+  const faces = [
+    ['Noto Sans', 'Regular', 'f3961a9cde016d41a4879aecda1474d3a36d6bf54fa0e4643de029cc2248b0e8'],
+    ['Noto Serif', 'Regular', 'a15cfbbc1539d707115111d672d590a3d70d4f74b4c0a315956da20ae19a14e1'],
+    ['Noto Serif', 'Bold', '24ad531e6b05ddad8c3d89572d2c93eb86a6b74e652ce7ee3c3e171de68e84c3'],
+    ['Selawik', 'Regular', 'e9d98518d8ac2817782a9a382430463a2e0793ea68350b695bb727d9a830ee1c'],
+    ['Selawik', 'Bold', 'f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904'],
+  ];
+  return faces.map(([family, weight, sha256]) => {
+    const noto = family.startsWith('Noto');
+    const stem = family.replaceAll(' ', '');
+    const filename = stem + '-' + weight + '.ttf';
+    const data = verified(filename, sha256);
+    const copyright = noto
+      ? 'Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)'
+      : '© 2015 Microsoft Corporation (www.microsoft.com), with Reserved Font Name Selawik. Selawik is a trademark of Microsoft Corporation in the United States and/or other countries.';
+    const trademark = noto ? 'Noto is a trademark of Google LLC.' : 'Selawik is a trademark of the Microsoft group of companies.';
+    const version = noto ? '2.015' : '1.01';
+    for (const value of [copyright, trademark, 'Version ' + version]) {
+      if (!data.includes(Buffer.from(value, 'utf16le').swap16())) fail('Unexpected metadata for ' + filename);
+    }
+    const url = noto ? 'https://github.com/notofonts/latin-greek-cyrillic/releases/tag/' + stem + '-v' + version
+                     : 'https://github.com/microsoft/Selawik/releases/tag/1.01';
+    return { name: family + ' ' + weight, version, filename, sha256, license: 'OFL-1.1', url,
+      note: filename + ' · office2pdf ' + pkg.version, texts: [text(copyright + '\n' + trademark), noto ? ofl : selawik] };
+  });
+}
+
+function crates(fonts) {
   const metadata = JSON.parse(
     execFileSync('cargo', ['metadata', '--format-version', '1', '--locked', '--filter-platform', triple], {
       cwd: tauri,
@@ -271,6 +316,10 @@ function crates() {
     if (p.source == null) continue;
     const expression = p.license ? normalizeExpression(p.license) : null;
     const texts = licenseTexts(dirname(p.manifest_path), expression, p.authors ?? [], p.name, p.license_file);
+    if (p.name === 'office2pdf') {
+      fonts.push(...documentFonts(p));
+      for (const index of fonts.flatMap((face) => face.texts)) if (!texts.includes(index)) texts.push(index);
+    }
     items.push({
       name: p.name,
       version: p.version,

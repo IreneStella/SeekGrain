@@ -28,6 +28,8 @@ Q4_K_M is supported only with the specific local file listed below and the Q8_0 
 2. Check the source and approve any missing downloads separately, even after a previous download. With an empty library, estimated transfers are 556.1 MiB for Q8_0 and 1,474.7 MiB for BF16. Retries or uncompressed downloads can increase these totals.
 3. Finish indexing before switching. Keep the indexed files accessible and allow space for both pairs and temporary copies of the index. Verify the selection, confirm the change and restart. Changing the pair, including switching back, pauses search while SeekGrain rebuilds the vectors.
 
+Older versions may not recognize the current index, even after you switch back to the default Q8_0 pair. Before downgrading, quit SeekGrain, back up the entire application and all its data, and check that the target version can read the index.
+
 ### Interrupted download
 
 After canceling, leave the app open and approve the transfer again to resume it. After a restart, incomplete files download from the beginning.

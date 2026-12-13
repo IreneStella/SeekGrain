@@ -130,6 +130,51 @@
       "url": "https://www.npmjs.com/package/scheduler/v/0.28.0"
     },
     {
+      "name": "Noto Sans Regular",
+      "version": "2.015",
+      "filename": "NotoSans-Regular.ttf",
+      "sha256": "f3961a9cde016d41a4879aecda1474d3a36d6bf54fa0e4643de029cc2248b0e8",
+      "license": "OFL-1.1",
+      "url": "https://github.com/notofonts/latin-greek-cyrillic/releases/tag/NotoSans-v2.015",
+      "note": "NotoSans-Regular.ttf · office2pdf 0.11.0"
+    },
+    {
+      "name": "Noto Serif Regular",
+      "version": "2.015",
+      "filename": "NotoSerif-Regular.ttf",
+      "sha256": "a15cfbbc1539d707115111d672d590a3d70d4f74b4c0a315956da20ae19a14e1",
+      "license": "OFL-1.1",
+      "url": "https://github.com/notofonts/latin-greek-cyrillic/releases/tag/NotoSerif-v2.015",
+      "note": "NotoSerif-Regular.ttf · office2pdf 0.11.0"
+    },
+    {
+      "name": "Noto Serif Bold",
+      "version": "2.015",
+      "filename": "NotoSerif-Bold.ttf",
+      "sha256": "24ad531e6b05ddad8c3d89572d2c93eb86a6b74e652ce7ee3c3e171de68e84c3",
+      "license": "OFL-1.1",
+      "url": "https://github.com/notofonts/latin-greek-cyrillic/releases/tag/NotoSerif-v2.015",
+      "note": "NotoSerif-Bold.ttf · office2pdf 0.11.0"
+    },
+    {
+      "name": "Selawik Regular",
+      "version": "1.01",
+      "filename": "Selawik-Regular.ttf",
+      "sha256": "e9d98518d8ac2817782a9a382430463a2e0793ea68350b695bb727d9a830ee1c",
+      "license": "OFL-1.1",
+      "url": "https://github.com/microsoft/Selawik/releases/tag/1.01",
+      "note": "Selawik-Regular.ttf · office2pdf 0.11.0"
+    },
+    {
+      "name": "Selawik Bold",
+      "version": "1.01",
+      "filename": "Selawik-Bold.ttf",
+      "sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+      "license": "OFL-1.1",
+      "url": "https://github.com/microsoft/Selawik/releases/tag/1.01",
+      "note": "Selawik-Bold.ttf · office2pdf 0.11.0"
+    },
+    {
       "name": "ab_glyph_rasterizer",
       "version": "0.1.10",
       "license": "Apache-2.0",

@@ -31,6 +31,21 @@ cpSync(join(app,'src-tauri/runtime/notices.json'),join(out,'notices.json'));
 const notices=JSON.parse(readFileSync(join(out,'notices.json'),'utf8'));
 const lock=readFileSync(join(app,'src-tauri/Cargo.lock'),'utf8').split('[[package]]');
 const items=notices.sections.flatMap(s=>s.items);
+const fonts = notices.sections.find(s => s.id === 'document-fonts')?.items ?? [];
+if (new Set(fonts.map(f => f.filename)).size !== 5) throw Error('Incomplete document font inventory');
+const fontNotices = ['Document fonts included with office2pdf'];
+for (const face of fonts) {
+  const [header, license] = face.texts.map(i => notices.texts[i]);
+  if (!header || !license?.includes('SIL OPEN FONT LICENSE Version 1.1') || !license.includes('DISCLAIMER') ||
+      !header.includes(face.name.startsWith('Noto') ? 'The Noto Project Authors' : 'Reserved Font Name Selawik')) {
+    throw Error('Incomplete notice for ' + face.filename);
+  }
+  fontNotices.push([face.name + ' ' + face.version, face.filename, face.url, header].join('\n'));
+}
+for (const index of new Set(fonts.map(f => f.texts[1]))) {
+  fontNotices.push(fonts.filter(f => f.texts[1] === index).map(f => f.name).join(', ') + '\n\n' + notices.texts[index]);
+}
+writeFileSync(join(out, 'DOCUMENT-FONTS.txt'), fontNotices.join('\n\n') + '\n');
 const sources=[];
 for(const item of items.filter(i=>i.license==='MPL-2.0')){
  const entry=lock.find(e=>e.includes(`name = "${item.name}"\n`)&&e.includes(`version = "${item.version}"\n`));

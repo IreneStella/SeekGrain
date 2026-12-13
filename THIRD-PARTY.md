@@ -26,7 +26,7 @@ Model sources: [Google](https://huggingface.co/google/embeddinggemma-2), [GGUF c
 
 License records describe actual included components, not an assurance that the entire software has passed a legal/security audit.
 
-Embedded document fonts: Office2pdf 0.11.0 includes Noto Sans/Serif 2.015 and Selawik 1.01 (OFL); Typst assets 0.15.1 retain their composite NOTICE; pdf_oxide 0.3.78 embeds DejaVu Sans under its separate Bitstream Vera/public-domain terms. These are included in the generated notices.
+office2pdf 0.11.0 includes Noto Sans Regular and Noto Serif Regular and Bold (2.015), plus Selawik Regular and Bold (1.01). See the [font notices and full SIL Open Font License 1.1](licenses/DOCUMENT-FONTS.txt) or open **Licenses → Document fonts** in the app. The generated notices include the PDFium copyright and license for the Foxit fonts in the composite NOTICE for typst-assets 0.15.1. They also retain the separate Bitstream Vera license and public domain notice for the DejaVu Sans fonts in pdf_oxide 0.3.78.
 
 The Windows packages use unmodified VC145 Redist files from Visual Studio Community 2026. See the [redistribution list](https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution), [Community terms](licenses/microsoft-vs2026-community.txt), [runtime inventory](licenses/SBOM.json) and [distribution terms](DISTRIBUTION-TERMS.md).
 

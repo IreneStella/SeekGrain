@@ -2,9 +2,9 @@
 
 | Windows x64 | Download bytes | Installed or extracted bytes |
 |---|---:|---:|
-| `SeekGrain_0.1.0-beta.1_x64-setup.exe` | 50,685,307 (48.3 MiB) | 236,706,283 (225.7 MiB) |
-| `SeekGrain_0.1.0-beta.1_x64-portable-Q8_0.zip` | 687,643,800 (655.8 MiB) | 1,108,244,143 (1056.9 MiB) |
-| `SeekGrain_0.1.0-beta.1_x64-portable-BF16.zip` | 931,997,140 (888.8 MiB) | 1,783,592,627 (1701.0 MiB) |
+| `SeekGrain_0.1.0-beta.1_x64-setup.exe` | 50,696,313 (48.3 MiB) | 236,737,493 (225.8 MiB) |
+| `SeekGrain_0.1.0-beta.1_x64-portable-Q8_0.zip` | 687,648,926 (655.8 MiB) | 1,108,275,274 (1056.9 MiB) |
+| `SeekGrain_0.1.0-beta.1_x64-portable-BF16.zip` | 932,002,266 (888.8 MiB) | 1,783,623,758 (1701.0 MiB) |
 
 The installer figure includes its uninstaller and excludes models. Portable totals include all five model files. These are sums of file lengths. Filesystem allocation, Windows components, temporary files, caches and indexes require additional space. Keep room for the ZIP and the extracted folder while unpacking.
 
