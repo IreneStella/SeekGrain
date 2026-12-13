@@ -154,6 +154,7 @@ export interface FolderStatuses {
 }
 
 export interface Progress {
+  generation: number;
   name: string;
   queued: number;
   counting: boolean;
@@ -172,6 +173,7 @@ export interface Progress {
 export function sameProgress(a: Progress | null, b: Progress | null): boolean {
   if (a === null || b === null) return a === b;
   return (
+    a.generation === b.generation &&
     a.name === b.name &&
     a.queued === b.queued &&
     a.counting === b.counting &&
@@ -416,8 +418,8 @@ export const api = {
   
   refineMoment: (path: string, search: number) => invoke<number | null>("refine_moment", { path, search }),
   stopRefining: (path: string, search: number) => invoke<void>("stop_refining", { path, search }),
-  setIndexingPaused: (paused: boolean) => invoke<void>("set_indexing_paused", { paused }),
-  setIndexingTurbo: (enabled: boolean) => invoke<void>("set_indexing_turbo", { enabled }),
+  setIndexingPaused: (paused: boolean, generation: number) => invoke<void>("set_indexing_paused", { paused, generation }),
+  setIndexingTurbo: (enabled: boolean, generation: number) => invoke<void>("set_indexing_turbo", { enabled, generation }),
   getIndexedTypes: () => invoke<Category[]>("get_indexed_types"),
   setIndexedTypes: (types: Category[]) => invoke<Category[]>("set_indexed_types", { types }),
   countIndexedOfType: (kind: Category) => invoke<number>("count_indexed_of_type", { kind }),

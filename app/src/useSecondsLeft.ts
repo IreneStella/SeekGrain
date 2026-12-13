@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import type { Progress } from "./api";
 import { addSample, speedOf, type Sample } from "./eta";
 import { isStill } from "./indexStill";
 
 const NOTHING: Progress = {
+  generation: 0,
   name: "",
   queued: 0,
   counting: false,
@@ -19,25 +20,18 @@ const NOTHING: Progress = {
 };
 
 export function useSecondsLeft(progress: Progress | null): number | null {
-  const { done, total, counting, turbo } = progress ?? NOTHING;
+  const { generation, done, total, counting, turbo, refining } = progress ?? NOTHING;
   const paused = isStill(progress ?? NOTHING);
-  const samples = useRef<Sample[]>([]);
-  const lastDone = useRef(done);
-  const [speed, setSpeed] = useState<number | null>(null);
-  useEffect(() => {
-    const another = done < lastDone.current;
-    lastDone.current = done;
-    if (total === 0 || done >= total) {
-      samples.current = [];
-      setSpeed(null);
-    } else if (paused || counting) {
-      samples.current = [];
-      if (another) setSpeed(null);
-    } else {
-      samples.current = addSample(samples.current, { t: Date.now(), done, turbo });
-      setSpeed((current) => speedOf(samples.current) ?? (another ? null : current));
+  const [samples, setSamples] = useState<Sample[]>([]);
+  useLayoutEffect(() => {
+    if (paused || counting || done >= total) {
+      setSamples([]);
+      return;
     }
-  }, [done, total, paused, counting, turbo]);
-  if (paused || counting || speed === null || total === 0 || done >= total) return null;
+    const sample = { t: Date.now(), generation, done, total, turbo, refining };
+    setSamples((current) => addSample(current, sample));
+  }, [generation, done, total, paused, counting, turbo, refining]);
+  const speed = speedOf(samples);
+  if (paused || counting || speed === null || done >= total) return null;
   return (total - done) / speed;
 }

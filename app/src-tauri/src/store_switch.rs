@@ -367,7 +367,6 @@ mod tests {
                 subfolders: None,
             }],
             &|_| true,
-            0,
         )
         .unwrap();
         (dir, corpus, db)

@@ -121,6 +121,7 @@ pub struct Lines {
 
 pub fn lines(progress: &Progress) -> Lines {
     let Progress {
+        generation: _,
         name,
         queued,
         counting,

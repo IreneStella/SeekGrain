@@ -3,6 +3,9 @@ export interface Sample {
   t: number;
   done: number;
   turbo: boolean;
+  generation: number;
+  refining: boolean;
+  total: number;
 }
 
 export const WINDOW_MS = 30_000;
@@ -10,7 +13,11 @@ const MIN_SPAN_MS = 4_000;
 
 export function addSample(samples: Sample[], sample: Sample): Sample[] {
   const last = samples[samples.length - 1];
-  const kept = last && (sample.done < last.done || sample.turbo !== last.turbo) ? [] : samples.slice();
+  const reset = last && (
+    sample.generation !== last.generation || sample.refining !== last.refining ||
+    sample.turbo !== last.turbo || sample.total !== last.total || sample.done < last.done
+  );
+  const kept = reset ? [] : samples.slice();
   kept.push(sample);
   const cutoff = sample.t - WINDOW_MS;
   while (kept.length > 2 && kept[1].t < cutoff) kept.shift();

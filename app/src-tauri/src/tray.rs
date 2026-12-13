@@ -80,6 +80,7 @@ mod tests {
 
     fn progress() -> Progress {
         Progress {
+            generation: 0,
             name: "照片".into(),
             queued: 0,
             counting: false,

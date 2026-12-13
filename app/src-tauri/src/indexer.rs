@@ -33,27 +33,30 @@ const SMALL_CODE_BYTES: u64 = 3 * 1024;
 
 pub fn work(shared: &Shared) {
     loop {
-        power::follow(shared.is_gentle());
         let seen = shared.control.work_seen();
         if shared.control.is_shut() {
             break;
         }
-        let run = take_next(shared);
+        // Select a pass under the same lock as withdrawal. The preceding
+        // synchronous walk (including all of its callbacks) has returned.
+        let upcoming = {
+            let store = lock(&shared.store);
+            lock(&shared.withdrawn).clear();
+            let _ = shared.finish_if_idle(&store);
+            lock(&shared.progress).upcoming(RUN_MOST)
+        };
+        power::follow(shared.is_gentle());
+        let run = take_next(shared, upcoming);
         if !run.is_empty() {
             power::keep_pace(true);
             do_run(shared, run);
             continue;
         }
-        if !shared.is_busy() {
-            let asked =
-                shared.asked_checks.load(std::sync::atomic::Ordering::SeqCst) && !lock(&shared.quiet).is_empty();
-            if !asked {
-                shared.asked_checks.store(false, std::sync::atomic::Ordering::SeqCst);
-                shared.set_turbo(false);
-                power::follow(true);
-            }
-        }
-        let next = lock(&shared.quiet).next();
+        let next = {
+            let _store = lock(&shared.store);
+            lock(&shared.withdrawn).clear();
+            lock(&shared.quiet).next()
+        };
         if let Some(path) = next {
             power::keep_pace(true);
             check(shared, &path);
@@ -84,19 +87,15 @@ fn deepen(shared: &Shared, seen: u64) -> bool {
     }
     let found = {
         let store = lock(&shared.store);
-        store
-            .shallow_files(DEEPEN_FILES)
-            .and_then(|files| Ok((files, store.shallow_count()?)))
+        store.shallow_files(DEEPEN_FILES)
     };
-    let (files, left) = match found {
+    let files = match found {
         Ok(found) => found,
         Err(e) => {
             eprintln!("SeekGrain: couldn't look for files to index more deeply: {e}");
-            shared.left_to_refine(0);
             return false;
         }
     };
-    shared.left_to_refine(left);
     if files.is_empty() {
         return false;
     }
@@ -132,6 +131,8 @@ fn deepen(shared: &Shared, seen: u64) -> bool {
     }
     {
         let mut store = lock(&shared.store);
+        gone.retain(|path| !shared.withdrawn(path));
+        settled.retain(|path| !shared.withdrawn(path));
         if !gone.is_empty()
             && let Err(e) = store.remove_paths(&gone)
         {
@@ -142,8 +143,12 @@ fn deepen(shared: &Shared, seen: u64) -> bool {
         {
             eprintln!("SeekGrain: couldn't settle files that are no longer indexed: {e}");
         }
+        if !gone.is_empty() || !settled.is_empty() {
+            shared.recount_refining(&store);
+            let _ = shared.finish_if_idle(&store);
+        }
     }
-    if items.is_empty() {
+    if items.is_empty() || shared.control.work_seen() != seen {
         return true;
     }
 
@@ -170,24 +175,26 @@ fn deepen(shared: &Shared, seen: u64) -> bool {
             });
         },
     );
-    if !deepened.is_empty()
-        && let Err(e) = lock(&shared.store).write_scans(&deepened, &|path| shared.wants(path), 0)
-    {
-        eprintln!("SeekGrain: couldn't store files indexed more deeply: {e}");
-        shared.store_failed(&e);
-        return false;
+    if !deepened.is_empty() {
+        let mut store = lock(&shared.store);
+        if let Err(e) = store.write_scans(&deepened, &|path| !shared.withdrawn(path) && shared.wants(path)) {
+            eprintln!("SeekGrain: couldn't store files indexed more deeply: {e}");
+            shared.store_failed(&e);
+            return false;
+        }
+        shared.recount_refining(&store);
+        let _ = shared.finish_if_idle(&store);
     }
     match result {
         Err(e) => {
             eprintln!("SeekGrain: couldn't index files more deeply, so they are left for later: {e}");
             false
         }
-        Ok(()) => !deepened.is_empty() || shared.control.work_seen() != seen,
+        Ok(()) => !deepened.is_empty() || shared.control.changed_since(epoch) || shared.control.work_seen() != seen,
     }
 }
 
-fn take_next(shared: &Shared) -> Vec<Job> {
-    let upcoming = lock(&shared.progress).upcoming(RUN_MOST);
+fn take_next(shared: &Shared, upcoming: Vec<(u64, i64, PathBuf)>) -> Vec<Job> {
     let mut run: Vec<Job> = Vec::new();
     for (ticket, id, root) in upcoming {
         let is_dir = browse::is_folder(&root);
@@ -217,9 +224,8 @@ fn work_on(shared: &Shared, job: Job) {
     shared.wait_while_paused_for(Some(job.ticket));
     await_counts(shared, job.ticket);
     let stored = walk(shared, job.ticket, &job.root);
-    let wanted = lock(&shared.progress).finish_job(job.ticket);
-
     let store = lock(&shared.store);
+    let wanted = lock(&shared.progress).finish_job(job.ticket);
     if wanted
         && stored
         && let Err(e) = store.finish_job(job.id)
@@ -227,10 +233,7 @@ fn work_on(shared: &Shared, job: Job) {
         eprintln!("SeekGrain: couldn't mark indexing of {} as done: {e}", job.root.display());
     }
 
-    if shared.control.is_paused() && !lock(&shared.progress).is_active() {
-        let _ = shared.set_paused(&store, false);
-    }
-    drop(store);
+    let _ = shared.finish_if_idle(&store);
 }
 
 fn walk_files(shared: &Shared, mine: Vec<Job>) {
@@ -253,7 +256,8 @@ fn walk_files(shared: &Shared, mine: Vec<Job>) {
     for job in &mine {
         power::follow(shared.is_gentle());
         walker.stored &= walker.batch.pause_point(shared);
-        match scan_file(&job.root, shared.types()).filter(|_| shared.is_indexed(&job.root)) {
+        let wanted = !shared.withdrawn(&job.root) && shared.is_indexed(&job.root);
+        match wanted.then(|| scan_file(&job.root, shared.types())).flatten() {
             Some(scan) => walker.add_root(scan, &job.root),
             None => walker.release(&job.root),
         }
@@ -267,22 +271,18 @@ fn walk_files(shared: &Shared, mine: Vec<Job>) {
     walker.embed_waiting();
     let stored = walker.stored & walker.batch.store(shared);
     walker.batch.finish_left(shared, stored);
-    drop(walker);
-    end_pause_if_idle(shared);
-}
-
-fn end_pause_if_idle(shared: &Shared) {
-    if shared.control.is_paused() && !lock(&shared.progress).is_active() {
-        let store = lock(&shared.store);
-        let _ = shared.set_paused(&store, false);
-    }
 }
 
 fn check(shared: &Shared, path: &Path) {
+    if !shared.is_indexed(path) || shared.withdrawn(path) {
+        return;
+    }
     if is_gone(path) {
-        if let Err(e) = lock(&shared.store).remove_paths(&[path.to_owned()]) {
+        let mut store = lock(&shared.store);
+        if !shared.withdrawn(path) && let Err(e) = store.remove_paths(&[path.to_owned()]) {
             eprintln!("SeekGrain: couldn't forget {}, which has gone: {e}", path.display());
         }
+        shared.recount_refining(&store);
         return;
     }
     shared.control.wait_while_paused();
@@ -290,12 +290,8 @@ fn check(shared: &Shared, path: &Path) {
         return;
     }
     walk_tree(shared, Tracking::Unseen, path);
-    if lock(&shared.progress).has_waiting() {
+    if !shared.withdrawn(path) && lock(&shared.progress).has_waiting() {
         lock(&shared.quiet).again(path.to_owned());
-    }
-    if shared.control.is_paused() && !lock(&shared.progress).is_active() {
-        let store = lock(&shared.store);
-        let _ = shared.set_paused(&store, false);
     }
 }
 
@@ -312,12 +308,13 @@ const COUNT_POLL: Duration = Duration::from_millis(20);
 
 fn await_counts(shared: &Shared, ticket: u64) {
     loop {
-        let ready = lock(&shared.progress).ready(ticket);
-        match ready {
-            Some(true) => return lock(&shared.progress).release(),
+        let mut progress = lock(&shared.progress);
+        match progress.ready(ticket) {
+            Some(true) => return progress.release(),
             None => return,
             Some(false) => {
-                let next = lock(&shared.progress).next_to_count();
+                let next = progress.next_to_count();
+                drop(progress);
                 match next {
                     Some((ticket, root)) => count_files(shared, ticket, &root),
                     None => {
@@ -425,6 +422,7 @@ fn walk_tree(shared: &Shared, tracking: Tracking, root: &Path) -> bool {
                     let dropped = matches!(tracking, Tracking::Job(ticket) if !lock(&shared.progress).has(ticket));
 
                     let found = if !dropped
+                        && !shared.withdrawn(&dir)
                         && shared.is_indexed(&dir)
                         && !crate::cloud::is_remote(&dir)
                         && (in_progress || !lock(&shared.progress).has_waiting())
@@ -468,7 +466,8 @@ fn walk_tree(shared: &Shared, tracking: Tracking, root: &Path) -> bool {
             }
         });
     } else {
-        match scan_file(root, shared.types()).filter(|_| shared.is_indexed(root)) {
+        let wanted = !shared.withdrawn(root) && shared.is_indexed(root);
+        match wanted.then(|| scan_file(root, shared.types())).flatten() {
             Some(scan) => walker.add_root(scan, root),
             None => walker.release(root),
         }
@@ -477,7 +476,9 @@ fn walk_tree(shared: &Shared, tracking: Tracking, root: &Path) -> bool {
     let stored = walker.stored & walker.batch.store(shared);
     walker.batch.release_marked(shared);
     if let Tracking::Seen(ticket) = walker.batch.tracking {
+        let store = lock(&shared.store);
         lock(&shared.progress).finish_job(ticket);
+        let _ = shared.finish_if_idle(&store);
     }
     stored
 }
@@ -537,6 +538,10 @@ impl<'a> Walker<'a> {
     }
 
     fn show(&mut self, files: usize) {
+        let _store = lock(&self.shared.store);
+        if self.shared.withdrawn(&self.root) {
+            return;
+        }
         let mut progress = lock(&self.shared.progress);
         let ticket = match self.batch.tracking {
             Tracking::Seen(ticket) => ticket,
@@ -644,7 +649,7 @@ impl<'a> Walker<'a> {
         while !left.is_empty() {
             left.retain(|&n| {
                 let path = path_of(&folders, places[n]);
-                let wanted = shared.may_read(&path);
+                let wanted = !shared.withdrawn(&path) && shared.may_read(&path);
                 if !wanted {
                     self.release(&path);
                 }
@@ -665,6 +670,7 @@ impl<'a> Walker<'a> {
                 break;
             }
             self.stored &= self.batch.pause_point(shared);
+            power::follow(shared.is_gentle());
 
             let epoch = shared.control.epoch();
             let breadth_first =
@@ -700,7 +706,6 @@ impl<'a> Walker<'a> {
                             (file.vectors, file.words, file.pages) = (vectors, words, pages);
                             if items[i].shallow {
                                 file.depth = Depth::Shallow;
-                                shared.one_more_to_refine();
                             }
                         }
                         Outcome::NoVector(why) => {
@@ -712,10 +717,6 @@ impl<'a> Walker<'a> {
                         }
                     }
                     let new = new_files.remove(&items[i].path);
-                    if new {
-                        batch.new += 1;
-                        shared.counts.made();
-                    }
                     batch.finished.push(items[i].path.clone());
                     batch.add_file(&folders[folder].path, file);
                     batch.files += 1;
@@ -769,7 +770,6 @@ struct Batch {
     scans: Vec<ScannedDir>,
     finished: Vec<PathBuf>,
     files: usize,
-    new: u64,
     started: Instant,
     tracking: Tracking,
     marked: HashSet<PathBuf>,
@@ -782,7 +782,6 @@ impl Batch {
             scans: Vec::new(),
             finished: Vec::new(),
             files: 0,
-            new: 0,
             started: Instant::now(),
             tracking,
             marked: HashSet::new(),
@@ -847,6 +846,7 @@ impl Batch {
         if jobs.is_empty() {
             return;
         }
+        let store = lock(&shared.store);
         let ids: Vec<i64> = {
             let mut progress = lock(&shared.progress);
             jobs.into_iter()
@@ -855,10 +855,11 @@ impl Batch {
                 .collect()
         };
         if !ids.is_empty()
-            && let Err(e) = lock(&shared.store).finish_jobs(&ids)
+            && let Err(e) = store.finish_jobs(&ids)
         {
             eprintln!("SeekGrain: couldn't mark indexing as done: {e}");
         }
+        let _ = shared.finish_if_idle(&store);
     }
 
     fn finish_left(&mut self, shared: &Shared, stored: bool) {
@@ -889,12 +890,15 @@ impl Batch {
     fn store(&mut self, shared: &Shared) -> bool {
         let mut stored = true;
         if !self.scans.is_empty() {
-            let result =
-                lock(&shared.store).write_scans(&self.scans, &|path| shared.wants(path), mem::take(&mut self.new));
-            if let Err(e) = result {
+            let mut store = lock(&shared.store);
+            self.scans.retain(|scan| !shared.withdrawn(&scan.path));
+            let wanted = |path: &Path| !shared.withdrawn(path) && shared.wants(path);
+            if let Err(e) = store.write_scans(&self.scans, &wanted) {
                 eprintln!("SeekGrain: couldn't store indexed files: {e}");
                 shared.store_failed(&e);
                 stored = false;
+            } else {
+                shared.recount_refining(&store);
             }
         }
         let mut pending = lock(&shared.pending);
@@ -913,12 +917,6 @@ impl Batch {
         self.files = 0;
         self.started = Instant::now();
         stored
-    }
-}
-
-impl Drop for Walker<'_> {
-    fn drop(&mut self) {
-        self.shared.counts.not_stored(mem::take(&mut self.batch.new));
     }
 }
 
@@ -1242,6 +1240,7 @@ mod tests {
             asked_checks: Default::default(),
             breadth_first: Default::default(),
             refining: Default::default(),
+            withdrawn: Default::default(),
             attachments: Default::default(),
             storage: Default::default(),
             index_hours: Default::default(),

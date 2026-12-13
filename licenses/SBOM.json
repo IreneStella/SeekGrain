@@ -1,7 +1,7 @@
 {
   "format": "SeekGrain lightweight SBOM v1",
   "platform": "windows-x64",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "components": [
     {
       "name": "Mesa",

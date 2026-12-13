@@ -1044,6 +1044,41 @@ mod tests {
         }
     }
 
+    #[test]
+    fn speed_controls_reach_the_pipeline_and_expire() {
+        let dir = std::env::temp_dir().join(format!("speed-policy-{}", std::process::id()));
+        let folder = dir.join("scope");
+        fs::create_dir_all(&folder).unwrap();
+        let model = Arc::new(Pipeline::new(Fake::default()));
+        let index = crate::index::Index::open_with(&dir.join("db"), model.clone(), false, None).unwrap();
+        index.set_index_hours(Some(crate::hours::Hours { start: 60, end: 120 }));
+        index.follow_the_clock(0);
+        let limits = || (model.preparers(), model.readers(), model.in_flight());
+        let fast = (model.preparers, model.most_readers(), model.backend.in_flight());
+        let gentle = (1, 1, 1);
+        assert_eq!(limits(), gentle);
+        index.set_always_full_speed(true);
+        assert_eq!(limits(), gentle);
+        index.set(&folder, true).unwrap();
+        assert_eq!(limits(), fast);
+        index.set_turbo(false, None);
+        assert_eq!(limits(), gentle);
+        index.set(&folder, false).unwrap();
+        index.set(&folder, true).unwrap();
+        assert_eq!(limits(), fast);
+        index.set_always_full_speed(false);
+        assert_eq!(limits(), gentle);
+        index.set_turbo(true, None);
+        index.set_paused(true).unwrap();
+        index.set_paused(false).unwrap();
+        assert_eq!(limits(), fast);
+        index.set(&folder, false).unwrap();
+        assert_eq!(limits(), gentle);
+        index.set(&folder, true).unwrap();
+        assert_eq!(limits(), gentle);
+        index.set(&folder, false).unwrap();
+    }
+
     const ENOUGH: &str = "and words enough for the model";
 
     fn texts(tag: &str, contents: &[&str]) -> Vec<Item> {

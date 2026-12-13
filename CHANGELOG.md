@@ -1,3 +1,29 @@
+# SeekGrain 0.1.0-beta.3
+
+## English
+
+Beta 3 fixes the progress bar when you remove a folder and add it again. The new task no longer counts files from the previous run. A temporary speed boost ends when indexing finishes or you cancel all remaining work.
+
+Removing one folder updates the counts for the folders you keep. If you add the same folder again right away, late results and controls from the canceled task are ignored. SeekGrain recalculates the time remaining when the task, stage, total or speed changes.
+
+Full speed is off by default. The lightning button changes the current run only. The setting also applies to future runs. You can upgrade with the same model and index format. Windows proxy support for model downloads is unchanged.
+
+## 简体中文
+
+Beta 3 修复了移除文件夹后重新添加时进度条提前走高的问题。新任务不再计入上一轮已处理的文件。索引完成或全部撤销后，临时加速会自动结束。
+
+只移除部分文件夹时，进度会按保留的范围重新计算。立即重加同一路径时，已撤销任务迟到的结果和暂停、调速请求会被忽略。任务、阶段、总量或速度改变后，寻微会重新估算剩余时间。
+
+全速索引默认关闭。闪电按钮只调整当前任务，「以全速开始索引」设置也会影响后续任务。本次升级沿用原有模型和索引格式，保留了模型下载对 Windows 代理的支持。
+
+## 日本語
+
+Beta 3 では、フォルダーを対象から外して再登録したときに、前回の処理件数が進捗に加算される問題を修正しました。インデックス作成が完了するか、残りの処理をすべて取り消すと、一時的な高速モードは解除されます。
+
+一部のフォルダーを対象から外すと、残った範囲で進捗を計算し直します。同じフォルダーをすぐに再登録しても、取り消した処理の結果や一時停止・速度変更の指示は引き継ぎません。タスク、処理段階、総件数、速度が変わると、残り時間を再計算します。
+
+高速モードは既定でオフです。稲妻ボタンは今回の処理だけに適用され、設定画面での変更は次回以降にも反映されます。モデルとインデックスの形式、モデル取得時の Windows プロキシ対応は従来どおりです。
+
 # SeekGrain 0.1.0-beta.2
 
 ## English

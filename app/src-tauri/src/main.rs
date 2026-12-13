@@ -301,7 +301,7 @@ fn main() {
             let embedder = library.pipeline(&library.active, settings.get().device(), true);
             app.manage(embed::profiles::ManagerState::new(library));
             embedder.warm_up();
-            let index = match index::Index::open_held(&dir, embedder, false, settings.get().indexed_before(), settings.get().index_hours) {
+            let index = match index::Index::open_held(&dir, embedder, settings.get().always_full_speed, settings.get().indexed_before(), settings.get().index_hours) {
                 Ok(index) => index,
                 Err(e) => {
                     eprintln!("SeekGrain: couldn't open the index in {}: {e}", dir.display());
@@ -313,7 +313,6 @@ fn main() {
                     tell_and_quit(&cannot_open_text(&e, &dir));
                 }
             };
-            index.set_always_full_speed(settings.get().always_full_speed);
             index.index_breadth_first();
             let access = folder_access::FolderAccess::open(&dir, app.path().home_dir().ok().as_deref());
             access.indexing(index.indexed_roots().iter().map(std::path::PathBuf::as_path));

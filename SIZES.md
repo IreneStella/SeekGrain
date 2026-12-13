@@ -1,11 +1,11 @@
-# Windows x64 · 0.1.0-beta.2
+# Windows x64 · 0.1.0-beta.3
 
 ## App + models · 程序与模型合计 · アプリとモデルの合計
 
 | Windows x64 | Package download | First model download (est.) | App + 5 model files incl. OCR |
 |---|---:|---:|---:|
 | Installer · Q8_0 | 48.4 MiB | 556.1 MiB | **1,057.2 MiB** |
-| Portable · Q8_0 | 655.8 MiB | Included | **1,057.1 MiB** |
+| Portable · Q8_0 | 655.9 MiB | Included | **1,057.2 MiB** |
 | Installer · BF16 | 48.4 MiB | 1,474.7 MiB | **1,701.3 MiB** |
 | Portable · BF16 | 888.9 MiB | Included | **1,701.2 MiB** |
 
@@ -19,9 +19,9 @@ At the same precision, both editions use nearly the same space. The last column 
 
 | Windows x64 | Download bytes | Installed or extracted bytes |
 |---|---:|---:|
-| `SeekGrain_0.1.0-beta.2_x64-setup.exe` | 50,754,500 (48.4 MiB) | 236,934,101 (226.0 MiB) · App only |
-| `SeekGrain_0.1.0-beta.2_x64-portable-Q8_0.zip` | 687,704,922 (655.8 MiB) | 1,108,471,882 (1,057.1 MiB) · Includes models |
-| `SeekGrain_0.1.0-beta.2_x64-portable-BF16.zip` | 932,058,262 (888.9 MiB) | 1,783,820,366 (1,701.2 MiB) · Includes models |
+| `SeekGrain_0.1.0-beta.3_x64-setup.exe` | 50,730,414 (48.4 MiB) | 236,972,501 (226.0 MiB) · App only |
+| `SeekGrain_0.1.0-beta.3_x64-portable-Q8_0.zip` | 687,712,849 (655.9 MiB) | 1,108,510,282 (1,057.2 MiB) · Includes models |
+| `SeekGrain_0.1.0-beta.3_x64-portable-BF16.zip` | 932,066,189 (888.9 MiB) | 1,783,858,766 (1,701.2 MiB) · Includes models |
 
 The installer’s 226.0 MiB includes the uninstaller and excludes models. Each portable total already includes the models. To keep the ZIP and extracted folder on the same drive, allow about 1,713.0 MiB for Q8_0 or 2,590.1 MiB for BF16, plus the extra space above.
 

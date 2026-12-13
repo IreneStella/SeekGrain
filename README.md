@@ -20,16 +20,16 @@ SeekGrain is a local multimodal file search application for Windows. It searches
 
 ## Downloads
 
-[Verify SHA-256](QUICKSTART.md#sha-256) · **SeekGrain 0.1.0-beta.2** · Windows 11 x64
+[Verify SHA-256](QUICKSTART.md#sha-256) · **SeekGrain 0.1.0-beta.3** · Windows 11 x64
 
-Beta 2 fixes a timeout that could leave model downloads at 0% on networks that require a Windows proxy. SeekGrain checks the route again after each permitted redirect. [Model downloads and Windows proxies](MODELS.md)
+Beta 3 fixes the progress bar when you remove a folder and add it again. The new task no longer counts files from the previous run. A temporary speed boost ends when indexing finishes or you cancel all remaining work. [Release notes](CHANGELOG.md) · [Model downloads and Windows proxies](MODELS.md)
 
 | File | Contents and use |
 |---|---|
-| `SeekGrain_0.1.0-beta.2_x64-setup.exe` | Current-user installer. Choose a model on first use or import local files. |
-| `SeekGrain_0.1.0-beta.2_x64-portable-Q8_0.zip` | Portable edition with the standard Q8_0 models and OCR files. |
-| `SeekGrain_0.1.0-beta.2_x64-portable-BF16.zip` | Portable edition with the high-precision BF16 models and OCR files. |
-| `SeekGrain_0.1.0-beta.2-source.zip` | Source code, license texts and build instructions. Models and application binaries are excluded. |
+| `SeekGrain_0.1.0-beta.3_x64-setup.exe` | Current-user installer. Choose a model on first use or import local files. |
+| `SeekGrain_0.1.0-beta.3_x64-portable-Q8_0.zip` | Portable edition with the standard Q8_0 models and OCR files. |
+| `SeekGrain_0.1.0-beta.3_x64-portable-BF16.zip` | Portable edition with the high-precision BF16 models and OCR files. |
+| `SeekGrain_0.1.0-beta.3-source.zip` | Source code, license texts and build instructions. Models and application binaries are excluded. |
 | `SHA256SUMS.txt` | Compare the downloaded file with its entry using `Get-FileHash -Algorithm SHA256`. |
 
 Before installation or use, read the [full end-user agreement, MIT license and Microsoft runtime terms](licenses/INSTALLER-LICENSE.txt). The localized installer includes the English original after the translation. The application’s terms dialog also lets you view the original. Each Windows user confirms the terms locally. Model downloads and folder access require separate approval. Silent and passive deployments require prior agreement and `/ACCEPTTERMS=1`. [Deployment and distribution terms](DISTRIBUTION-TERMS.md)

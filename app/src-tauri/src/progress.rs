@@ -15,6 +15,7 @@ const FOLDERS_SHOWN: usize = 2;
 #[derive(Serialize, Clone, Debug, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Progress {
+    pub generation: u64,
     pub name: String,
     pub queued: u64,
     pub counting: bool,
@@ -88,6 +89,7 @@ impl Tally {
 
 pub struct Dropped {
     pub root: PathBuf,
+    #[cfg(test)]
     pub id: i64,
     pub started: bool,
 }
@@ -237,6 +239,7 @@ impl ProgressState {
             .map(|at| self.remove_job(at))
             .map(|job| Dropped {
                 root: job.root,
+                #[cfg(test)]
                 id: job.id,
                 started: job.started,
             })
@@ -303,8 +306,21 @@ impl ProgressState {
         !self.jobs.is_empty()
     }
 
-    pub fn has_asked_for(&self) -> bool {
-        self.jobs.iter().any(|job| !job.quiet)
+    pub fn generation(&self) -> u64 {
+        self.next_ticket
+    }
+
+    pub fn withdraw(&mut self, paths: &[PathBuf]) {
+        for at in (0..self.jobs.len()).rev() {
+            let job = &self.jobs[at];
+            if job.quiet && paths.iter().any(|path| job.root.starts_with(path)) {
+                self.remove_job(at);
+            }
+        }
+        for path in paths {
+            self.excluded(path);
+        }
+        self.forget_if_over();
     }
 
     fn position_of(&self, ticket: u64) -> Option<usize> {
@@ -520,6 +536,7 @@ impl ProgressState {
         let unseen: u64 = self.jobs.iter().map(|job| job.already.saturating_sub(job.seen)).sum();
         let done = (self.done + unseen + self.checks_done.min(self.checks_to_do)).min(total);
         Some(Progress {
+            generation: self.next_ticket,
             name: browse::display_name(&current.root),
             queued: self.jobs.len() as u64 - 1,
             counting,

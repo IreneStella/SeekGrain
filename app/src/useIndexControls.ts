@@ -9,7 +9,7 @@ export function useIndexControls(
 ) {
   const togglePause = async () => {
     try {
-      await api.setIndexingPaused(!progress.paused);
+      await api.setIndexingPaused(!progress.paused, progress.generation);
     } catch (e) {
       onError(() => t("无法{0}索引。{1}", progress.paused ? t("继续") : t("暂停"), errorText(e)));
     }
@@ -18,7 +18,7 @@ export function useIndexControls(
 
   const toggleTurbo = async () => {
     try {
-      await api.setIndexingTurbo(!progress.turbo);
+      await api.setIndexingTurbo(!progress.turbo, progress.generation);
     } catch (e) {
       onError(() => t("无法更改索引速度。{0}", errorText(e)));
     }

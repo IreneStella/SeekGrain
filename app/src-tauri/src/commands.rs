@@ -257,13 +257,13 @@ pub fn search_more(id: u64, index: State<'_, Index>) -> Result<SearchPage, Strin
 }
 
 #[tauri::command(async)]
-pub fn set_indexing_paused(paused: bool, index: State<'_, Index>) -> Result<(), String> {
-    index.set_paused(paused)
+pub fn set_indexing_paused(paused: bool, generation: Option<u64>, index: State<'_, Index>) -> Result<(), String> {
+    index.pause_current(paused, generation)
 }
 
 #[tauri::command]
-pub fn set_indexing_turbo(enabled: bool, index: State<'_, Index>) {
-    index.set_turbo(enabled);
+pub fn set_indexing_turbo(enabled: bool, generation: Option<u64>, index: State<'_, Index>) {
+    index.set_turbo(enabled, generation);
 }
 
 #[tauri::command(async)]

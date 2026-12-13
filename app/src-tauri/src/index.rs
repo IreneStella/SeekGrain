@@ -124,6 +124,11 @@ impl Quiet {
         Some(path)
     }
 
+    fn withdraw(&mut self, paths: &Rules) {
+        self.queued.retain(|path| !effective(paths, path));
+        self.order.retain(|path| !effective(paths, path));
+    }
+
     pub fn is_empty(&self) -> bool {
         self.order.is_empty()
     }
@@ -147,6 +152,9 @@ pub struct Shared {
     pub asked_checks: AtomicBool,
     pub breadth_first: AtomicBool,
     pub refining: Mutex<Refining>,
+    // Only one worker walks or deepens at a time. A new grant cannot revive
+    // results from its current pass, even if it names exactly the same folder.
+    pub withdrawn: Mutex<Rules>,
     pub attachments: crate::access::Grants,
     pub storage: Mutex<Storage>,
     pub index_hours: Mutex<Option<crate::hours::Hours>>,
@@ -419,28 +427,43 @@ impl Shared {
         *lock(&self.refining)
     }
 
-    pub fn one_more_to_refine(&self) {
-        let mut refining = lock(&self.refining);
-        refining.left += 1;
-        refining.total += 1;
-    }
-
-    pub fn left_to_refine(&self, left: u64) {
-        let mut refining = lock(&self.refining);
-        refining.total = if refining.left == 0 {
-            left
-        } else {
-            refining.total.max(left)
-        };
-        refining.left = left;
-    }
-
+    // All work transitions and writes are serialized by the store lock.
     pub fn recount_refining(&self, store: &Store) {
-        let Ok(left) = store.shallow_count() else { return };
-        let mut refining = lock(&self.refining);
-        let gone = refining.left.saturating_sub(left);
-        refining.total = refining.total.saturating_sub(gone).max(left);
-        refining.left = left;
+        match store.refinement_counts() {
+            Ok((left, total)) => *lock(&self.refining) = Refining { left, total },
+            Err(e) => eprintln!("SeekGrain: couldn't count pending refinement: {e}"),
+        }
+    }
+
+    pub fn finish_if_idle(&self, store: &Store) -> store::Result<()> {
+        if !self.is_busy() {
+            if self.control.is_paused() {
+                self.set_paused(store, false)?;
+            }
+            if !self.asked_checks.load(Ordering::SeqCst) || lock(&self.quiet).is_empty() {
+                self.asked_checks.store(false, Ordering::SeqCst);
+                self.set_turbo(false);
+            }
+        }
+        Ok(())
+    }
+
+    fn withdraw(&self, paths: &[PathBuf]) {
+        let paths_set = paths.iter().cloned().collect();
+        lock(&self.quiet).withdraw(&paths_set);
+        lock(&self.withdrawn).extend(paths_set);
+        lock(&self.progress).withdraw(paths);
+        self.control.poke();
+        self.control.more_work();
+    }
+
+    pub fn withdrawn(&self, path: &Path) -> bool {
+        let paths = lock(&self.withdrawn);
+        !paths.is_empty() && effective(&paths, path)
+    }
+
+    fn generation(&self) -> u64 {
+        lock(&self.progress).generation() + self.control.epoch()
     }
 
     pub fn wait_while_paused_for(&self, ticket: Option<u64>) {
@@ -569,7 +592,6 @@ impl Index {
         chosen: Option<Categories>,
         hours: Option<crate::hours::Hours>,
     ) -> store::Result<Self> {
-        embedder.set_eco(!turbo);
         let mut store = Store::open(dir)?;
         let reader = embedder.clone();
         store.read_pictures_if(move || reader.reads_text());
@@ -603,7 +625,11 @@ impl Index {
         let roots: Vec<PathBuf> = unfinished.iter().map(|(_, root)| root.clone()).collect();
         let already = store.files_under_each(&roots).unwrap_or_else(|_| vec![0; roots.len()]);
         let paused = store.is_paused()?;
-        if paused && unfinished.is_empty() {
+        let (left, total) = store.refinement_counts()?;
+        let resuming = !unfinished.is_empty() || left > 0;
+        let full_speed = turbo && resuming;
+        embedder.set_eco(!full_speed);
+        if paused && !resuming {
             store.set_paused(false)?;
         }
         let mut storage = Storage { dir: Some(dir.to_owned()), ..Storage::default() };
@@ -618,15 +644,16 @@ impl Index {
             excluded: Mutex::new(excluded),
             pending: Mutex::new(Pending::default()),
             progress: Mutex::new(ProgressState::default()),
-            control: Control::with_turbo(paused && !unfinished.is_empty(), turbo),
+            control: Control::with_turbo(paused && resuming, full_speed),
             quiet: Mutex::default(),
             embedder,
             counts,
             indexed_types: AtomicU8::new(types.bits()),
-            always_full_speed: AtomicBool::new(false),
+            always_full_speed: AtomicBool::new(turbo),
             asked_checks: AtomicBool::new(false),
             breadth_first: AtomicBool::new(false),
-            refining: Mutex::default(),
+            refining: Mutex::new(Refining { left, total }),
+            withdrawn: Mutex::default(),
             attachments: crate::access::Grants::default(),
             storage: Mutex::new(storage),
             index_hours: Mutex::new(hours),
@@ -635,11 +662,6 @@ impl Index {
         let scope: Arc<dyn crate::access::Scope> = shared.clone();
         crate::access::register(Arc::downgrade(&scope));
 
-        let worker = shared.clone();
-        thread::Builder::new()
-            .name("indexer".into())
-            .spawn(move || indexer::work(&worker))
-            .map_err(store::Error::Io)?;
         crate::reclaim::spawn(Arc::downgrade(&shared), dir.to_owned()).map_err(store::Error::Io)?;
         let (wake, woken) = mpsc::channel();
         let counter = shared.clone();
@@ -665,6 +687,11 @@ impl Index {
                 index.queue_job_having_done(id, root, already);
             }
         }
+        let worker = index.shared.clone();
+        thread::Builder::new()
+            .name("indexer".into())
+            .spawn(move || indexer::work(&worker))
+            .map_err(store::Error::Io)?;
         Ok(index)
     }
 
@@ -734,13 +761,12 @@ impl Index {
         };
         let roots: Vec<PathBuf> = waiting.iter().map(|(_, root)| root.clone()).collect();
         let already = store.files_under_each(&roots).unwrap_or_else(|_| vec![0; roots.len()]);
-        drop(store);
         lock(&self.shared.storage).full = false;
+        if !waiting.is_empty() {
+            self.shared.set_turbo(self.shared.always_full_speed.load(Ordering::SeqCst));
+        }
         for ((id, root), already) in waiting.into_iter().zip(already) {
             self.queue_job_having_done(id, root, already);
-        }
-        if self.shared.always_full_speed.load(Ordering::SeqCst) {
-            self.shared.set_turbo(true);
         }
         Ok(())
     }
@@ -821,7 +847,13 @@ impl Index {
         FolderStates(Children::of(self, folder))
     }
 
-    fn drop_jobs_under(&self, paths: &[PathBuf]) -> Vec<i64> {
+    fn drop_jobs_under(&self, store: &Store, paths: &[PathBuf]) -> store::Result<bool> {
+        // A job awaiting storage recovery may only exist in SQLite.
+        let removed: Rules = paths.iter().cloned().collect();
+        let ids: Vec<_> = store.unfinished_jobs()?.into_iter()
+            .filter_map(|(id, root)| effective(&removed, &root).then_some(id))
+            .collect();
+        store.finish_jobs(&ids)?;
         let mut pending = lock(&self.shared.pending);
         let mut progress = lock(&self.shared.progress);
         let roots: Vec<PathBuf> = paths.iter().flat_map(|path| progress.roots_under(path)).collect();
@@ -831,7 +863,7 @@ impl Index {
             .iter()
             .filter(|job| !job.started)
             .for_each(|job| pending.release(&job.root));
-        dropped.into_iter().map(|job| job.id).collect()
+        Ok(!ids.is_empty() || !dropped.is_empty())
     }
 
     #[cfg(test)]
@@ -949,11 +981,12 @@ impl Index {
     }
 
     pub fn remove_many(&self, paths: &[PathBuf]) -> Result<(), String> {
-        // Drop the jobs before locking the store: the store is always locked before the queue, so holding the queue here could deadlock.
-        let ended = self.drop_jobs_under(paths);
         let mut store = lock(&self.shared.store);
-        store.finish_jobs(&ended)?;
-        self.end_pause_if_idle(&store)?;
+        self.remove_locked(&mut store, paths)
+    }
+
+    fn remove_locked(&self, store: &mut Store, paths: &[PathBuf]) -> Result<(), String> {
+        let ended = self.drop_jobs_under(store, paths)?;
         let (outside, mut rules): (Vec<PathBuf>, Rules) = {
             let rules = lock(&self.shared.rules);
             (
@@ -961,23 +994,16 @@ impl Index {
                 rules.clone(),
             )
         };
-        if ended.is_empty() && outside.is_empty() {
+        if !ended && outside.is_empty() {
             return Ok(());
         }
         rules::drop_under(&mut rules, &outside);
-        self.replace_rules(&mut store, rules)?;
-        self.shared.control.poke();
+        self.replace_rules(store, rules)?;
+        self.shared.withdraw(&outside);
         let removed = store.remove_paths(&outside);
-        self.shared.recount_refining(&store);
-        drop(store);
+        self.shared.recount_refining(store);
+        self.shared.finish_if_idle(store)?;
         Ok(removed?)
-    }
-
-    fn end_pause_if_idle(&self, store: &Store) -> Result<(), String> {
-        if self.shared.control.is_paused() && !lock(&self.shared.progress).is_active() {
-            self.shared.set_paused(store, false)?;
-        }
-        Ok(())
     }
 
     pub fn stop_indexing(&self) -> Result<(), String> {
@@ -989,15 +1015,16 @@ impl Index {
     /// vectors, with the database vacuumed. The user's exclusions and settings stay. Files themselves are
     /// never touched: nothing here opens, moves or deletes anything outside the data folder.
     pub fn clear_all_data(&self) -> Result<(), String> {
-        let roots: Vec<PathBuf> = lock(&self.shared.rules).iter().cloned().collect();
-        self.remove_many(&roots)?;
         let mut store = lock(&self.shared.store);
+        let roots: Vec<PathBuf> = lock(&self.shared.rules).iter().cloned().collect();
+        self.remove_locked(&mut store, &roots)?;
         store.purge_everything()?;
         *lock(&self.shared.rules) = Rules::default();
         self.shared.attachments.clear();
         self.examples.clear();
         self.lists_changed();
         self.shared.recount_refining(&store);
+        self.shared.finish_if_idle(&store)?;
         Ok(())
     }
 
@@ -1032,11 +1059,8 @@ impl Index {
     }
 
     pub fn exclude_many(&self, paths: &[PathBuf]) -> Result<(), String> {
-        let ids = self.drop_jobs_under(paths);
-
         let mut store = lock(&self.shared.store);
-        store.finish_jobs(&ids)?;
-        self.end_pause_if_idle(&store)?;
+        self.drop_jobs_under(&store, paths)?;
         let mut rules = lock(&self.shared.rules).clone();
         let before = lock(&self.shared.excluded).clone();
         let mut excluded = before.clone();
@@ -1052,15 +1076,10 @@ impl Index {
         *lock(&self.shared.excluded) = excluded;
         self.lists_changed();
         self.replace_rules(&mut store, rules)?;
-        self.shared.control.poke();
+        self.shared.withdraw(paths);
         let removed = store.remove_paths(paths);
         self.shared.recount_refining(&store);
-        drop(store);
-        let mut progress = lock(&self.shared.progress);
-        rules::outermost(paths)
-            .into_iter()
-            .for_each(|path| progress.excluded(path));
-        drop(progress);
+        self.shared.finish_if_idle(&store)?;
         Ok(removed?)
     }
 
@@ -1732,13 +1751,16 @@ impl Index {
     }
 
     pub fn progress(&self) -> Option<Progress> {
+        let _store = lock(&self.shared.store);
+        let generation = self.shared.generation();
         let paused = self.shared.control.is_paused();
         let turbo = self.shared.control.is_turbo();
         let held_until = self.held_until();
         let indexing = lock(&self.shared.progress).snapshot(paused);
-        indexing.map(|progress| Progress { turbo, held_until: held_until.clone(), ..progress }).or_else(|| {
+        indexing.map(|progress| Progress { generation, turbo, held_until: held_until.clone(), ..progress }).or_else(|| {
             let Refining { left, total } = self.shared.refining();
             (left > 0).then(|| Progress {
+                generation,
                 name: "Refining index".into(),
                 queued: 0,
                 counting: false,
@@ -1755,8 +1777,9 @@ impl Index {
         })
     }
 
-    pub fn set_turbo(&self, turbo: bool) {
-        if turbo && !self.shared.is_busy() {
+    pub fn set_turbo(&self, turbo: bool, generation: Option<u64>) {
+        let _store = lock(&self.shared.store);
+        if !self.shared.is_busy() || generation.is_some_and(|g| g != self.shared.generation()) {
             return;
         }
         self.shared.set_turbo(turbo);
@@ -1797,6 +1820,7 @@ impl Index {
         let mut store = lock(&self.shared.store);
         let removed = store.remove_categories(&dropped);
         self.shared.recount_refining(&store);
+        self.shared.finish_if_idle(&store)?;
         Ok(removed?)
     }
 
@@ -1814,18 +1838,18 @@ impl Index {
     }
 
     pub fn check_for_added_types(&self) {
-        self.check_for_changes();
-        if self.shared.always_full_speed.load(Ordering::SeqCst) {
+        let _store = lock(&self.shared.store);
+        if !lock(&self.shared.rules).is_empty() {
             self.shared.asked_checks.store(true, Ordering::SeqCst);
-            self.shared.set_turbo(true);
+            self.shared.set_turbo(self.shared.always_full_speed.load(Ordering::SeqCst));
+            self.check_for_changes();
         }
     }
 
     pub fn set_always_full_speed(&self, on: bool) {
+        let _store = lock(&self.shared.store);
         self.shared.always_full_speed.store(on, Ordering::SeqCst);
-        if on && lock(&self.shared.progress).has_asked_for() {
-            self.shared.set_turbo(true);
-        }
+        self.shared.set_turbo(on && (self.shared.is_busy() || self.shared.asked_checks.load(Ordering::SeqCst)));
     }
 
     pub fn start_watching(&self) {
@@ -1855,8 +1879,12 @@ impl Index {
     }
 
     pub fn set_paused(&self, paused: bool) -> Result<(), String> {
+        self.pause_current(paused, None)
+    }
+
+    pub fn pause_current(&self, paused: bool, generation: Option<u64>) -> Result<(), String> {
         let store = lock(&self.shared.store);
-        if paused && !self.shared.is_busy() {
+        if generation.is_some_and(|g| g != self.shared.generation()) || (paused && !self.shared.is_busy()) {
             return Ok(());
         }
         self.shared.set_paused(&store, paused)?;
@@ -1920,15 +1948,14 @@ impl Index {
             return Ok(());
         }
         let ids = store.add_jobs(roots)?;
-        if !lock(&self.shared.progress).is_active() {
+        if !self.shared.is_busy() && self.shared.control.is_paused() {
             self.shared.set_paused(store, false)?;
         }
+        // Explicit submissions take the current preference before either worker wakes.
+        self.shared.set_turbo(self.shared.always_full_speed.load(Ordering::SeqCst));
         let already = store.files_under_each(roots).unwrap_or_else(|_| vec![0; roots.len()]);
         for ((id, root), already) in ids.into_iter().zip(roots).zip(already) {
             self.queue_job_counted(id, root.clone(), already, counted(root));
-        }
-        if self.shared.always_full_speed.load(Ordering::SeqCst) {
-            self.shared.set_turbo(true);
         }
         Ok(())
     }
@@ -1982,24 +2009,31 @@ impl Chores {
         if gone.is_empty() {
             return;
         }
-        if let Err(e) = lock(&self.shared.store).remove_paths(&gone) {
+        let mut store = lock(&self.shared.store);
+        if let Err(e) = store.remove_paths(&gone) {
             eprintln!("SeekGrain: couldn't forget what has been deleted: {e}");
         }
+        self.shared.recount_refining(&store);
+        let _ = self.shared.finish_if_idle(&store);
     }
 
     pub fn moved(&self, from: &Path, to: &Path) {
         let wanted = self.shared.is_indexed(to);
+        let mut store = lock(&self.shared.store);
         let followed = wanted
-            && match lock(&self.shared.store).rename_path(from, to) {
+            && match store.rename_path(from, to) {
                 Ok(followed) => followed,
                 Err(e) => {
                     eprintln!("SeekGrain: couldn't follow {} to {}: {e}", from.display(), to.display());
                     false
                 }
             };
-        if !followed && let Err(e) = lock(&self.shared.store).remove_paths(&[from.to_owned()]) {
+        if !followed && let Err(e) = store.remove_paths(&[from.to_owned()]) {
             eprintln!("SeekGrain: couldn't forget {}, which has been moved: {e}", from.display());
         }
+        self.shared.recount_refining(&store);
+        let _ = self.shared.finish_if_idle(&store);
+        drop(store);
         if wanted {
             self.check_later([to.to_owned()]);
         }
@@ -2608,6 +2642,70 @@ mod tests {
     }
 
     #[test]
+    fn a_late_reply_cannot_index_a_readded_path() {
+        use crate::embed::{Error, Item, Outcome, testing::{Everything, Held}};
+
+        #[derive(Default)]
+        struct Delayed {
+            gate: Held,
+            calls: AtomicU64,
+            block: u64,
+        }
+
+        impl Embedder for Delayed {
+            fn embed(&self, items: &[Item], stop: &(dyn Fn() -> bool + Sync),
+                     done: &mut dyn FnMut(usize, Outcome)) -> Result<(), Error> {
+                if self.calls.fetch_add(1, Ordering::SeqCst) == self.block {
+                    self.gate.embed(items, stop, done)
+                } else {
+                    Everything.embed(items, stop, done)
+                }
+            }
+        }
+
+        for block in [0, 1] {
+            let delayed = Arc::new(Delayed { block, ..Delayed::default() });
+            let f = Fixture::with_embedder(&format!("late-{block}"), delayed.clone());
+            let path = f.photos.join("notes.txt");
+            f.index.index_breadth_first();
+            f.index.set(&path, true).unwrap();
+            delayed.gate.wait_until_embedding();
+            let previous = f.index.progress().unwrap();
+            assert_eq!(previous.refining, block == 1);
+            f.index.set_paused(true).unwrap();
+            f.index.set(&path, false).unwrap();
+            assert!(f.index.progress().is_none());
+            assert!(!f.index.shared.control.is_paused());
+            assert!(!f.index.shared.control.is_turbo());
+            f.index.set_always_full_speed(false);
+            f.index.set(&path, true).unwrap();
+            f.index.set_turbo(true, Some(previous.generation));
+            f.index.pause_current(true, Some(previous.generation)).unwrap();
+            let current = f.index.progress().unwrap();
+            assert!(!current.turbo && !current.paused && current.generation != previous.generation);
+            delayed.gate.let_go();
+            f.wait_for("both passes", || f.index.progress().is_none());
+            f.settle();
+            assert_eq!(delayed.calls.load(Ordering::SeqCst), block + 3);
+            assert_eq!((f.count("files"), f.count("embeddings"), f.count("jobs")), (1, 2, 0));
+            assert_eq!(fs::read_to_string(&path).unwrap(), "x");
+        }
+    }
+
+    #[test]
+    fn removing_a_folder_also_cancels_its_waiting_storage_retry() {
+        let f = Fixture::new("waiting-removal");
+        f.index.set(&f.photos, true).unwrap();
+        f.settle();
+        lock(&f.index.shared.store).add_job(&f.photos).unwrap();
+        assert_eq!(f.count("jobs"), 1);
+        f.index.set(&f.photos, false).unwrap();
+        assert_eq!(f.count("jobs"), 0);
+        assert!(f.index.progress().is_none());
+        assert_eq!(f.count("files"), 0);
+    }
+
+    #[test]
     fn indexes_folder_recursively() {
         let f = Fixture::new("folder");
         f.index.set(&f.photos, true).unwrap();
@@ -2810,7 +2908,7 @@ mod tests {
             complete: false,
             subfolders: None,
         };
-        store.write_scans(&[scan], &|_| true, 0).unwrap();
+        store.write_scans(&[scan], &|_| true).unwrap();
         store.set_paused(paused).unwrap();
         (root, data, photos)
     }

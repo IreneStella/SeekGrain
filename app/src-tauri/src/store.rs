@@ -414,7 +414,6 @@ pub struct Store {
     conn: Connection,
     vectors: VectorFile,
     counts: Arc<Counts>,
-    files: i64,
     reading_pictures: Box<dyn Fn() -> bool + Send>,
     cloud: CloudCache,
 }
@@ -426,14 +425,6 @@ pub struct Counts {
 }
 
 impl Counts {
-    pub fn made(&self) {
-        self.files.fetch_add(1, Ordering::SeqCst);
-    }
-
-    pub fn not_stored(&self, made: u64) {
-        self.files.fetch_sub(made as i64, Ordering::SeqCst);
-    }
-
     pub fn files(&self) -> u64 {
         self.files.load(Ordering::SeqCst).max(0) as u64
     }
@@ -478,16 +469,37 @@ impl Store {
             vectors.truncate_to(expected)?;
             heal_free_slots(&conn)?;
         }
+        // Seed once, then avoid a full files scan per batch. Only the pending count and
+        // completed row IDs live on this connection. Rollback also undoes these changes.
+        conn.execute_batch(&format!(
+            "CREATE TEMP TABLE refine_pending (n INTEGER NOT NULL);
+             INSERT INTO refine_pending SELECT COUNT(*) FROM main.files WHERE embedded_with = {SHALLOW_ID};
+             CREATE TEMP TABLE refined (id INTEGER PRIMARY KEY);
+             CREATE TEMP TRIGGER refine_insert AFTER INSERT ON main.files WHEN new.embedded_with = {SHALLOW_ID}
+             BEGIN UPDATE refine_pending SET n = n + 1; END;
+             CREATE TEMP TRIGGER refine_update AFTER UPDATE OF embedded_with ON main.files
+             BEGIN
+                 UPDATE refine_pending SET n = n + (new.embedded_with = {SHALLOW_ID}) - (old.embedded_with = {SHALLOW_ID})
+                   WHERE old.embedded_with != new.embedded_with;
+                 DELETE FROM refined WHERE id = old.id;
+                 INSERT INTO refined SELECT new.id
+                   WHERE old.embedded_with = {SHALLOW_ID} AND new.embedded_with = {CONFIG_ID};
+             END;
+             CREATE TEMP TRIGGER refine_delete AFTER DELETE ON main.files
+             BEGIN
+                 UPDATE refine_pending SET n = n - 1 WHERE old.embedded_with = {SHALLOW_ID};
+                 DELETE FROM refined WHERE id = old.id;
+             END;"
+        ))?;
         let mut store = Self {
             conn,
             vectors,
             counts: Arc::default(),
-            files: 0,
             reading_pictures: Box::new(|| true),
             cloud: CloudCache::default(),
         };
         store.finish_model_cleanup()?;
-        store.publish_counts(0);
+        store.publish_counts();
         Ok(store)
     }
 
@@ -636,7 +648,7 @@ impl Store {
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
-    pub fn write_scans(&mut self, scans: &[ScannedDir], wanted: &dyn Fn(&Path) -> bool, made: u64) -> Result<()> {
+    pub fn write_scans(&mut self, scans: &[ScannedDir], wanted: &dyn Fn(&Path) -> bool) -> Result<()> {
         let result = self.write_scans_inner(scans, wanted);
         self.cloud = CloudCache::default();
         if result.is_err()
@@ -644,7 +656,7 @@ impl Store {
         {
             let _ = self.vectors.truncate_to(slots);
         }
-        self.publish_counts(made);
+        self.publish_counts();
         result
     }
 
@@ -656,17 +668,14 @@ impl Store {
         Arc::clone(&self.counts)
     }
 
-    fn publish_counts(&mut self, made: u64) {
+    fn publish_counts(&mut self) {
         let Ok(files) = self
             .conn
             .query_row("SELECT n FROM file_count", [], |r| r.get::<_, i64>(0))
         else {
             return;
         };
-        self.counts
-            .files
-            .fetch_add(files - self.files - made as i64, Ordering::SeqCst);
-        self.files = files;
+        self.counts.files.store(files, Ordering::SeqCst);
         if let Ok(bytes) = self.live_bytes() {
             self.counts.bytes.store(bytes, Ordering::SeqCst);
         }
@@ -692,6 +701,10 @@ impl Store {
                 seen.insert(file.name.as_str());
                 let old = existing.get(&file.name);
                 let deepening = file.depth == Depth::Deepened;
+                // A late reply must never create a file or append to an already completed one.
+                if deepening && !old.is_some_and(|old| old.embedded_with == SHALLOW_ID) {
+                    continue;
+                }
                 if !deepening && old.is_some_and(|old| is_current(old, file, reading)) {
                     continue;
                 }
@@ -850,11 +863,21 @@ impl Store {
         Ok(())
     }
 
+    pub fn refinement_counts(&self) -> Result<(u64, u64)> {
+        let left = self.shallow_count()?;
+        if left == 0 {
+            self.conn.prepare_cached("DELETE FROM temp.refined")?.execute([])?;
+            return Ok((0, 0));
+        }
+        let done = self.conn.query_row("SELECT COUNT(*) FROM temp.refined", [], |row| row.get::<_, i64>(0))? as u64;
+        Ok((left, left + done))
+    }
+
     pub fn shallow_count(&self) -> Result<u64> {
         Ok(self
             .conn
-            .prepare_cached("SELECT COUNT(*) FROM files WHERE embedded_with = ?1")?
-            .query_row([SHALLOW_ID], |r| r.get::<_, i64>(0))? as u64)
+            .prepare_cached("SELECT n FROM temp.refine_pending")?
+            .query_row([], |r| r.get::<_, i64>(0))? as u64)
     }
 
     pub fn cloud_in(&mut self, folder: &Path) -> Result<HashMap<String, CloudOnly>> {
@@ -978,7 +1001,7 @@ impl Store {
             )?;
             tx.commit()?;
             self.cloud = CloudCache::default();
-            self.publish_counts(0);
+            self.publish_counts();
             return Ok(true);
         }
 
@@ -1014,7 +1037,7 @@ impl Store {
         }
         tx.commit()?;
         self.cloud = CloudCache::default();
-        self.publish_counts(0);
+        self.publish_counts();
         Ok(true)
     }
 
@@ -1035,7 +1058,7 @@ impl Store {
         }
         tx.commit()?;
         self.cloud = CloudCache::default();
-        self.publish_counts(0);
+        self.publish_counts();
         self.scrub_freed_slots()
     }
 
@@ -1087,7 +1110,7 @@ impl Store {
         }
         tx.commit()?;
         self.cloud = CloudCache::default();
-        self.publish_counts(0);
+        self.publish_counts();
         self.scrub_freed_slots()
     }
 
@@ -1139,7 +1162,7 @@ impl Store {
         self.conn.execute_batch("VACUUM;")?;
         self.truncate_log()?;
         self.cloud = CloudCache::default();
-        self.publish_counts(0);
+        self.publish_counts();
         Ok(())
     }
 
@@ -2703,7 +2726,7 @@ mod tests {
     }
 
     fn write(store: &mut Store, scans: &[ScannedDir]) {
-        store.write_scans(scans, &|_| true, 0).unwrap();
+        store.write_scans(scans, &|_| true).unwrap();
     }
 
     fn count(store: &Store, table: &str) -> i64 {
@@ -3323,6 +3346,37 @@ mod tests {
         let again = Store::open(&dir).unwrap();
         assert_eq!((count(&again, "embeddings"), again.vectors.next_slot()), (10, 10));
         assert_eq!(again.reclaimable().unwrap().free_slots, 0);
+    }
+
+    #[test]
+    fn refinement_counts_follow_commits_removals_and_reused_ids() {
+        let mut store = Store::open(&temp_dir("refine-counts")).unwrap();
+        let row = |name, depth| ScannedFile { depth, ..file(name, 1) };
+        let pending = |name| row(name, Depth::Shallow);
+        let done = |dir, name| ScannedDir {
+            complete: false,
+            ..scan(dir, vec![row(name, Depth::Deepened)])
+        };
+        for _ in 0..3 {
+            write(&mut store, &[
+                scan("a", vec![pending("a.jpg"), pending("b.jpg")]),
+                scan("b", vec![pending("c.jpg"), pending("d.jpg")]),
+            ]);
+            assert_eq!(store.refinement_counts().unwrap(), (4, 4));
+            store.conn.execute_batch(&format!("BEGIN; UPDATE files SET embedded_with = {CONFIG_ID}; ROLLBACK;")).unwrap();
+            assert_eq!(store.refinement_counts().unwrap(), (4, 4));
+            write(&mut store, &[done("a", "a.jpg"), done("b", "c.jpg")]);
+            assert_eq!(store.refinement_counts().unwrap(), (2, 4));
+            store.remove_path(&folder("a")).unwrap();
+            assert_eq!(store.refinement_counts().unwrap(), (1, 2));
+            write(&mut store, &[done("a", "a.jpg"), done("b", "c.jpg")]);
+            assert_eq!((count(&store, "files"), count(&store, "embeddings")), (2, 3));
+            assert_eq!(store.refinement_counts().unwrap(), (1, 2));
+            write(&mut store, &[done("b", "d.jpg")]);
+            assert_eq!(store.refinement_counts().unwrap(), (0, 0));
+            store.remove_path(&folder("b")).unwrap();
+            assert_eq!(count(&store, "embeddings"), 0);
+        }
     }
 
     #[test]
