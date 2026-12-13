@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Security policy / 安全反馈 / セキュリティ方針
-    url: https://github.com/IreneStella/SeekGrain/blob/main/SECURITY.md
-    about: Keep vulnerabilities out of issues. Check the policy for private reporting availability.
+  - name: Report a vulnerability privately / 私密报告漏洞 / 脆弱性の非公開報告
+    url: https://github.com/IreneStella/SeekGrain/security/advisories/new
+    about: Sign in to GitHub to report a vulnerability privately. Keep security details out of public issues.

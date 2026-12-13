@@ -1,12 +1,12 @@
 # Security policy · 安全反馈 · セキュリティ方針
 
-**Keep vulnerabilities out of public issues, discussions and pull requests.** GitHub Private Vulnerability Reporting for [SeekGrain](https://github.com/IreneStella/SeekGrain) is currently unavailable. There is currently no verified private intake address. Please keep details private until this page confirms a channel.
+**Keep vulnerabilities out of public issues, discussions and pull requests.** Sign in to GitHub and [report a vulnerability privately](https://github.com/IreneStella/SeekGrain/security/advisories/new).
 
-When enabled, use **Security → Advisories → Report a vulnerability** in this repository. Include the affected version, Windows build, installer or portable edition, impact, expected and observed behavior, and a minimal reproduction with synthetic files. Remove private paths, names, queries, documents, indexes, previews, credentials and full logs. The maintainer, [IreneStella](https://github.com/IreneStella), will coordinate disclosure. No response time or long-term support period is promised.
+Include the affected version, Windows build, installer or portable edition, impact, expected and observed behavior, and a minimal reproduction with synthetic files. Remove private paths, names, queries, documents, indexes, previews, credentials and full logs. The maintainer, [IreneStella](https://github.com/IreneStella), will coordinate disclosure. No response time or long-term support period is promised.
 
-**简体中文**　请勿在公开 Issue、讨论或拉取请求中披露漏洞。目前尚无已验证的私密渠道。请等本页确认可用的私密渠道后再提交。请提供版本、系统、发行版本类型、影响和最小合成复现，移除个人文件、路径、查询、索引、凭据及完整日志。
+**简体中文**　请勿在公开 Issue、讨论或拉取请求中披露漏洞。请登录 GitHub，[私密报告漏洞](https://github.com/IreneStella/SeekGrain/security/advisories/new)。请提供版本、系统、发行版本类型、影响和最小合成复现，移除个人文件、路径、查询、索引、凭据及完整日志。
 
-**日本語**　脆弱性を Issue、ディスカッション、プルリクエストに公開しないでください。検証済みの非公開窓口はまだありません。このページで案内するまでは詳細を公開せず、バージョン、環境、影響、架空のデータによる最小限の再現手順を用意してください。個人ファイル、パス、検索語、索引、認証情報、完全なログは含めないでください。
+**日本語**　脆弱性を Issue、ディスカッション、プルリクエストに公開しないでください。GitHub にサインインして、[脆弱性を非公開で報告してください](https://github.com/IreneStella/SeekGrain/security/advisories/new)。バージョン、環境、影響、架空のデータによる最小限の再現手順を用意してください。個人ファイル、パス、検索語、索引、認証情報、完全なログは含めないでください。
 
 ## Known security limits
 
