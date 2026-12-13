@@ -30,6 +30,16 @@ Q4_K_M is supported only with the specific local file listed below and the Q8_0 
 
 Older versions may not recognize the current index, even after you switch back to the default Q8_0 pair. Before downgrading, quit SeekGrain, back up the entire application and all its data, and check that the target version can read the index.
 
+### Model downloads and Windows proxies
+
+Beta 2 fixes a timeout that could leave model downloads at 0% on networks that require a Windows proxy. SeekGrain checks the route again after each permitted redirect.
+
+After you approve a download, a process proxy takes priority (ALL_PROXY, HTTPS_PROXY, HTTP_PROXY, with NO_PROXY exceptions). Without an override, SeekGrain asks Windows for a route to each destination. It uses only the first proxy Windows returns. Direct access requires an explicit exception or an empty proxy list with direct access allowed. A failed proxy connection never triggers a direct retry. Local inference stays on the loopback interface without a proxy.
+
+HTTP CONNECT was tested. HTTPS proxy endpoints are recognized but unverified. PAC/WPAD, enterprise authentication and TLS inspection remain unverified. SeekGrain has no proxy sign-in dialog, SOCKS support or browser extension integration. It follows up to six HTTPS redirects to listed Hugging Face hosts. Changes to delivery domains can interrupt downloads.
+
+If you see a 407, check access with your network administrator. For timeouts, check whether both Hugging Face and its file hosts are reachable. Keep certificate checks enabled. You can also import trusted files or use a full portable ZIP. Keep proxy addresses, credentials and signed URLs out of issue reports.
+
 ### Interrupted download
 
 After canceling, leave the app open and approve the transfer again to resume it. After a restart, incomplete files download from the beginning.

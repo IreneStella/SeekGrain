@@ -610,5 +610,15 @@
   "下载已取消。重新同意后可在本次运行中续传。": "Download canceled. Approve it again before quitting to resume.",
   "体积含主模型、投影和文字识别文件。BF16 占用更多空间，可能需要更多内存和显存，搜索不一定更准或更快。": "Sizes include the main model, projector and OCR files. BF16 takes more space and may need more RAM and GPU memory. Results may be similar and searches may take longer.",
   "预计下载 {0} MiB，另需磁盘空间 {1} MiB（含 100 MiB 余量）。": "Estimated download {0} MiB. Allow {1} MiB of free space, including a 100 MiB reserve.",
+  "无法获取可用的代理。请检查 Windows 或环境变量中的 HTTP/HTTPS 代理设置。": "No usable proxy was found. Check the HTTP/HTTPS proxy in Windows or in your environment variables.",
+  "代理要求身份验证（407）。请确认代理允许连接模型下载站点后重试。": "The proxy requires authentication (407). Check that it allows access to the model download sites, then retry.",
+  "通过代理下载模型超时。请检查代理能否访问 Hugging Face 及其文件下载域名。": "The model download timed out through the proxy. Check that the proxy can reach Hugging Face and its file download hosts.",
+  "无法通过代理下载模型。请检查代理是否可用，能否连接 Hugging Face 及其文件下载域名。": "Could not download through the proxy. Check that it is running and can reach Hugging Face and its file download hosts.",
+  "模型下载超时。请检查网络和代理设置后重试。": "The model download timed out. Check your connection and proxy settings, then retry.",
+  "无法建立安全连接。请检查系统时间和代理的证书设置。": "Could not establish a secure connection. Check the system clock and the proxy’s certificate settings.",
+  "模型下载重定向异常，已停止下载。请检查网络或代理后重试。": "Download stopped because of an unexpected redirect. Check your network or proxy, then retry.",
+  "服务器返回的续传范围不正确。请重试，若问题持续，请重启寻微后重新下载。": "The server returned the wrong byte range. Retry. If this continues, restart SeekGrain to download from the beginning.",
+  "模型下载失败。请检查网络及代理能否访问 Hugging Face，稍后重试。": "Model download failed. Check that your network and proxy can reach Hugging Face, then retry later.",
+  "下载的模型未通过 SHA-256 校验，请重新下载。": "The downloaded model failed the SHA-256 check. Download it again.",
   "ggml-org 提供 Q8_0 和 BF16 两种 GGUF 文件。Mesa 另提供 Q8_0 的 zstd 压缩版。": "ggml-org supplies the Q8_0 and BF16 GGUF files. Mesa also provides a zstd-compressed copy of Q8_0."
 }

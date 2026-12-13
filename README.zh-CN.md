@@ -20,14 +20,16 @@
 
 ## 选择下载版本
 
-[校验 SHA-256](QUICKSTART.md#sha-256) · **寻微 0.1.0-beta.1** · Windows 11 x64
+[校验 SHA-256](QUICKSTART.md#sha-256) · **寻微 0.1.0-beta.2** · Windows 11 x64
+
+Beta 2 修复了依赖 Windows 系统代理时模型下载可能一直停在 0% 并超时的问题。每次允许的重定向后，寻微都会重新判断连接方式。 [模型下载与 Windows 代理](MODELS.zh-CN.md)
 
 | 文件 | 说明 |
 |---|---|
-| `SeekGrain_0.1.0-beta.1_x64-setup.exe` | 标准安装版，安装至当前 Windows 账户。首次使用时选择下载预设或导入本地模型。 |
-| `SeekGrain_0.1.0-beta.1_x64-portable-Q8_0.zip` | 标准精度便携版，包含 Q8_0 主模型、投影和 OCR 文件。 |
-| `SeekGrain_0.1.0-beta.1_x64-portable-BF16.zip` | 高精度便携版，包含 BF16 主模型、投影和 OCR 文件。 |
-| `SeekGrain_0.1.0-beta.1-source.zip` | 对应的公开源码、许可及构建说明，不含模型权重和应用二进制。 |
+| `SeekGrain_0.1.0-beta.2_x64-setup.exe` | 标准安装版，安装至当前 Windows 账户。首次使用时选择下载预设或导入本地模型。 |
+| `SeekGrain_0.1.0-beta.2_x64-portable-Q8_0.zip` | 标准精度便携版，包含 Q8_0 主模型、投影和 OCR 文件。 |
+| `SeekGrain_0.1.0-beta.2_x64-portable-BF16.zip` | 高精度便携版，包含 BF16 主模型、投影和 OCR 文件。 |
+| `SeekGrain_0.1.0-beta.2-source.zip` | 对应的公开源码、许可及构建说明，不含模型权重和应用二进制。 |
 | `SHA256SUMS.txt` | 使用 `Get-FileHash -Algorithm SHA256` 核对下载文件的完整哈希值。 |
 
 安装或运行前，请完整阅读[最终用户协议、MIT 许可及 Microsoft 运行库条款](licenses/INSTALLER-LICENSE.txt)。安装程序在译文后附有英文原文，应用的许可窗口也可切换至英文原文。每个 Windows 账户在本机确认条款，下载模型和访问目录需另行授权。静默及被动部署须事先取得同意并传入 `/ACCEPTTERMS=1`。详见[分发条款](DISTRIBUTION-TERMS.md)。

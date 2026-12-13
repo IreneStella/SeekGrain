@@ -1247,6 +1247,7 @@ fn tail_of(path: &Path) -> String {
 fn loopback_agent(timeout: Option<Duration>) -> ureq::Agent {
     ureq::Agent::config_builder()
         .proxy(None)
+        .max_redirects(0)
         .timeout_global(timeout)
         .http_status_as_error(false)
         .build()
@@ -1259,6 +1260,21 @@ mod tests {
     fn the_local_server_is_reached_without_a_proxy() {
         assert!(super::loopback_agent(Some(Duration::from_secs(2))).config().proxy().is_none());
         assert!(super::loopback_agent(None).config().proxy().is_none());
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/health", listener.local_addr().unwrap());
+        let server = thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut reader = BufReader::new(&mut stream);
+            let mut headers = String::new();
+            while !headers.ends_with("\r\n\r\n") {
+                assert_ne!(reader.read_line(&mut headers).unwrap(), 0);
+            }
+            assert!(headers.starts_with("GET /health HTTP/1.1"));
+            write!(stream, "HTTP/1.1 302 Found\r\nLocation: /other\r\nContent-Length: 0\r\n\r\n").unwrap();
+        });
+        let response = super::loopback_agent(Some(Duration::from_secs(2))).get(&url).call().unwrap();
+        assert_eq!(response.status().as_u16(), 302);
+        server.join().unwrap();
     }
 
     use std::{

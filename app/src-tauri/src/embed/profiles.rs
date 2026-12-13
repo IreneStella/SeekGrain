@@ -673,6 +673,19 @@ mod tests {
         let q4 = Pair([Q4.into(),FILES[1].sha256.into()]);
         assert!(q4.known());
         assert!(q4.identity().contains("Q4_K_M + Q8_0 projection"));
+        // Imported hashes never become URLs. Only shared OCR and the selected fixed slot are eligible.
+        let custom = Pair(["a".repeat(64), "b".repeat(64)]);
+        assert_eq!(lib.groups(&custom).len(), 1);
+        let mixed = lib.groups(&q4);
+        assert_eq!(mixed.len(), 2);
+        assert_eq!(mixed[0].sources.packed.as_deref(), Some(model::OCR_PACKED_SOURCE));
+        assert!(mixed[0].sources.plain.is_empty());
+        assert_eq!(mixed[1].files[0].sha256, FILES[1].sha256);
+        assert_eq!(mixed[1].sources.packed_for(&mixed[1].files), Some(model::PACKED_SOURCE));
+        for group in &lib.groups(&Pair::high())[1..] {
+            assert_eq!(group.sources.plain, model::SOURCE);
+            assert_eq!(group.sources.packed_for(&group.files), None);
+        }
         assert!(!Pair([FILES[0].sha256.into(), BF16[1].sha256.into()]).known());
         assert!(!Pair([BF16[0].sha256.into(), FILES[1].sha256.into()]).known());
     }

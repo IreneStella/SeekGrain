@@ -20,14 +20,16 @@ SeekGrain（尋微）は Windows 向けのローカルファイル検索アプ�
 
 ## ダウンロード
 
-[SHA-256 の確認方法](QUICKSTART.md#sha-256) · **SeekGrain 0.1.0-beta.1** · Windows 11 x64
+[SHA-256 の確認方法](QUICKSTART.md#sha-256) · **SeekGrain 0.1.0-beta.2** · Windows 11 x64
+
+Beta 2 では、Windows のプロキシが必要な環境でモデルのダウンロードが 0% のままタイムアウトすることがある問題を修正しました。許可されたリダイレクトのたびに接続経路を確認します。 [モデルのダウンロードと Windows プロキシ](MODELS.ja.md)
 
 | ファイル | 用途 |
 |---|---|
-| `SeekGrain_0.1.0-beta.1_x64-setup.exe` | 現在の Windows ユーザー向けのインストーラー。初回にモデルを選ぶか、手元のファイルを取り込めます。 |
-| `SeekGrain_0.1.0-beta.1_x64-portable-Q8_0.zip` | 標準のポータブル版。Q8_0 のメインモデルとプロジェクター、OCR ファイルを同梱しています。 |
-| `SeekGrain_0.1.0-beta.1_x64-portable-BF16.zip` | 高精度のポータブル版。BF16 のメインモデルとプロジェクター、OCR ファイルを同梱しています。 |
-| `SeekGrain_0.1.0-beta.1-source.zip` | 対応する公開ソース、許諾文書、ビルド手順。モデルの重みとアプリのバイナリは含みません。 |
+| `SeekGrain_0.1.0-beta.2_x64-setup.exe` | 現在の Windows ユーザー向けのインストーラー。初回にモデルを選ぶか、手元のファイルを取り込めます。 |
+| `SeekGrain_0.1.0-beta.2_x64-portable-Q8_0.zip` | 標準のポータブル版。Q8_0 のメインモデルとプロジェクター、OCR ファイルを同梱しています。 |
+| `SeekGrain_0.1.0-beta.2_x64-portable-BF16.zip` | 高精度のポータブル版。BF16 のメインモデルとプロジェクター、OCR ファイルを同梱しています。 |
+| `SeekGrain_0.1.0-beta.2-source.zip` | 対応する公開ソース、許諾文書、ビルド手順。モデルの重みとアプリのバイナリは含みません。 |
 | `SHA256SUMS.txt` | `Get-FileHash -Algorithm SHA256` で取得したファイルのハッシュ値を照合します。 |
 
 インストールや実行の前に、[エンドユーザー契約、MIT ライセンス、Microsoft ランタイムの使用条件](licenses/INSTALLER-LICENSE.txt)の全文をお読みください。インストーラーでは訳文の後に英語の原文が続きます。アプリの利用条件画面でも原文に切り替えられます。同意の確認は Windows ユーザーごとに端末上で行います。モデルの取得やフォルダーへのアクセスには別途許可が必要です。サイレントまたはパッシブモードでの導入には事前の同意と `/ACCEPTTERMS=1` が必要です。[配布条件](DISTRIBUTION-TERMS.md)

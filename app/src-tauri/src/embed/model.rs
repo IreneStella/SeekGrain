@@ -14,6 +14,8 @@ use sha2::{Digest, Sha256};
 use super::llama::{PICTURE_MODEL, TEXT_MODEL};
 use crate::index::lock;
 
+mod download;
+
 #[derive(Clone, Copy, Debug)]
 pub struct ModelFile {
     pub name: &'static str,
@@ -181,7 +183,6 @@ const RETRY_PAUSE: Duration = if cfg!(test) {
 } else {
     Duration::from_secs(2)
 };
-const SILENCE: Duration = Duration::from_secs(30);
 const PROGRESS_EVERY: Duration = Duration::from_millis(100);
 
 #[derive(Serialize, Clone, Debug, PartialEq)]
@@ -198,34 +199,45 @@ pub enum ModelStatus {
     Failed { reason: String, setup: bool },
 }
 
-pub struct ModelState(Mutex<ModelStatus>, std::sync::atomic::AtomicBool);
+pub struct ModelState {
+    status: Mutex<ModelStatus>,
+    cancelled: std::sync::atomic::AtomicBool,
+    active_download: Mutex<Option<ureq::Agent>>,
+}
 
 impl ModelState {
     pub fn new(status: ModelStatus) -> Self {
-        Self(Mutex::new(status), false.into())
+        Self {
+            status: Mutex::new(status),
+            cancelled: false.into(),
+            active_download: Mutex::new(None),
+        }
     }
 
     pub fn cancel(&self) {
-        self.1.store(true, std::sync::atomic::Ordering::Release);
+        self.cancelled.store(true, std::sync::atomic::Ordering::Release);
+        if let Some(agent) = lock(&self.active_download).take() {
+            agent.shutdown();
+        }
     }
 
     fn check_cancel(&self) -> Result<(), String> {
-        if self.1.load(std::sync::atomic::Ordering::Acquire) {
+        if self.cancelled.load(std::sync::atomic::Ordering::Acquire) {
             return Err("Download cancelled".into());
         }
         Ok(())
     }
 
     pub fn get(&self) -> ModelStatus {
-        lock(&self.0).clone()
+        lock(&self.status).clone()
     }
 
     pub fn set(&self, status: ModelStatus) {
-        *lock(&self.0) = status;
+        *lock(&self.status) = status;
     }
 
     pub fn finish_preparing(&self) {
-        let mut status = lock(&self.0);
+        let mut status = lock(&self.status);
         if *status == ModelStatus::Preparing {
             *status = ModelStatus::Ready;
         }
@@ -554,6 +566,7 @@ fn fetch_group(
                     continue;
                 }
                 Err(_) if state.check_cancel().is_err() => return state.check_cancel(),
+                Err(Failure::Stop(why) | Failure::Network(why)) => return Err(why.into()),
                 Err(Failure::Again(last)) if received.get() => return Err(unfinished(&last)),
                 Err(Failure::Again(why) | Failure::Final(why)) if group.optional || group.sources.plain.is_empty() => return Err(why),
                 Err(Failure::Again(why) | Failure::Final(why)) => {
@@ -640,13 +653,13 @@ fn download_plain(
         part_path(&group.dir, file),
     );
     state.set(downloading(groups, packed));
-    with_retries(|agent| {
-        state.check_cancel().map_err(Failure::Final)?;
-        try_download(agent, &url, &part, file.bytes, done_before, total, state)
+    with_retries(state, || {
+        try_download(&url, &part, file.bytes, done_before, total, state)
     }).map_err(|failure| {
         match failure {
             Failure::Again(last) => unfinished(&last),
             Failure::Final(why) => why,
+            Failure::Stop(why) | Failure::Network(why) => why.into(),
         }
     })
 }
@@ -665,10 +678,8 @@ fn download_packed(
     let (done_before, total) = progress_around(groups, packed, Some((n, file.name)));
     let part = part_path(&groups[n].dir, file);
     state.set(downloading(groups, packed));
-    with_retries(|agent| {
-        state.check_cancel().map_err(Failure::Final)?;
+    with_retries(state, || {
         try_packed(
-            agent,
             url,
             copy,
             &part,
@@ -684,34 +695,37 @@ fn megabytes(bytes: u64) -> String {
     format!("{} MB", bytes / 1_000_000)
 }
 
+#[derive(Debug)]
 enum Failure {
     Again(String),
     Final(String),
+    // Never switch to another source on a routing, TLS or redirect failure.
+    Network(&'static str),
+    Stop(&'static str),
 }
 
-fn with_retries(mut attempt: impl FnMut(&ureq::Agent) -> Result<(), Failure>) -> Result<(), Failure> {
-    let agent: ureq::Agent = ureq::Agent::config_builder()
-        .timeout_connect(Some(Duration::from_secs(15)))
-        .timeout_per_read(Some(SILENCE))
-        .http_status_as_error(false)
-        .build()
-        .into();
-    let mut last = String::new();
-    for attempt_number in 0..ATTEMPTS {
-        if attempt_number > 0 {
-            thread::sleep(RETRY_PAUSE * attempt_number);
+fn with_retries(state: &ModelState, mut attempt: impl FnMut() -> Result<(), Failure>) -> Result<(), Failure> {
+    let mut number = 1;
+    loop {
+        state.check_cancel().map_err(Failure::Final)?;
+        let result = attempt();
+        lock(&state.active_download).take();
+        state.check_cancel().map_err(Failure::Final)?;
+        match result {
+            Err(Failure::Network(_)) if number < 2 => {}
+            Err(Failure::Again(_)) if number < ATTEMPTS => {}
+            _ => return result,
         }
-        match attempt(&agent) {
-            Ok(()) => return Ok(()),
-            Err(Failure::Final(why)) => return Err(Failure::Final(why)),
-            Err(Failure::Again(why)) => last = why,
+        let until = Instant::now() + RETRY_PAUSE * number;
+        while let Some(left) = until.checked_duration_since(Instant::now()) {
+            state.check_cancel().map_err(Failure::Final)?;
+            thread::sleep(left.min(PROGRESS_EVERY));
         }
+        number += 1;
     }
-    Err(Failure::Again(last))
 }
 
 fn try_download(
-    agent: &ureq::Agent,
     url: &str,
     part: &Path,
     bytes: u64,
@@ -727,25 +741,16 @@ fn try_download(
     if have == bytes {
         return Ok(());
     }
-    let mut request = agent.get(url).header("Accept-Encoding", "identity");
-    if have > 0 {
-        request = request.header("Range", format!("bytes={have}-"));
-    }
-    let response = request.call().map_err(|e| Failure::Again(e.to_string()))?;
-    let status = response.status().as_u16();
+    let (status, mut reader) = download::get(url, have, bytes, state)?;
     let appending = match status {
         206 if have > 0 => true,
         200 => false,
         416 => {
             let _ = fs::remove_file(part);
-            return Err(Failure::Again("the server wouldn't continue the download".into()));
+            return Err(Failure::Again("DOWNLOAD_RANGE".into()));
         }
-        408 | 429 | 500..=599 => return Err(Failure::Again(format!("the server answered {status}"))),
-        _ => {
-            return Err(Failure::Final(format!(
-                "The server doesn't give the search model ({status}); {url}"
-            )));
-        }
+        408 | 429 | 500..=599 => return Err(Failure::Again(format!("DOWNLOAD_HTTP {status}"))),
+        _ => return Err(Failure::Final(format!("DOWNLOAD_HTTP {status}"))),
     };
     let mut file = if appending {
         OpenOptions::new().append(true).open(part)
@@ -755,15 +760,15 @@ fn try_download(
     .map_err(|e| Failure::Final(format!("Couldn't write {}: {e}", part.display())))?;
 
     let mut written = if appending { have } else { 0 };
-    let mut reader = response.into_body().into_reader();
     let mut buffer = vec![0u8; 256 * 1024];
     let mut reported = Instant::now() - PROGRESS_EVERY;
     loop {
         state.check_cancel().map_err(Failure::Final)?;
-        let n = reader.read(&mut buffer).map_err(|e| Failure::Again(e.to_string()))?;
+        let n = reader.read(&mut buffer).map_err(download::read_failure)?;
         if n == 0 {
             break;
         }
+        state.check_cancel().map_err(Failure::Final)?;
         file.write_all(&buffer[..n])
             .map_err(|e| Failure::Final(format!("Couldn't write {}: {e}", part.display())))?;
         written += n as u64;
@@ -788,13 +793,12 @@ fn try_download(
     if written == bytes {
         Ok(())
     } else {
-        Err(Failure::Again("the connection ended early".into()))
+        Err(Failure::Again("DOWNLOAD_INTERRUPTED".into()))
     }
 }
 
 #[allow(clippy::too_many_arguments)]
 fn try_packed(
-    agent: &ureq::Agent,
     url: &str,
     copy: Packed,
     part: &Path,
@@ -808,17 +812,16 @@ fn try_packed(
         return Ok(());
     }
     let mut piece = if have > bytes { 0 } else { copy.piece_of(have) };
-    let mut request = agent.get(url).header("Accept-Encoding", "identity");
-    if piece > 0 {
-        request = request.header("Range", format!("bytes={}-", copy.offset(piece)));
-    }
-    let response = request.call().map_err(|e| Failure::Again(e.to_string()))?;
-    let status = response.status().as_u16();
+    let (status, reader) = download::get(url, copy.offset(piece), copy.bytes(), state)?;
     match status {
         206 if piece > 0 => {}
         200 => piece = 0,
-        408 | 429 | 500..=599 => return Err(Failure::Again(format!("the server answered {status}"))),
-        _ => return Err(Failure::Final(format!("the server answered {status} for {url}"))),
+        416 if piece > 0 => {
+            let _ = fs::remove_file(part);
+            return Err(Failure::Again("DOWNLOAD_RANGE".into()));
+        }
+        408 | 429 | 500..=599 => return Err(Failure::Again(format!("DOWNLOAD_HTTP {status}"))),
+        _ => return Err(Failure::Final(format!("DOWNLOAD_HTTP {status}"))),
     }
     let start = copy.offset(piece);
     let cant_write = |e: io::Error| Failure::Final(format!("Couldn't write {}: {e}", part.display()));
@@ -832,7 +835,7 @@ fn try_packed(
     out.seek(SeekFrom::End(0)).map_err(cant_write)?;
 
     let counted = Counted {
-        inner: response.into_body().into_reader(),
+        inner: reader,
         read: 0,
         ended: false,
         received,
@@ -869,15 +872,16 @@ fn try_packed(
         let cut_off = input.get_ref().ended;
         match result {
             Ok(()) if unpacked.len() == expected => {}
-            Ok(()) if cut_off => return Err(Failure::Again("the connection ended early".into())),
+            Ok(()) if cut_off => return Err(Failure::Again("DOWNLOAD_INTERRUPTED".into())),
             Ok(()) => {
                 return Err(Failure::Final(format!(
                     "a piece of {url} isn't as long as it should be"
                 )));
             }
-            Err(e) if cut_off => return Err(Failure::Again(e.to_string())),
+            Err(e) if cut_off => return Err(download::read_failure(e)),
             Err(e) => return Err(Failure::Final(format!("{url} couldn't be unpacked: {e}"))),
         }
+        state.check_cancel().map_err(Failure::Final)?;
         out.write_all(&unpacked).map_err(cant_write)?;
         piece += 1;
     }
@@ -1069,9 +1073,12 @@ pub(super) mod testing {
                     } else {
                         "200 OK"
                     };
+                    let content_range = start.map_or_else(String::new, |at| {
+                        format!("Content-Range: bytes {at}-{}/{}\r\n", content.len() - 1, content.len())
+                    });
                     let _ = write!(
                         stream,
-                        "HTTP/1.1 {status}\r\nContent-Type: application/octet-stream\r\nContent-Length: {}\r\n\r\n",
+                        "HTTP/1.1 {status}\r\n{content_range}Content-Type: application/octet-stream\r\nContent-Length: {}\r\n\r\n",
                         body.len()
                     );
                     let cut = if nth == behaviour.busy_first {

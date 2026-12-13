@@ -15,3 +15,11 @@ English: Processing is local to folders you explicitly authorize. Indexes, OCR t
 繁體中文（港澳地區）：只在本機處理您授權的資料夾。索引與記錄可能包含敏感資料，程式不會將它們自動上傳。模型下載須先同意；WebView2 及外部程式有各自的通訊行為。請勿公開個人檔案或完整索引。
 
 繁體中文（台灣地區）：僅在本機處理您授權的資料夾。索引與記錄可能包含敏感資料，程式不會自動上傳。模型下載須先同意；WebView2 與外部程式有各自的連線行為。請勿公開個人檔案或完整索引。
+
+## Windows proxy · Windows 代理 · Windows プロキシ
+
+A proxy may see the destination host and connection metadata. Keep proxy settings and signed links private. [Download routes](MODELS.md)
+
+代理可能看到目标主机和连接元数据。请勿公开代理配置和带签名的链接。[下载连接方式](MODELS.zh-CN.md)
+
+プロキシには接続先ホストと通信のメタデータが見える場合があります。設定情報と署名付きリンクは公開しないでください。[ダウンロード経路](MODELS.ja.md)

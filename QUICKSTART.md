@@ -7,7 +7,7 @@ Windows 11 x64 · Microsoft Edge WebView2 Runtime
 ## SHA-256
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 -LiteralPath '.\SeekGrain_0.1.0-beta.1_x64-setup.exe').Hash
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\SeekGrain_0.1.0-beta.2_x64-setup.exe').Hash
 ```
 
 - **English** — Get one Windows package and `SHA256SUMS.txt` from the same release. Open PowerShell in the download folder and replace the example filename with the exact EXE or ZIP name. Run the command and compare all 64 hexadecimal characters with the entry for that filename, ignoring letter case. If the entry is missing or differs, do not run or extract the file.

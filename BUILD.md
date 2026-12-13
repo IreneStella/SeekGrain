@@ -14,7 +14,7 @@ The first build needs internet access for locked packages, llama.cpp, Windows in
 
 ## Output and components
 
-- The application is `app/src-tauri/target/release/seekgrain.exe`. The installer is `bundle/nsis/SeekGrain_0.1.0-beta.1_x64-setup.exe` under that release directory. NSIS uses 0.1.0.0 as the numeric file version. The displayed version and upgrade checks use 0.1.0-beta.1.
+- The application is `app/src-tauri/target/release/seekgrain.exe`. The installer is `bundle/nsis/SeekGrain_0.1.0-beta.2_x64-setup.exe` under that release directory. NSIS uses 0.1.0.0 as the numeric file version. The displayed version and upgrade checks use 0.1.0-beta.2.
 - Tauri patches a bundle identifier into the installed executable and restores the original output. Keep the original for portable use. The two executables therefore have different digests.
 - `scripts/build-llama.mjs` builds llama.cpp b12024 with Vulkan and CPU support. The OCR build uses the locked ort-sys dependency. Keep its WebGPU, Dawn and DXC dependencies. `scripts/copy-windows-runtime.mjs` obtains the Visual C++ runtime from the selected installation. Check [distribution rights](DISTRIBUTION-TERMS.md) before distributing binaries.
 - The notices scripts generate the license dialog, runtime inventory and license resources, including verified MPL source archives. Retain the [third-party notices](THIRD-PARTY.md) and the corresponding source files.

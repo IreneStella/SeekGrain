@@ -10,6 +10,16 @@ import styles from "./ModelPicker.module.css";
 import { Presets, estimate, mib, useTransfer, type Pair, type Library, type Entry } from "./ModelPresets";
 
 export function modelError(reason: string) {
+  if (/DOWNLOAD_PROXY_CONFIG/.test(reason)) return t("无法获取可用的代理。请检查 Windows 或环境变量中的 HTTP/HTTPS 代理设置。");
+  if (/DOWNLOAD_PROXY_AUTH/.test(reason)) return t("代理要求身份验证（407）。请确认代理允许连接模型下载站点后重试。");
+  if (/DOWNLOAD_PROXY_TIMEOUT/.test(reason)) return t("通过代理下载模型超时。请检查代理能否访问 Hugging Face 及其文件下载域名。");
+  if (/DOWNLOAD_PROXY_CONNECT/.test(reason)) return t("无法通过代理下载模型。请检查代理是否可用，能否连接 Hugging Face 及其文件下载域名。");
+  if (/DOWNLOAD_TIMEOUT/.test(reason)) return t("模型下载超时。请检查网络和代理设置后重试。");
+  if (/DOWNLOAD_TLS/.test(reason)) return t("无法建立安全连接。请检查系统时间和代理的证书设置。");
+  if (/DOWNLOAD_REDIRECT/.test(reason)) return t("模型下载重定向异常，已停止下载。请检查网络或代理后重试。");
+  if (/DOWNLOAD_RANGE/.test(reason)) return t("服务器返回的续传范围不正确。请重试，若问题持续，请重启寻微后重新下载。");
+  if (/DOWNLOAD_(CONNECT|HTTP|INTERRUPTED)/.test(reason)) return t("模型下载失败。请检查网络及代理能否访问 Hugging Face，稍后重试。");
+  if (/The downloaded file .* is damaged/.test(reason)) return t("下载的模型未通过 SHA-256 校验，请重新下载。");
   if (/cancelled/i.test(reason)) return t("下载已取消。重新同意后可在本次运行中续传。");
   if (/experimental|not approved/i.test(reason)) return t("请确认实验性模型来源，再重新验证并启用。");
   if (/space|enough room|os error 112/i.test(reason)) return t("磁盘空间不足或无法确认，请释放空间后重试。");
