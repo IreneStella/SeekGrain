@@ -21,4 +21,4 @@ The first build needs internet access for locked packages, llama.cpp, Windows in
 
 For a portable directory include the unpatched application, runtime DLLs, llama directory, licenses, LICENSE and START-HERE.txt. Add a plain `portable` file, empty for Q8_0 or exactly the four ASCII bytes `BF16` for BF16. Put only the two matching, verified GGUF files in `data/models/embeddinggemma-2` and the three verified OCR files in `data/models/ocr`. The marker selects the starting pair for a new database. Never copy a user's index, permissions, settings, receipts, partial downloads or logs into a package.
 
-[Model files](MODELS.md) · [Downloads](DOWNLOADS.md) · [Security](SECURITY.md)
+[Model files](MODELS.md) · [Downloads](https://github.com/IreneStella/SeekGrain/releases) · [Security](SECURITY.md)

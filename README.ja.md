@@ -20,7 +20,7 @@ SeekGrain（尋微）は Windows 向けのローカルファイル検索アプ�
 
 ## ダウンロード
 
-[ダウンロードと検証の手順](DOWNLOADS.md) · **SeekGrain 0.1.0-beta.1** · Windows 11 x64
+[SHA-256 の確認方法](QUICKSTART.md#sha-256) · **SeekGrain 0.1.0-beta.1** · Windows 11 x64
 
 | ファイル | 用途 |
 |---|---|

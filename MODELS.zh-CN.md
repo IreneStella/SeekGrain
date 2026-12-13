@@ -2,7 +2,7 @@
 
 [English](MODELS.md) · [简体中文](MODELS.zh-CN.md) · [日本語](MODELS.ja.md)
 
-[项目首页](README.zh-CN.md) · [下载](DOWNLOADS.md) · [快速上手](QUICKSTART.md) · [空间需求](SIZES.md)
+[项目首页](README.zh-CN.md) · [下载](https://github.com/IreneStella/SeekGrain/releases) · [快速上手](QUICKSTART.md) · [空间需求](SIZES.md)
 
 ## 选择模型
 

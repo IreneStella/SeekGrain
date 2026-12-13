@@ -20,7 +20,7 @@
 
 ## 选择下载版本
 
-[下载与校验说明](DOWNLOADS.md) · **寻微 0.1.0-beta.1** · Windows 11 x64
+[校验 SHA-256](QUICKSTART.md#sha-256) · **寻微 0.1.0-beta.1** · Windows 11 x64
 
 | 文件 | 说明 |
 |---|---|

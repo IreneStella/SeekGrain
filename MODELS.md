@@ -2,7 +2,7 @@
 
 [English](MODELS.md) · [简体中文](MODELS.zh-CN.md) · [日本語](MODELS.ja.md)
 
-[Project overview](README.md) · [Downloads](DOWNLOADS.md) · [Quick start](QUICKSTART.md) · [Storage](SIZES.md)
+[Project overview](README.md) · [Downloads](https://github.com/IreneStella/SeekGrain/releases) · [Quick start](QUICKSTART.md) · [Storage](SIZES.md)
 
 ## Choosing a model
 

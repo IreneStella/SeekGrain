@@ -20,7 +20,7 @@ SeekGrain is a local multimodal file search application for Windows. It searches
 
 ## Downloads
 
-[Download and verification guide](DOWNLOADS.md) · **SeekGrain 0.1.0-beta.1** · Windows 11 x64
+[Verify SHA-256](QUICKSTART.md#sha-256) · **SeekGrain 0.1.0-beta.1** · Windows 11 x64
 
 | File | Contents and use |
 |---|---|
