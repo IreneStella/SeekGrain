@@ -4,7 +4,7 @@
 
 SeekGrain is a local multimodal file search application for Windows. It searches documents, photos, recordings and videos by filename, exact text or a natural language description. It can locate relevant pages and passages within files. It indexes only the folders you select. All processing takes place on your computer.
 
-[Windows downloads](DOWNLOADS.md) · [Quick start](QUICKSTART.md) · [Model guide](MODELS.md)
+**[Download for Windows](https://github.com/IreneStella/SeekGrain/releases)** · [Quick start](QUICKSTART.md) · [Model guide](MODELS.md)
 
 ![Searching for a beach photo, then finding a video from a notebook](demos/seekgrain-en.gif)
 
@@ -20,7 +20,7 @@ SeekGrain is a local multimodal file search application for Windows. It searches
 
 ## Downloads
 
-[GitHub Releases](https://github.com/IreneStella/SeekGrain/releases) · **SeekGrain 0.1.0-beta.1** · Windows 11 x64
+[Download and verification guide](DOWNLOADS.md) · **SeekGrain 0.1.0-beta.1** · Windows 11 x64
 
 | File | Contents and use |
 |---|---|

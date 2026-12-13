@@ -4,7 +4,7 @@
 
 SeekGrain（尋微）は Windows 向けのローカルファイル検索アプリです。テキストや画像を使ったマルチモーダル検索に対応しています。ファイル名、本文の一節、自然な言葉による説明から、文書、写真、録音、動画や、該当するページや場面を検索できます。指定したフォルダーだけを対象に、処理はすべて端末内で行います。
 
-[Windows 版のダウンロード](DOWNLOADS.md) · [クイックガイド](QUICKSTART.md) · [モデルガイド](MODELS.ja.md)
+**[Windows 版をダウンロード](https://github.com/IreneStella/SeekGrain/releases)** · [クイックガイド](QUICKSTART.md) · [モデルガイド](MODELS.ja.md)
 
 ![海辺の写真を探し、メモを書きながらグローバル検索で動画を開く様子](demos/seekgrain-ja.gif)
 
@@ -20,7 +20,7 @@ SeekGrain（尋微）は Windows 向けのローカルファイル検索アプ�
 
 ## ダウンロード
 
-[GitHub Releases](https://github.com/IreneStella/SeekGrain/releases) · **SeekGrain 0.1.0-beta.1** · Windows 11 x64
+[ダウンロードと検証の手順](DOWNLOADS.md) · **SeekGrain 0.1.0-beta.1** · Windows 11 x64
 
 | ファイル | 用途 |
 |---|---|

@@ -4,7 +4,7 @@
 
 寻微是一款面向 Windows 的本地多模态文件搜索应用，支持按文件名、精确文本或自然语言描述检索文档、图片、录音和视频，并定位相关页面和片段。寻微只索引用户指定的目录，所有处理均在本机完成。
 
-[下载 Windows 版](DOWNLOADS.md) · [快速上手](QUICKSTART.md) · [模型指南](MODELS.zh-CN.md)
+**[下载 Windows 版](https://github.com/IreneStella/SeekGrain/releases)** · [快速上手](QUICKSTART.md) · [模型指南](MODELS.zh-CN.md)
 
 ![在主窗口查找海滩照片，随后从笔记中唤起全局搜索查找视频](demos/seekgrain-zh-CN.gif)
 
@@ -20,7 +20,7 @@
 
 ## 选择下载版本
 
-[GitHub Releases](https://github.com/IreneStella/SeekGrain/releases) · **寻微 0.1.0-beta.1** · Windows 11 x64
+[下载与校验说明](DOWNLOADS.md) · **寻微 0.1.0-beta.1** · Windows 11 x64
 
 | 文件 | 说明 |
 |---|---|
