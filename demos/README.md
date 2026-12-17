@@ -14,7 +14,7 @@ Start in the main window. Inspect the indexed library and settings, describe a p
 | en | [seekgrain-en.mp4](https://github.com/IreneStella/SeekGrain/releases) · 80.9 s | [GIF](seekgrain-en.gif) · 46.83 s · 22.97 MB |
 | ja | [seekgrain-ja.mp4](https://github.com/IreneStella/SeekGrain/releases) · 71.8 s | [GIF](seekgrain-ja.gif) · 40.33 s · 23.00 MB |
 
-The MP4 filenames lead to the official Releases page. Choose the matching attachment under 0.1.0-beta.3. The recordings are 1920 × 1080 at 30 fps without an audio track. Each 1280 × 720 GIF shows two original-speed scenes at about 24 fps with one cut. The sample library of 14 synthetic or licensed files was indexed before recording. The videos show Q8_0. The agreement and model selection screens may look different in this version. They do not measure indexing time or accuracy.
+The MP4 filenames lead to the official Releases page. Choose the matching attachment under 0.1.0. The recordings are 1920 × 1080 at 30 fps without an audio track. Each 1280 × 720 GIF shows two original-speed scenes at about 24 fps with one cut. The sample library of 14 synthetic or licensed files was indexed before recording. The videos show Q8_0. The agreement and model selection screens may look different in this version. They do not measure indexing time or accuracy.
 
 ## Sources and permissions
 

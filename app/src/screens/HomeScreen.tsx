@@ -124,7 +124,7 @@ const LIMIT_NOTE_MS = 5000;
 const WAIT_NOTE_AFTER_MS = 1500;
 
 
-function useSecondsSince(on: boolean, after: number): number | null {
+function useSecondsSince(on: boolean, after: number, request: number): number | null {
   const [seconds, setSeconds] = useState<number | null>(null);
   useEffect(() => {
     setSeconds(null);
@@ -138,7 +138,7 @@ function useSecondsSince(on: boolean, after: number): number | null {
     };
     timer = window.setTimeout(tick, after);
     return () => window.clearTimeout(timer);
-  }, [on, after]);
+  }, [on, after, request]);
   return seconds;
 }
 
@@ -596,14 +596,23 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
   const [found, setFound] = useState<Found | { error: string } | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
   const [searching, setSearching] = useState(false);
-  useEffect(() => {
+  const [request, setRequest] = useState(0);
+  const paging = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    paging.current = null;
+    setLoadingMore(false);
     if (!results) {
       setSearching(false);
       const timer = setTimeout(() => setFound(null), CLEAR_RESULTS_MS);
       return () => clearTimeout(timer);
     }
-    if (!searchable) return;
+    setFound(null);
+    if (!searchable) {
+      setSearching(false);
+      return;
+    }
     let current = true;
+    setRequest((n) => n + 1);
     setSearching(true);
     const timer = setTimeout(() => {
       api
@@ -629,13 +638,14 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
       clearTimeout(timer);
     };
   }, [results, searchable, text, fileType, fromMs, toMs, language, project, tests, examples, filledIn]);
-  const waited = useSecondsSince(searching, WAIT_NOTE_AFTER_MS);
+  const waited = useSecondsSince(searching, WAIT_NOTE_AFTER_MS, request);
   const batches = found && "batches" in found ? found.batches : NO_BATCHES;
   const hits = useMemo(() => (batches.length === 0 ? NO_HITS : batches.flat()), [batches]);
   const shortcutTip = useShortcutTip({ onScreen: onScreen && !asWidget, worth: hits.length > 0 && !searching, results: hits.length > 0 });
   const viewMore = useCallback(() => {
-    if (!found || !("id" in found) || loadingMore) return;
+    if (!found || !("id" in found) || !found.more || paging.current !== null) return;
     const { id } = found;
+    paging.current = id;
     setLoadingMore(true);
     api
       .searchMore(id)
@@ -654,8 +664,13 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
         ),
       )
       .catch(() => setFound((now) => (now && "id" in now && now.id === id ? { ...now, stalled: true } : now)))
-      .finally(() => setLoadingMore(false));
-  }, [found, loadingMore]);
+      .finally(() => {
+        if (paging.current === id) {
+          paging.current = null;
+          setLoadingMore(false);
+        }
+      });
+  }, [found]);
 
   const [barAway, setBarAway] = useState(false);
   const stowed = results && barAway;

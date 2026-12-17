@@ -1,3 +1,29 @@
+# SeekGrain 0.1.0
+
+## English
+
+In this first stable release, changing the query clears the old results and restarts the wait timer. You can page through matches even when the same phrase appears in many documents or in text recognized by OCR.
+
+Compared with Beta 3, a late reply from an earlier search can no longer take over paging or preview positioning. Chinese queries such as “错误代码 10061” and “故障代码 P0300” keep the number and no longer trigger the source code filter. You can still choose a file type explicitly.
+
+The model pair and index format are unchanged at the same precision. Semantic search can still miss files or return unrelated results, especially in small libraries. Check the preview. OCR can misread text.
+
+## 简体中文
+
+首个正式版修复了换词后旧结果残留的问题，等待时间也会重新计算。即使同一短语出现在许多文档正文或图片识别文字中，也能翻页查看这些匹配。
+
+相较 Beta 3，较早发出的请求即使晚返回，也不会干扰当前搜索的翻页和预览定位。输入“错误代码 10061”或“故障代码 P0300”时会保留编号，不再误选源代码筛选。手动选择的文件类型仍然有效。
+
+保持相同精度即可沿用 Beta 3 的模型和索引格式。语义搜索仍可能漏掉目标，文件库较小时也可能返回无关结果。OCR 可能识别有误，请核对预览。
+
+## 日本語
+
+初の正式版です。検索語を変えると前の結果が消え、待ち時間の表示がリセットされます。多くの文書の本文や画像の認識テキストに同じ語句があっても、次のページに進んで一致するファイルを確認できます。
+
+Beta 3 から、以前の検索の応答が遅れて届いても、現在のページ送りやプレビュー位置に影響しないようにしました。「错误代码 10061」「故障代码 P0300」などの中国語の検索では番号を保持し、ソースコードに自動で絞り込みません。ファイルの種類は手動でも指定できます。
+
+同じ精度なら Beta 3 のモデルとインデックスを引き続き使えます。意味による検索では見落としがあり、特に小さなライブラリでは無関係な候補も表示されます。文字認識の誤りもあるため、プレビューで確認してください。
+
 # SeekGrain 0.1.0-beta.3
 
 ## English

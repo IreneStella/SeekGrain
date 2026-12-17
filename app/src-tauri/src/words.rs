@@ -5,7 +5,7 @@ use std::{
 
 const ON_THE_LINE: f64 = 30.0;
 const PER_FOLD: f64 = 0.75;
-const FLOOR: f64 = -1.0;
+pub(crate) const FLOOR: f64 = -1.0;
 const SCATTERED_IN_A_DOCUMENT: f64 = 0.5;
 
 pub fn words_of(text: &str) -> Vec<String> {

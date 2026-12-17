@@ -1284,11 +1284,22 @@ impl Index {
     ) -> Result<Page, String> {
         #[cfg(test)]
         phases::begin();
+        // A slower, earlier request must not take over the newer search's paging or preview.
+        let id = self.search_ids.fetch_add(1, Ordering::SeqCst) + 1;
         let query = self.query_vector(window, text, files)?;
         #[cfg(test)]
         phases::mark("query_vector");
         let mut by_words = HashMap::new();
         let ranked = if let Some(query) = query {
+            // Finish both encodes before taking the store lock. Content matches
+            // and vector candidates must describe the same index.
+            let sound = if filter.category.is_none() && files.is_empty() && crate::sound_words::asks_for_a_sound(text) {
+                Some(self.shared.embedder.embed_sound_query(text).map_err(|e| e.to_string())?)
+            } else {
+                None
+            };
+            #[cfg(test)]
+            phases::mark("sound_query");
             let mut store = lock(&self.shared.store);
             let mut exact = store.exact(text, filter)?;
             let in_content: HashSet<i64> = exact.iter().map(|&(file, _)| file).collect();
@@ -1304,7 +1315,18 @@ impl Index {
                 1 => exact.iter().map(|&(file, _)| file).collect(),
                 _ => store.phrase(text, filter)?,
             };
-            let margins = crate::words::margins(&exact, &phrase);
+            let mut margins = crate::words::margins(&exact, &phrase);
+            // Document frequency is a ranking signal, not a veto on a literal occurrence.
+            // Keep the frequency penalty (including its floor) for fusion. Include files
+            // without vectors as well. A filename alone is not a content match.
+            let literal = if files.is_empty() {
+                phrase.iter().copied().filter(|file| in_content.contains(file)).collect::<HashSet<_>>()
+            } else {
+                HashSet::new()
+            };
+            for &file in &literal {
+                margins.entry(file).or_insert(crate::words::FLOOR);
+            }
             let in_order: HashSet<i64> = if terms > 1 {
                 phrase.iter().copied().collect()
             } else {
@@ -1341,18 +1363,10 @@ impl Index {
             }
             #[cfg(test)]
             phases::mark("words");
-            let sound = match filter.category.is_none() && files.is_empty() && crate::sound_words::asks_for_a_sound(text) {
-                true => {
-                    drop(store);
-                    let bare = self.shared.embedder.embed_sound_query(text).map_err(|e| e.to_string())?;
-                    store = lock(&self.shared.store);
-                    Some(bare)
-                }
-                false => None,
-            };
             #[cfg(test)]
             phases::SOUND.with(|seen| seen.set(sound.is_some()));
             let mut ranked = store.rank_for(&query, sound.as_ref(), filter, &margins, files.is_empty())?;
+            ranked.include_literal(&literal);
             #[cfg(test)]
             phases::mark("rank");
             if !files.is_empty() || text.contains('.') {
@@ -1388,7 +1402,6 @@ impl Index {
         };
         #[cfg(test)]
         phases::mark("clues_and_names");
-        let id = self.search_ids.fetch_add(1, Ordering::SeqCst) + 1;
         let nearest = ranked.nearest;
         let ranking = Arc::new(Ranking {
             id,
@@ -1403,7 +1416,12 @@ impl Index {
             next: Mutex::new(0),
             copied: Mutex::default(),
         });
-        lock(&self.latest_search).insert(window.to_owned(), ranking.clone());
+        {
+            let mut latest = lock(&self.latest_search);
+            if latest.get(window).is_none_or(|current| current.id < id) {
+                latest.insert(window.to_owned(), ranking.clone());
+            }
+        }
         if ranking.close == 0 {
             if nearest > 0 {
                 return self.read_page(&ranking, exists, nearest);
@@ -2750,6 +2768,69 @@ mod tests {
                 assert!(full.iter().all(|page| page.hits.len() == SEARCH_RESULTS));
             }
         }
+    }
+
+    #[test]
+    fn common_content_pages_once_per_file_and_survives_a_late_response() {
+        struct Texts {
+            blocked: Sender<()>,
+            resume: Mutex<mpsc::Receiver<()>>,
+        }
+        impl Embedder for Texts {
+            fn embed(
+                &self,
+                items: &[crate::embed::Item],
+                _: &(dyn Fn() -> bool + Sync),
+                done: &mut dyn FnMut(usize, crate::embed::Outcome),
+            ) -> Result<(), crate::embed::Error> {
+                for (i, _) in items.iter().enumerate() {
+                    done(i, crate::embed::Outcome::Vectors(
+                        vec![crate::vectors::Located { locator: 0, record: crate::vectors::random_record() }],
+                        Some("巡检记录 巡检记录".into()), Vec::new(),
+                    ));
+                }
+                Ok(())
+            }
+
+            fn embed_query(&self, text: &str) -> Result<crate::vectors::Record, crate::embed::Error> {
+                if text == "earlier" {
+                    self.blocked.send(()).unwrap();
+                    self.resume.lock().unwrap().recv_timeout(Duration::from_secs(15)).unwrap();
+                }
+                Ok(crate::vectors::random_record())
+            }
+        }
+        let (blocked, wait) = mpsc::channel();
+        let (resume, rx) = mpsc::channel();
+        let f = Fixture::with_embedder("common-content", Arc::new(Texts { blocked, resume: Mutex::new(rx) }));
+        let docs = f.photos.join("docs");
+        fs::create_dir_all(&docs).unwrap();
+        for i in 0..128 {
+            fs::write(docs.join(format!("note-{i}.txt")), "巡检记录 巡检记录").unwrap();
+        }
+        f.index.set(&docs, true).unwrap();
+        f.settle();
+        thread::scope(|scope| {
+            let early = scope.spawn(|| f.index.search_for("main", "earlier", &[], Filter::default()).unwrap());
+            wait.recv_timeout(Duration::from_secs(5)).unwrap();
+            let first = f.index.search_for("main", "巡检记录", &[], Filter::default()).unwrap();
+            resume.send(()).unwrap();
+            assert!(early.join().unwrap().id < first.id);
+            assert_eq!(f.index.latest_search_id("main"), Some(first.id));
+            assert_eq!(first.hits.len(), SEARCH_RESULTS);
+            let pages = every_page(&f.index, first);
+            assert!(pages.iter().all(|p| p.close));
+            let paths: HashSet<_> = pages.iter().flat_map(|p| p.hits.iter()).map(|hit| {
+                assert_eq!(hit.why.reason, Some(crate::relevance::Reason::Words));
+                &hit.path
+            }).collect();
+            assert_eq!(paths.len(), 128);
+            assert_eq!(pages.iter().map(|p| p.hits.len()).sum::<usize>(), 128);
+        });
+        let images = Filter { category: Some(browse::Category::Image), ..Filter::default() };
+        assert!(f.index.search("巡检记录", images).unwrap().hits.is_empty());
+        let miss = f.index.search("巡检记录 演奏", Filter::default()).unwrap();
+        assert!(every_page(&f.index, miss).iter().flat_map(|page| &page.hits).all(|hit| hit.why.by_words.is_none()));
     }
 
     #[test]

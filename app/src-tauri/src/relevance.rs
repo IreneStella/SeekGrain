@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use crate::browse::Category;
 
 pub const CLOSE: f64 = 2.5;
@@ -37,6 +37,21 @@ pub enum Reason {
 }
 
 impl Ranked {
+    /// Keep the fused order within each tier. A frequent phrase proves that the
+    /// text occurs, even when it says little about the subject of the file.
+    pub fn include_literal(&mut self, literal: &HashSet<i64>) {
+        if literal.is_empty() {
+            return;
+        }
+        for &file in literal {
+            self.reasons.insert(file, Reason::Words);
+        }
+        let tail = &mut self.files[self.close..];
+        tail.sort_by_key(|(id, _)| !literal.contains(id));
+        self.close += tail.iter().take_while(|(id, _)| literal.contains(id)).count();
+        self.nearest = 0;
+    }
+
     pub fn choose_nearest(&mut self, population: usize, word_margins: &HashMap<i64, f64>, category: impl Fn(i64) -> Option<Category>) {
         let visual = |id| matches!(category(id), Some(Category::Image | Category::Video));
         let supported = |file, score: f32| match category(file) {
@@ -447,6 +462,22 @@ mod tests {
         let ranked = super::rank(&few, &few, &HashMap::new(), false);
         assert_eq!(ranked.close, 12);
         assert!(few.iter().all(|(file, ..)| ranked.reasons.get(file) == Some(&Reason::FewFiles)));
+    }
+
+    #[test]
+    fn frequent_content_preserves_order_and_does_not_promote_neighbors() {
+        let mut ranked = Ranked {
+            files: vec![(4, 0.72), (1, 0.71), (3, 0.68), (2, 0.67)],
+            nearest: 2,
+            ..Ranked::default()
+        };
+        ranked.include_literal(&HashSet::from([2, 1]));
+        assert_eq!((ranked.close, ranked.nearest), (2, 0));
+        assert_eq!(ids(&ranked), [1, 2, 4, 3]);
+        assert_eq!(ranked.reasons, HashMap::from([(1, Reason::Words), (2, Reason::Words)]));
+        ranked.include_literal(&HashSet::from([1, 3]));
+        assert_eq!(ids(&ranked), [1, 2, 3, 4]);
+        assert_eq!(ranked.close, 3);
     }
 
     #[test]

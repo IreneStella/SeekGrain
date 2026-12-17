@@ -6595,7 +6595,7 @@ dependencies = [
 
 [[package]]
 name = "seekgrain"
-version = "0.1.0-beta.3"
+version = "0.1.0"
 dependencies = [
  "ash",
  "base64 0.22.1",
@@ -6658,7 +6658,7 @@ dependencies = [
 
 [[package]]
 name = "seekgrain-ocr"
-version = "0.1.0-beta.3"
+version = "0.1.0"
 dependencies = [
  "fast_image_resize",
  "ort",

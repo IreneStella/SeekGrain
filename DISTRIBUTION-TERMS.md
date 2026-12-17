@@ -5,7 +5,7 @@ Read the [end-user agreement, MIT license and complete Microsoft runtime terms](
 The installer offers a personal acceptance checkbox and Cancel. For this Windows user, a completed interactive installation records the terms version. A deployment that skips the page requires the deployer to obtain the applicable agreements in advance and pass the exact argument `/ACCEPTTERMS=1`. Place it before any `/ARGS` or final `/D=path`. Use one acceptance argument. Missing or invalid acceptance ends unattended setup with Windows error 1639. Examples for an authorized deployment:
 
 ```powershell
-$setup = ".\SeekGrain_0.1.0-beta.3_x64-setup.exe"
+$setup = ".\SeekGrain_0.1.0_x64-setup.exe"
 (Start-Process $setup -ArgumentList '/S /ACCEPTTERMS=1' -Wait -PassThru).ExitCode
 (Start-Process $setup -ArgumentList '/P /UPDATE /ACCEPTTERMS=1' -Wait -PassThru).ExitCode
 ```

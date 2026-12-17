@@ -369,6 +369,17 @@ describe("Chinese", () => {
     ["Python 代码 解析配置", "code"],
     ["用 Rust 写的 网络请求", "code"],
   ]);
+  it("keeps numbered diagnostic codes in the query without inferring a source file", () => {
+    for (const query of ["错误代码：E-72", "故障代码 P0300"]) {
+      const read = understand(query, NOW);
+      expect([read.fileType, read.text]).toEqual([null, query]);
+    }
+    expect(understand("源代码 425", NOW).fileType).toBe("code");
+    expect(understand("图片 故障代码 9", NOW).fileType).toBe("image");
+    const query = "错误代码 0xC017";
+    const explicit = understandChosen(query, NOW, chooseFileType({}, query, NOW, "code"));
+    expect([explicit.fileType, explicit.text]).toEqual(["code", query.toLowerCase()]);
+  });
   it("reads the language", () => {
     expect(understand("用 Rust 写的 网络请求", NOW).language).toBe("Rust");
   });

@@ -20,21 +20,21 @@ SeekGrain is a local multimodal file search application for Windows. It searches
 
 ## Downloads
 
-[Verify SHA-256](QUICKSTART.md#sha-256) · **SeekGrain 0.1.0-beta.3** · Windows 11 x64
+[Verify SHA-256](QUICKSTART.md#sha-256) · **SeekGrain 0.1.0** · Windows 11 x64
 
-Beta 3 fixes the progress bar when you remove a folder and add it again. The new task no longer counts files from the previous run. A temporary speed boost ends when indexing finishes or you cancel all remaining work. [Release notes](CHANGELOG.md) · [Model downloads and Windows proxies](MODELS.md)
+In this first stable release, changing the query clears the old results and restarts the wait timer. You can page through matches even when the same phrase appears in many documents or in text recognized by OCR. [Release notes](CHANGELOG.md) · [Model downloads and Windows proxies](MODELS.md)
 
 | File | Contents and use |
 |---|---|
-| `SeekGrain_0.1.0-beta.3_x64-setup.exe` | Current-user installer. Choose a model on first use or import local files. |
-| `SeekGrain_0.1.0-beta.3_x64-portable-Q8_0.zip` | Portable edition with the standard Q8_0 models and OCR files. |
-| `SeekGrain_0.1.0-beta.3_x64-portable-BF16.zip` | Portable edition with the high-precision BF16 models and OCR files. |
-| `SeekGrain_0.1.0-beta.3-source.zip` | Source code, license texts and build instructions. Models and application binaries are excluded. |
+| `SeekGrain_0.1.0_x64-setup.exe` | Current-user installer. Choose a model on first use or import local files. |
+| `SeekGrain_0.1.0_x64-portable-Q8_0.zip` | Portable edition with the standard Q8_0 models and OCR files. |
+| `SeekGrain_0.1.0_x64-portable-BF16.zip` | Portable edition with the high-precision BF16 models and OCR files. |
+| `SeekGrain_0.1.0-source.zip` | Source code, license texts and build instructions. Models and application binaries are excluded. |
 | `SHA256SUMS.txt` | Compare the downloaded file with its entry using `Get-FileHash -Algorithm SHA256`. |
 
 Before installation or use, read the [full end-user agreement, MIT license and Microsoft runtime terms](licenses/INSTALLER-LICENSE.txt). The localized installer includes the English original after the translation. The application’s terms dialog also lets you view the original. Each Windows user confirms the terms locally. Model downloads and folder access require separate approval. Silent and passive deployments require prior agreement and `/ACCEPTTERMS=1`. [Deployment and distribution terms](DISTRIBUTION-TERMS.md)
 
-**This Beta is unsigned.** Windows or your organization may block it. SHA-256 verifies file integrity only. Keep system protections enabled. [Signing policy](CODE-SIGNING.md)
+**This release is unsigned.** Windows or your organization may block it. SHA-256 verifies file integrity only. Keep system protections enabled. [Signing policy](CODE-SIGNING.md)
 
 Both **Standard (Q8_0)** and **High precision (BF16)** are supported download presets. Q8_0 is the default. BF16 preserves more weight precision and takes about 644 MiB more disk space. On one RTX 5060 Ti system, both presets ranked the target first in the initial results for 161 of 239 searches with known targets. [Model comparison and limitations](MODELS.md)
 
@@ -65,7 +65,7 @@ SeekGrain targets **Windows 11 x64** with Microsoft Edge WebView2 Runtime. GPU i
 
 For an empty model library, estimated downloads are **556.1 MiB** for Q8_0 and **1,474.7 MiB** for BF16. The five files occupy **831.2 MiB** and **1,475.3 MiB** respectively. Allow additional space for extraction, indexes, caches and model changes. The installer may download WebView2 if missing. [Storage requirements](SIZES.md)
 
-## Beta limits
+## Known limitations
 
 Search can miss files or return weak matches. OCR with mixed scripts, complex Japanese filters, environmental sounds and abstract descriptions remain challenging. Suggested media positions can point to the wrong passage. External page and time navigation and media playback depend on viewer and codec support. [Known limitations](KNOWN-ISSUES.md)
 
