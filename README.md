@@ -6,6 +6,8 @@ SeekGrain is a local multimodal file search application for Windows. It searches
 
 **[Download for Windows](https://github.com/IreneStella/SeekGrain/releases)** · [Quick start](QUICKSTART.md) · [Model guide](MODELS.md)
 
+> **Earlier demo.** The GIF and video show an older interface. Result groups, labels, order and when **Show more** appears have changed. See the [quick start](QUICKSTART.md) for 0.1.2.
+
 ![Searching for a beach photo, then finding a video from a notebook](demos/seekgrain-en.gif)
 
 [Watch the full demo](demos/README.md) for examples of searching with an attachment, finding a PDF page and previewing a recording.
@@ -20,16 +22,20 @@ SeekGrain is a local multimodal file search application for Windows. It searches
 
 ## Downloads
 
-[Verify SHA-256](QUICKSTART.md#sha-256) · **SeekGrain 0.1.1** · Windows 11 x64
+[Verify SHA-256](QUICKSTART.md#sha-256) · **SeekGrain 0.1.2** · Windows 11 x64
 
-When you search across all file types, SeekGrain now evaluates matches separately for each type. A long list of matching documents has less influence on which photos or videos qualify. To search video or audio, first include those types in the index. Strong matches come first, followed by suggestions for reference. Scroll to see the rest of the default results. Some may be below the first screen. To look further, filter by type or expand the list to see less relevant candidates. [Release notes](CHANGELOG.md) · [Model downloads and Windows proxies](MODELS.md)
+The main window and the global search window now show matches in a single list ordered by relevance. By default, you can scroll through up to three rows. The number of files per row depends on the window width. All three rows may not fit on screen at once. If more results are available, click **Show more** once and keep scrolling.
+
+Even if the file you want is missing, you may see many similar or unrelated files. One file type can fill all three rows. Filter by type and check the preview, especially for similar sounds and suggested playback positions. To search video or audio, first include those types in the index.
+
+[Release notes](CHANGELOG.md) · [Model downloads and Windows proxies](MODELS.md)
 
 | File | Contents and use |
 |---|---|
-| `SeekGrain_0.1.1_x64-setup.exe` | Current-user installer. Choose a model on first use or import local files. |
-| `SeekGrain_0.1.1_x64-portable-Q8_0.zip` | Portable edition with the standard Q8_0 models and OCR files. |
-| `SeekGrain_0.1.1_x64-portable-BF16.zip` | Portable edition with the high-precision BF16 models and OCR files. |
-| `SeekGrain_0.1.1-source.zip` | Source code, license texts and build instructions. Models and application binaries are excluded. |
+| `SeekGrain_0.1.2_x64-setup.exe` | Current-user installer. Choose a model on first use or import local files. |
+| `SeekGrain_0.1.2_x64-portable-Q8_0.zip` | Portable edition with the standard Q8_0 models and OCR files. |
+| `SeekGrain_0.1.2_x64-portable-BF16.zip` | Portable edition with the high-precision BF16 models and OCR files. |
+| `SeekGrain_0.1.2-source.zip` | Source code, license texts and build instructions. Models and application binaries are excluded. |
 | `SHA256SUMS.txt` | Compare the downloaded file with its entry using `Get-FileHash -Algorithm SHA256`. |
 
 Before installation or use, read the [full end-user agreement, MIT license and Microsoft runtime terms](licenses/INSTALLER-LICENSE.txt). The localized installer includes the English original after the translation. The application’s terms dialog also lets you view the original. Each Windows user confirms the terms locally. Model downloads and folder access require separate approval. Silent and passive deployments require prior agreement and `/ACCEPTTERMS=1`. [Deployment and distribution terms](DISTRIBUTION-TERMS.md)

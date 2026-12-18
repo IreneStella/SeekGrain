@@ -21,7 +21,7 @@ import { fitQuoted } from "../fitText";
 import { MAX_EXAMPLES, addExamples, countByKind, categoryOfPath, distinctNames, dropHint, dropIcon, leftOut, limitNotice, shortName } from "../examples";
 import logo from "../logo";
 import { resultMenuGroups, type ResultActions } from "../resultMenu";
-import { DEFAULT_PANEL_COLUMNS, PANEL_COLUMNS, panelBeside, panelLayout, panelRoom, panelWidth, previewHeight, resultColumns } from "../resultWindow";
+import { DEFAULT_PANEL_COLUMNS, PANEL_COLUMNS, panelBeside, panelLayout, panelRoom, panelWidth, previewHeight, resultColumns, resultPrefix } from "../resultWindow";
 import { chooseAboutDatesAsFileTime, chooseDateEnd, chooseFileType, dropChosenDates, keepChosen, setCodeProjects, understandChosen, type Chosen, type Month, type Understood } from "../understand";
 import { BACKGROUND_PRESS } from "../background";
 import { MAIN_HIDDEN, SEARCH_HOTKEY_CHANGED } from "../events";
@@ -78,10 +78,8 @@ interface Found {
   id: number;
   batches: SearchHit[][];
   more: boolean;
-  moreClose: boolean;
   expanded: boolean;
   stalled?: boolean;
-  weakFrom: number | null;
   text: string;
   filtered: boolean;
 }
@@ -576,10 +574,11 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
   const chooseDate = useCallback((end: "from" | "to", month: Month | null) => setChosen((now) => chooseDateEnd(now, query, new Date(), end, month)), [query]);
   const dropDates = useCallback(() => setChosen((now) => dropChosenDates(now, query, new Date())), [query]);
   const aboutDatesAsFileTime = useCallback(() => setChosen((now) => chooseAboutDatesAsFileTime(now, query, new Date())), [query]);
-  const results = query.trim() !== "" || examples.length > 0 || exampleNotice !== null;
+  const hasFilter = understood.fileType !== null || understood.from !== null || understood.to !== null;
+  const results = query.trim() !== "" || examples.length > 0 || exampleNotice !== null || hasFilter;
   const progress = overview?.progress ?? null;
   const incomplete = progress !== null && !(progress.updating && progress.queued === 0);
-  const filled = query !== "" || examples.length > 0 || exampleNotice !== null;
+  const filled = query !== "" || results;
   const dim = focused && !results;
   const engaged = focused || results;
   const [fieldHasBeenFocused, setFieldHasBeenFocused] = useState(false);
@@ -625,9 +624,7 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
               id: page.id,
               batches: [page.hits],
               more: page.more,
-              moreClose: page.moreClose,
               expanded: false,
-              weakFrom: page.weakFrom,
               text,
               filtered: fileType !== null || fromMs !== null || toMs !== null,
             }),
@@ -641,43 +638,54 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
     };
   }, [results, searchable, text, fileType, fromMs, toMs, language, project, tests, examples, filledIn]);
   const waited = useSecondsSince(searching, WAIT_NOTE_AFTER_MS, request);
-  const batches = found && "batches" in found ? found.batches : NO_BATCHES;
+  const [gridColumns, setGridColumns] = useState(1);
+  const result = found && "batches" in found ? found : null;
+  const pages = result?.batches ?? NO_BATCHES;
+  const expanded = result?.expanded ?? false;
+  const more = result?.more ?? false;
+  const { batches, loaded, needPage, canExpand } = useMemo(
+    () => resultPrefix(pages, gridColumns, expanded, more),
+    [pages, gridColumns, expanded, more],
+  );
   const hits = useMemo(() => (batches.length === 0 ? NO_HITS : batches.flat()), [batches]);
+  const allHits = useMemo(() => batches === pages ? hits : pages.flat(), [pages, batches, hits]);
   const shortcutTip = useShortcutTip({ onScreen: onScreen && !asWidget, worth: hits.length > 0 && !searching, results: hits.length > 0 });
-  const viewMore = useCallback(() => {
-    if (!found || !("id" in found) || !found.more || paging.current !== null) return;
-    const { id } = found;
+  const expand = useCallback(() => {
+    setFound((now) => now && "id" in now && now.id === result?.id ? { ...now, expanded: true } : now);
+  }, [result?.id]);
+  const fetchPage = useCallback(() => {
+    if (!result?.more || paging.current !== null) return;
+    const { id } = result;
     paging.current = id;
     setLoadingMore(true);
-    api
-      .searchMore(id)
-      .then((page) =>
-        setFound((now) =>
-          now && "id" in now && now.id === id
-            ? {
-                ...now,
-                batches: [...now.batches, page.hits],
-                more: page.more,
-                moreClose: page.moreClose,
-                stalled: false,
-                expanded: now.expanded || !now.moreClose,
-                weakFrom: now.weakFrom ?? (page.weakFrom === null ? null : now.batches.reduce((n, batch) => n + batch.length, page.weakFrom)),
-              }
-            : now,
-        ),
-      )
-      .catch(() => setFound((now) => (now && "id" in now && now.id === id ? { ...now, stalled: true } : now)))
+    api.searchMore(id, loaded)
+      .then((page) => {
+        if (paging.current !== id || page.id !== id) return;
+        setFound((now) => {
+          if (!now || !("id" in now) || now.id !== id || now.batches !== pages) return now;
+          return {
+            ...now,
+            batches: page.hits.length ? [...pages, page.hits] : pages,
+            more: page.more,
+            stalled: false,
+          };
+        });
+      })
+      .catch(() => setFound((now) => now && "id" in now && now.id === id ? { ...now, stalled: true } : now))
       .finally(() => {
         if (paging.current === id) {
           paging.current = null;
           setLoadingMore(false);
         }
       });
-  }, [found]);
+  }, [result, pages, loaded]);
+  useEffect(() => {
+    if (results && needPage && !result?.stalled && !loadingMore) fetchPage();
+  }, [results, needPage, result?.stalled, loadingMore, fetchPage]);
 
   const [barAway, setBarAway] = useState(false);
   const stowed = results && barAway;
-  useEffect(() => setBarAway(false), [query]);
+  useEffect(() => setBarAway(false), [query, request]);
   useEffect(() => setFailure(null), [query]);
   useEffect(() => {
     if (failure === null) return;
@@ -687,9 +695,16 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
   useEffect(() => {
     if (focused) setBarAway(false);
   }, [focused]);
-  const { selected, active, select, move, selectAll, clear: clearSelection } = useResultSelection(hits);
+  const { pinned, selected, active, select, move, selectAll, clear: clearSelection } = useResultSelection(hits, allHits);
   const selectedHits = useMemo(() => hits.filter((hit) => selected.has(hit.path)), [hits, selected]);
-  const keysFrom = active !== null && selected.has(active) ? active : (selectedHits[0]?.path ?? active);
+  const keysFrom = pinned ? hits[hits.length - 1]?.path ?? null : active !== null && selected.has(active) ? active : (selectedHits[0]?.path ?? active);
+  useLayoutEffect(() => {
+    const pane = resultsPane.current;
+    if (pinned && pane && document.activeElement === document.body) {
+      const cards = pane.querySelectorAll<HTMLElement>("[data-result]");
+      cards[cards.length - 1]?.focus({ preventScroll: true });
+    }
+  }, [pinned, gridColumns]);
   const textNow = useLatest(text);
   const resultActions = useMemo<ResultActions>(
     () => ({
@@ -728,8 +743,9 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
     [select],
   );
   const previewAnswered = useCallback(() => setPreviewAsked(null), []);
-  if (previewAsked && !selected.has(previewAsked.path)) setPreviewAsked(null);
-  const panelShown = results && selectedHits.length > 0;
+  if (previewAsked && pinned?.path !== previewAsked.path && !selected.has(previewAsked.path)) setPreviewAsked(null);
+  const panelHits = pinned ? [pinned] : selectedHits;
+  const panelShown = results && panelHits.length > 0;
   const [panelColumns, setPanelColumns] = useState(storedPanelColumns);
   const choosePanelColumns = useCallback((columns: number) => {
     setPanelColumns(columns);
@@ -763,11 +779,6 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [columns?.track, columns?.columns, columns?.room, columns?.besidePanel, panelSize, beside !== null, resultsBox?.pixelRatio, shift],
   );
-  const weakPaths = useMemo(() => {
-    const weakFrom = found && "weakFrom" in found ? found.weakFrom : null;
-    return new Set(weakFrom === null ? [] : hits.slice(weakFrom).map((hit) => hit.path));
-  }, [found, hits]);
-  const isWeak = useCallback((path: string) => weakPaths.has(path), [weakPaths]);
   const prefetch = useCallback((hit: SearchHit, pressed: boolean) => prefetchDetails(hit, text, pressed), [text]);
   const findSimilar = useCallback(
     (paths: string[]) => {
@@ -780,6 +791,9 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
   );
   const [menu, setMenu] = useState<{ hits: SearchHit[]; x: number; y: number } | null>(null);
   const closeMenu = useCallback(() => setMenu(null), []);
+  useLayoutEffect(() => {
+    if (menu && menu.hits.some((hit) => !hits.includes(hit))) closeMenu();
+  }, [menu, hits, closeMenu]);
   const openMenu = (hit: SearchHit, x: number, y: number) => {
     const inSelection = selected.has(hit.path);
     if (!inSelection) select(hit.path, false);
@@ -806,31 +820,20 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
   let message: ResultMessage | null = null;
   if (exampleNotice) message = { text: exampleNotice };
   else if (!searchable) message = { text: model?.state === "failed" ? t("搜索暂不可用。") : t("正在等待搜索模型加载…") };
-  else if (waited !== null && batches.flat().length === 0)
+  else if (waited !== null && hits.length === 0)
     message = { text: t("正在搜索… {0} 秒", waited), hint: t("较长时间未使用后，第一次搜索需要先重新加载模型，请稍候。") };
   else if (found && "error" in found) message = { text: t("搜索失败：{0}", found.error) };
-  else if (found && "weakFrom" in found && hits.length > 0 && (found.weakFrom === 0 || batches[0]?.length === 0)) {
-    message = {
-      text: batches[0].length ? t("最接近的结果") : t("低相关候选"),
-      hint: batches[0].length > 0 ? t("以下内容可能符合你的描述，已按相关程度排列。") : t("以下结果的匹配依据较弱，可能不符合你的搜索意图"),
-    };
-  }
-  else if (found && "batches" in found && batches[0]?.length === 0) {
+  else if (found && "batches" in found && !found.more && hits.length === 0) {
     if (fileType && indexedTypes && !indexedTypes.includes(fileType)) {
       const openIndex = <MessageLink onClick={() => openIndexFromProgress()}>{fileType === "code" ? t("索引") : t("选择索引内容")}</MessageLink>;
       message = {
         text: NOT_INDEXED()[fileType],
         hint: fileType === "code" ? <>{t("请在")}{openIndex}{t("的高级视图中开启项目代码。")}</> : <>{openIndex}{t("后即可搜索。")}</>,
       };
-    } else if (found.more || batches.length > 1) {
-      message = {
-        text: t("暂未找到足够匹配的结果"),
-        hint: <>{t("试试其他关键词，或换个方式描述。")} <MessageLink onClick={viewMore}>{t("查看低相关候选")}</MessageLink></>,
-      };
     } else {
       const dated = fromMs !== null || toMs !== null;
       message = {
-        text: found.filtered ? t("没有找到结果") : t("暂未找到足够匹配的结果"),
+        text: t("没有找到结果"),
         hint: !found.filtered ? t("试试其他关键词，或换个方式描述。") : dated ? (
           <>{t("已索引的文件中没有该时间段")}{fileType !== null ? t("或该类型") : ""}{t("的文件。可以")}<MessageLink onClick={dropDates}>{t("不按时间筛选")}</MessageLink>{t("再搜一次。")}</>
         ) : (
@@ -1035,12 +1038,13 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
         paneRef={resultsPane}
         batches={batches}
         searchId={found && "id" in found ? found.id : 0}
-        more={found !== null && "more" in found && found.more}
-        moreClose={found !== null && "moreClose" in found && (found.moreClose || found.expanded)}
-        stalled={found !== null && "stalled" in found && found.stalled === true}
-        weakFrom={found !== null && "weakFrom" in found ? found.weakFrom : null}
+        canExpand={canExpand}
+        endless={expanded && more}
+        stalled={!!result?.stalled && (needPage || expanded)}
+        onColumns={setGridColumns}
+        onExpand={expand}
         loadingMore={loadingMore}
-        onMore={viewMore}
+        onMore={fetchPage}
         shown={results}
         busy={searching}
         message={message}
@@ -1063,14 +1067,12 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
         onPrefetch={prefetch}
       />
       <ResultPanel
-        hits={selectedHits}
+        hits={panelHits}
         shown={panelShown}
         query={text}
         search={found && "id" in found ? found.id : null}
         withFiles={examples.length > 0}
-        filtered={fileType !== null || fromMs !== null || toMs !== null}
         files={examples}
-        isWeak={isWeak}
         progress={overview?.progress != null}
         away={stowed}
         actions={resultActions}

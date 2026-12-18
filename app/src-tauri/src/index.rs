@@ -33,8 +33,8 @@ pub const SEARCH_RESULTS: usize = 24;
 struct Ranking {
     id: u64,
     ranked: Vec<(i64, f32)>,
-    close: usize,
-    default_end: usize,
+    filter: Filter,
+    clues: HashMap<i64, Vec<Vec<String>>>,
     excluded: Vec<String>,
     reasons: HashMap<i64, crate::relevance::Reason>,
     by_words: HashMap<i64, crate::store::WordsMatch>,
@@ -42,8 +42,15 @@ struct Ranking {
     /// SeekGrain: the words searched for, to place exact-text hits on the page that has the text.
     text: String,
     query: Option<crate::vectors::Record>,
-    next: Mutex<usize>,
-    copied: Mutex<HashSet<i64>>,
+    cursor: Mutex<Cursor>,
+}
+
+#[derive(Default)]
+struct Cursor {
+    next: usize,
+    delivered: usize,
+    copied: HashSet<i64>,
+    last: Option<(usize, Page)>,
 }
 
 impl Ranking {
@@ -56,16 +63,11 @@ impl Ranking {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Page {
     pub id: u64,
     pub hits: Vec<Hit>,
     pub more: bool,
-    pub close: bool,
-    /// First reference hit within this page, after exclusions and deduplication.
-    pub weak_from: Option<usize>,
-    /// More default results can be read without opening the tail.
-    pub more_close: bool,
 }
 
 #[derive(Serialize, Clone, Copy, PartialEq, Eq, Debug)]
@@ -1286,14 +1288,11 @@ impl Index {
         filter: Filter,
         exists: impl Fn(&Path) -> bool,
     ) -> Result<Page, String> {
-        #[cfg(test)]
-        phases::begin();
         // A slower, earlier request must not take over the newer search's paging or preview.
         let id = self.search_ids.fetch_add(1, Ordering::SeqCst) + 1;
         let query = self.query_vector(window, text, files)?;
-        #[cfg(test)]
-        phases::mark("query_vector");
         let mut by_words = HashMap::new();
+        let mut clues = HashMap::new();
         let ranked = if let Some(query) = query {
             // Finish both encodes before taking the store lock. Content matches
             // and vector candidates must describe the same index.
@@ -1302,8 +1301,6 @@ impl Index {
             } else {
                 None
             };
-            #[cfg(test)]
-            phases::mark("sound_query");
             let mut store = lock(&self.shared.store);
             let mut exact = store.exact(text, filter)?;
             let in_content: HashSet<i64> = exact.iter().map(|&(file, _)| file).collect();
@@ -1323,11 +1320,7 @@ impl Index {
             // Document frequency is a ranking signal, not a veto on a literal occurrence.
             // Keep the frequency penalty (including its floor) for fusion. Include files
             // without vectors as well. A filename alone is not a content match.
-            let literal = if files.is_empty() {
-                phrase.iter().copied().filter(|file| in_content.contains(file)).collect::<HashSet<_>>()
-            } else {
-                HashSet::new()
-            };
+            let literal: HashSet<_> = phrase.iter().copied().filter(|file| in_content.contains(file)).collect();
             for &file in &literal {
                 margins.entry(file).or_insert(crate::words::FLOOR);
             }
@@ -1354,24 +1347,12 @@ impl Index {
                     by_words.insert(*file, crate::store::WordsMatch::Name);
                 }
             }
-            #[cfg(test)]
-            if crate::relevance::coverage_ab::on() {
-                let terms = crate::words::terms(text);
-                let mut shares: HashMap<i64, f64> = HashMap::new();
-                for term in &terms {
-                    for (file, _) in store.exact(term, filter)? {
-                        *shares.entry(file).or_default() += 1.0 / terms.len() as f64;
-                    }
-                }
-                crate::relevance::coverage_ab::SHARES.with(|all| *all.borrow_mut() = shares);
+            // In a mixed query the words alone only describe part of the request.
+            // Keep them in fusion without promoting them over the examples.
+            let mut direct = crate::relevance::Direct::default();
+            if files.is_empty() {
+                direct.literal = literal;
             }
-            #[cfg(test)]
-            phases::mark("words");
-            #[cfg(test)]
-            phases::SOUND.with(|seen| seen.set(sound.is_some()));
-            let mut ranked = store.rank_for(&query, sound.as_ref(), filter, &margins, files.is_empty().then_some(&literal))?;
-            #[cfg(test)]
-            phases::mark("rank");
             if !files.is_empty() || text.contains('.') {
                 let read: Vec<(PathBuf, Option<String>)> = files
                     .iter()
@@ -1380,46 +1361,42 @@ impl Index {
                         (file.clone(), indexed.or_else(|| self.examples.text(file)))
                     })
                     .collect();
-                let clued = crate::clues::code_by_clues(&store, text, &read, filter)?;
-                if !clued.is_empty() {
-                    put_first(&mut ranked, &clued, &store, &mut by_words)?;
+                for found in crate::clues::code_by_clues(&store, text, &read, filter)? {
+                    by_words.remove(&found.file);
+                    direct.clues.insert(found.file, found.score);
+                    if !found.phrases.is_empty() {
+                        clues.insert(found.file, found.phrases);
+                    }
                 }
             }
             if looks_like_a_name(text) {
-                let named = store.named_exactly(text, filter)?;
-                if !named.is_empty() {
-                    put_named_first(&mut ranked, &named, &mut by_words);
+                for file in store.named_exactly(text, filter)? {
+                    direct.names.insert(file);
+                    by_words.insert(file, crate::store::WordsMatch::Name);
                 }
             }
-            ranked.split_references();
-            ranked
+            store.rank_for(&query, sound.as_ref(), filter, &margins, &direct)?
         } else if filter != Filter::default() {
-            Ranked::all_close(lock(&self.shared.store).newest(filter)?)
+            Ranked { files: lock(&self.shared.store).newest(filter)?, ..Ranked::default() }
         } else {
             return Ok(Page {
                 id: 0,
                 hits: Vec::new(),
                 more: false,
-                close: true,
-                weak_from: None,
-                more_close: false,
             });
         };
-        #[cfg(test)]
-        phases::mark("clues_and_names");
         let ranking = Arc::new(Ranking {
             id,
             ranked: ranked.files,
-            close: ranked.close,
-            default_end: ranked.close + ranked.nearest,
+            filter,
+            clues,
             excluded: files.iter().map(|file| path_key(file)).collect(),
             reasons: ranked.reasons,
             by_words,
             at: ranked.at,
             text: text.to_owned(),
             query,
-            next: Mutex::new(0),
-            copied: Mutex::default(),
+            cursor: Mutex::default(),
         });
         {
             let mut latest = lock(&self.latest_search);
@@ -1427,33 +1404,7 @@ impl Index {
                 latest.insert(window.to_owned(), ranking.clone());
             }
         }
-        if ranking.default_end == 0 {
-            return Ok(Page {
-                id,
-                hits: Vec::new(),
-                more: !ranking.ranked.is_empty(),
-                close: true,
-                weak_from: None,
-                more_close: false,
-            });
-        }
-        self.next_page(&ranking, exists)
-    }
-
-    #[cfg(test)]
-    pub fn phases(&self) -> Vec<(&'static str, u64)> {
-        phases::take()
-    }
-
-    #[cfg(test)]
-    pub fn sounded(&self) -> bool {
-        phases::sounded()
-    }
-
-    #[cfg(test)]
-    pub fn z_of(&self, path: &Path) -> Option<f64> {
-        let (file, _) = lock(&self.shared.store).file_at(path).ok().flatten()?;
-        crate::relevance::measured_z(file)
+        self.next_page(&ranking, 0, exists)
     }
 
     #[cfg(test)]
@@ -1561,27 +1512,34 @@ impl Index {
         Ok(best)
     }
 
-    pub fn search_more(&self, id: u64) -> Result<Page, String> {
+    pub fn search_more(&self, window: &str, id: u64, offset: usize) -> Result<Page, String> {
         let ranking = lock(&self.latest_search)
-            .values()
-            .find(|ranking| ranking.id == id)
-            .cloned();
-        let ranking = ranking.ok_or_else(|| "That search has been replaced by a newer one.".to_owned())?;
-        self.next_page(&ranking, browse::is_file_like)
+            .get(window)
+            .filter(|ranking| ranking.id == id)
+            .cloned()
+            .ok_or_else(|| "That search has been replaced by a newer one.".to_owned())?;
+        self.next_page(&ranking, offset, browse::is_file_like)
     }
 
-    fn next_page(&self, ranking: &Ranking, exists: impl Fn(&Path) -> bool) -> Result<Page, String> {
-        let mut next = lock(&ranking.next);
-        let end_of_part = if *next < ranking.default_end { ranking.default_end } else { ranking.ranked.len() };
-        let mut weak_from = None;
+    fn next_page(&self, ranking: &Ranking, offset: usize, exists: impl Fn(&Path) -> bool) -> Result<Page, String> {
+        let mut cursor = lock(&ranking.cursor);
+        // Retry a lost response without consuming another page. Commit the
+        // cursor and copy exclusions together only after every read succeeds.
+        if let Some((start, page)) = &cursor.last {
+            if *start == offset {
+                return Ok(page.clone());
+            }
+        }
+        if offset != cursor.delivered {
+            return Err("Unexpected result offset.".into());
+        }
+        let mut next = cursor.next;
+        let mut copied = HashSet::new();
         let mut found = Vec::with_capacity(SEARCH_RESULTS);
-        while *next < end_of_part && found.len() < SEARCH_RESULTS {
-            let strong = *next < ranking.close;
-            let end = (*next + SEARCH_RESULTS).min(if strong { ranking.close } else { end_of_part });
-            let batch = &ranking.ranked[*next..end];
+        while next < ranking.ranked.len() && found.len() < SEARCH_RESULTS {
+            let end = (next + SEARCH_RESULTS).min(ranking.ranked.len());
+            let batch = &ranking.ranked[next..end];
             let hits = lock(&self.shared.store).hits(batch)?;
-            #[cfg(test)]
-            phases::mark("hits");
             let mut used = batch.len();
             for mut hit in hits {
                 if !exists(&hit.path)
@@ -1591,23 +1549,21 @@ impl Index {
                 }
                 let file = hit.file;
                 if hit.category == browse::Category::Code {
-                    if lock(&ranking.copied).contains(&file) {
+                    if cursor.copied.contains(&file) || copied.contains(&file) {
                         continue;
                     }
-                    let copies = self.copies_of(&hit)?;
-                    lock(&ranking.copied).extend(copies.iter().map(|(id, _)| *id));
+                    let copies = self.copies_of(&hit, ranking)?;
+                    copied.extend(copies.iter().map(|(id, _)| *id));
                     hit.copies = copies.into_iter().map(|(_, path)| path).collect();
-                    #[cfg(test)]
-                    phases::mark("copies");
                 }
                 hit.why = ranking.why(file);
+                if let Some(phrases) = ranking.clues.get(&file) {
+                    if let Some(line) = crate::clues::best_line(&hit.path, phrases) {
+                        hit.why.at = Some(line);
+                    }
+                }
                 if let Some(page) = self.page_with_the_words(&hit, &ranking.text) {
                     hit.why.at = Some(page);
-                    #[cfg(test)]
-                    phases::mark("page_with_the_words");
-                }
-                if !strong {
-                    weak_from.get_or_insert(found.len());
                 }
                 found.push(hit);
                 if found.len() == SEARCH_RESULTS {
@@ -1618,16 +1574,14 @@ impl Index {
                     break;
                 }
             }
-            *next += used;
+            next += used;
         }
-        Ok(Page {
-            id: ranking.id,
-            hits: found,
-            more: *next < ranking.ranked.len(),
-            close: weak_from != Some(0),
-            weak_from,
-            more_close: *next < ranking.default_end,
-        })
+        let page = Page { id: ranking.id, hits: found, more: next < ranking.ranked.len() };
+        cursor.next = next;
+        cursor.delivered += page.hits.len();
+        cursor.copied.extend(copied);
+        cursor.last = (offset != 0).then(|| (offset, page.clone()));
+        Ok(page)
     }
 
     pub fn code_projects(&self) -> Result<Vec<(String, PathBuf)>, String> {
@@ -1668,8 +1622,8 @@ impl Index {
         Ok(lock(&self.shared.store).folder_id(&root)?)
     }
 
-    fn copies_of(&self, hit: &crate::store::Hit) -> Result<Vec<(i64, PathBuf)>, String> {
-        let candidates = lock(&self.shared.store).code_of_size(hit.size, hit.file)?;
+    fn copies_of(&self, hit: &crate::store::Hit, ranking: &Ranking) -> Result<Vec<(i64, PathBuf)>, String> {
+        let candidates = lock(&self.shared.store).code_of_size(hit.size, hit.file, ranking.filter)?;
         if candidates.is_empty() {
             return Ok(Vec::new());
         }
@@ -1678,6 +1632,7 @@ impl Index {
         };
         Ok(candidates
             .into_iter()
+            .filter(|(_, path)| !ranking.excluded.contains(&path_key(path)))
             .filter(|(_, path)| std::fs::read(path).is_ok_and(|other| other == this))
             .collect())
     }
@@ -2112,71 +2067,6 @@ fn looks_like_a_name(text: &str) -> bool {
     }
 }
 
-fn put_named_first(ranked: &mut Ranked, named: &[i64], by_words: &mut HashMap<i64, crate::store::WordsMatch>) {
-    let first: HashSet<i64> = named.iter().copied().collect();
-    ranked.remove_promoted_references(&first);
-    let was_close: HashSet<i64> = ranked.files[..ranked.close].iter().map(|&(file, _)| file).collect();
-    let scores: HashMap<i64, f32> = ranked.files.iter().copied().collect();
-    let rest: Vec<(i64, f32)> = ranked
-        .files
-        .iter()
-        .copied()
-        .filter(|(file, _)| !first.contains(file))
-        .collect();
-    let still_close = rest.iter().filter(|(file, _)| was_close.contains(file)).count();
-    let mut files: Vec<(i64, f32)> = named
-        .iter()
-        .map(|&file| (file, scores.get(&file).copied().unwrap_or(0.0)))
-        .collect();
-    for &file in named {
-        ranked.reasons.insert(file, crate::relevance::Reason::Words);
-        by_words.insert(file, crate::store::WordsMatch::Name);
-    }
-    ranked.close = files.len() + still_close;
-    files.extend(rest);
-    ranked.files = files;
-}
-
-fn put_first(
-    ranked: &mut Ranked,
-    clued: &[crate::clues::Found],
-    store: &crate::store::Store,
-    by_words: &mut HashMap<i64, crate::store::WordsMatch>,
-) -> Result<(), String> {
-    for found in clued {
-        by_words.remove(&found.file);
-    }
-    let first: HashSet<i64> = clued.iter().map(|found| found.file).collect();
-    ranked.remove_promoted_references(&first);
-    let was_close: HashSet<i64> = ranked.files[..ranked.close].iter().map(|&(file, _)| file).collect();
-    let scores: HashMap<i64, f32> = ranked.files.iter().copied().collect();
-    let rest: Vec<(i64, f32)> = ranked
-        .files
-        .iter()
-        .copied()
-        .filter(|(file, _)| !first.contains(file))
-        .collect();
-    let still_close = rest.iter().filter(|(file, _)| was_close.contains(file)).count();
-    let mut files: Vec<(i64, f32)> = clued
-        .iter()
-        .map(|found| (found.file, scores.get(&found.file).copied().unwrap_or(0.0)))
-        .collect();
-    let paths = store.hits(&files).map_err(|e| e.to_string())?;
-    for hit in &paths {
-        let Some(found) = clued.iter().find(|found| found.file == hit.file) else {
-            continue;
-        };
-        ranked.reasons.insert(found.file, crate::relevance::Reason::Clues);
-        if let Some(line) = crate::clues::best_line(&hit.path, &found.phrases) {
-            ranked.at.insert(found.file, line);
-        }
-    }
-    ranked.close = files.len() + still_close;
-    files.extend(rest);
-    ranked.files = files;
-    Ok(())
-}
-
 const ALSO_IN: f32 = 0.97;
 
 #[derive(serde::Serialize)]
@@ -2541,40 +2431,6 @@ impl Pending {
     }
 }
 
-#[cfg(test)]
-mod phases {
-    use std::cell::RefCell;
-    use std::time::Instant;
-
-    thread_local! {
-        static MARKS: RefCell<(Option<Instant>, Vec<(&'static str, u64)>)> = const { RefCell::new((None, Vec::new())) };
-        pub static SOUND: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
-    }
-
-    pub fn sounded() -> bool {
-        SOUND.with(|seen| seen.get())
-    }
-
-    pub fn begin() {
-        MARKS.with(|marks| *marks.borrow_mut() = (Some(Instant::now()), Vec::new()));
-    }
-
-    pub fn mark(name: &'static str) {
-        MARKS.with(|marks| {
-            let mut marks = marks.borrow_mut();
-            if let Some(start) = marks.0 {
-                let micros = start.elapsed().as_micros() as u64;
-                marks.1.push((name, micros));
-            }
-        });
-    }
-
-    pub fn take() -> Vec<(&'static str, u64)> {
-        MARKS.with(|marks| std::mem::take(&mut marks.borrow_mut().1))
-    }
-}
-
-
 #[derive(Debug, Default, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct AddedFolders {
@@ -2748,37 +2604,28 @@ mod tests {
         );
     }
 
-    fn every_page(index: &Index, first: Page) -> Vec<Page> {
+    fn every_page(index: &Index, window: &str, first: Page) -> Vec<Page> {
         let mut pages = vec![first];
         while pages.last().unwrap().more {
-            pages.push(index.search_more(pages[0].id).unwrap());
+            let offset = pages.iter().map(|p| p.hits.len()).sum();
+            pages.push(index.search_more(window, pages[0].id, offset).unwrap());
         }
         pages
     }
 
     fn assert_well_paged(pages: &[Page]) {
-        assert!(pages[0].close);
-        let parts = pages.iter().position(|page| !page.close).unwrap_or(pages.len());
-        assert!(pages[parts..].iter().all(|page| !page.close));
         for (at, page) in pages.iter().enumerate() {
-            assert_eq!(
-                page.more_close,
-                at + 1 < parts,
-                "page {at} of {}, {parts} close",
-                pages.len()
-            );
-        }
-        for part in [&pages[..parts], &pages[parts..]] {
-            assert!(part.iter().all(|page| page.hits.len() <= SEARCH_RESULTS));
-            if let Some((_, full)) = part.split_last() {
-                assert!(full.iter().all(|page| page.hits.len() == SEARCH_RESULTS));
+            assert_eq!(page.more, at + 1 < pages.len());
+            assert!(page.hits.len() <= SEARCH_RESULTS);
+            if page.more {
+                assert_eq!(page.hits.len(), SEARCH_RESULTS);
             }
         }
     }
 
     #[test]
-    fn a_reference_can_share_a_page_and_continue_without_opening_the_tail() {
-        let f = Fixture::new("reference-pages");
+    fn paging_skips_missing_files_and_retries_without_advancing() {
+        let f = Fixture::new("paging-retry");
         for i in 0..30 {
             fs::write(f.photos.join(format!("item-{i}.jpg")), "x").unwrap();
         }
@@ -2793,26 +2640,34 @@ mod tests {
         let ranking = Ranking {
             id: 1,
             ranked,
-            close: 23,
-            default_end: 27,
+            filter: Filter::default(),
+            clues: HashMap::new(),
             excluded: Vec::new(),
             reasons: HashMap::new(),
             by_words: HashMap::new(),
             at: HashMap::new(),
             text: String::new(),
             query: None,
-            next: Mutex::new(0),
-            copied: Mutex::default(),
+            cursor: Mutex::default(),
         };
-        let next = || f.index.next_page(&ranking, |p| !p.ends_with("item-2.jpg")).unwrap();
-        let first = next();
-        assert_eq!((first.hits.len(), first.weak_from, first.more_close), (24, Some(22), true));
-        let second = next();
-        assert_eq!((second.hits.len(), second.weak_from, second.more_close, second.more), (2, Some(0), false, true));
-        let tail = next();
-        assert_eq!((tail.hits.len(), tail.weak_from, tail.more), (3, Some(0), false));
-        let files: Vec<_> = [first, second, tail].into_iter().flat_map(|page| page.hits).map(|hit| hit.file).collect();
+        let next = |offset| f.index.next_page(&ranking, offset, |p| !p.ends_with("item-2.jpg")).unwrap();
+        let first = next(0);
+        assert_eq!((first.hits.len(), first.more), (24, true));
+        assert!(f.index.next_page(&ranking, 25, |_| true).is_err());
+        let second = thread::scope(|scope| {
+            let concurrent = scope.spawn(|| next(24));
+            let second = next(24);
+            assert_eq!(concurrent.join().unwrap().hits, second.hits);
+            second
+        });
+        assert_eq!((second.hits.len(), second.more), (5, false));
+        let files: Vec<_> = [first, second].into_iter().flat_map(|page| page.hits).map(|hit| hit.file).collect();
         assert_eq!(files, ranking.ranked.iter().enumerate().filter_map(|(i, h)| (i != 2).then_some(h.0)).collect::<Vec<_>>());
+
+        let empty_tail = Ranking { cursor: Mutex::default(), ..ranking };
+        assert!(f.index.next_page(&empty_tail, 0, |_| true).unwrap().more);
+        let tail = f.index.next_page(&empty_tail, SEARCH_RESULTS, |_| false).unwrap();
+        assert!(tail.hits.is_empty() && !tail.more);
     }
 
     #[test]
@@ -2863,8 +2718,9 @@ mod tests {
             assert!(early.join().unwrap().id < first.id);
             assert_eq!(f.index.latest_search_id("main"), Some(first.id));
             assert_eq!(first.hits.len(), SEARCH_RESULTS);
-            let pages = every_page(&f.index, first);
-            assert!(pages.iter().all(|p| p.close));
+            let pages = every_page(&f.index, "main", first);
+            assert_well_paged(&pages);
+            assert!(f.index.search_more("widget", pages[0].id, SEARCH_RESULTS).is_err());
             let paths: HashSet<_> = pages.iter().flat_map(|p| p.hits.iter()).map(|hit| {
                 assert_eq!(hit.why.reason, Some(crate::relevance::Reason::Words));
                 &hit.path
@@ -2875,7 +2731,7 @@ mod tests {
         let images = Filter { category: Some(browse::Category::Image), ..Filter::default() };
         assert!(f.index.search("巡检记录", images).unwrap().hits.is_empty());
         let miss = f.index.search("巡检记录 演奏", Filter::default()).unwrap();
-        assert!(every_page(&f.index, miss).iter().flat_map(|page| &page.hits).all(|hit| hit.why.by_words.is_none()));
+        assert!(every_page(&f.index, "", miss).iter().flat_map(|page| &page.hits).all(|hit| hit.why.by_words.is_none()));
     }
 
     #[test]
@@ -2890,7 +2746,7 @@ mod tests {
         f.settle();
 
         let everything = Filter::default();
-        let pages = every_page(&f.index, f.index.search("a dog on a beach", everything).unwrap());
+        let pages = every_page(&f.index, "", f.index.search("a dog on a beach", everything).unwrap());
         assert_well_paged(&pages);
         let hits: Vec<_> = pages.iter().flat_map(|page| page.hits.iter()).collect();
         assert_eq!(hits.len(), SEARCH_RESULTS + 10 + 4);
@@ -2900,7 +2756,7 @@ mod tests {
             category: Some(browse::Category::Document),
             ..everything
         };
-        let only: Vec<_> = every_page(&f.index, f.index.search("a dog on a beach", documents).unwrap())
+        let only: Vec<_> = every_page(&f.index, "", f.index.search("a dog on a beach", documents).unwrap())
             .into_iter()
             .flat_map(|page| page.hits)
             .map(|hit| hit.path)

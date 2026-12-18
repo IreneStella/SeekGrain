@@ -6,6 +6,8 @@
 
 **[下载 Windows 版](https://github.com/IreneStella/SeekGrain/releases)** · [快速上手](QUICKSTART.md) · [模型指南](MODELS.zh-CN.md)
 
+> **历史演示。** 动图和视频使用旧界面，结果分组、提示、排序和「查看更多」出现的时机均与当前版本不同。0.1.2 的操作见[快速入门](QUICKSTART.md)。
+
 ![在主窗口查找海滩照片，随后从笔记中唤起全局搜索查找视频](demos/seekgrain-zh-CN.gif)
 
 [完整演示](demos/README.md)还展示了如何用附件搜索、跳到 PDF 的相关页，以及试听录音片段。
@@ -20,16 +22,20 @@
 
 ## 选择下载版本
 
-[校验 SHA-256](QUICKSTART.md#sha-256) · **寻微 0.1.1** · Windows 11 x64
+[校验 SHA-256](QUICKSTART.md#sha-256) · **寻微 0.1.2** · Windows 11 x64
 
-不限文件类型时，寻微会分别判断各类文件是否匹配。即使有大量文档命中，图片、视频等其他类型的结果也较少受它们影响。 如需搜索视频或录音，请先在索引设置中勾选相应类型。 匹配度高的文件排在前面，后面可能还有供参考的结果。默认结果不一定都在首屏，向下滚动可继续查看。还没找到时，可以限定文件类型，或展开查看低相关候选。 [更新说明](CHANGELOG.md) · [模型下载与 Windows 代理](MODELS.zh-CN.md)
+主窗口和全局搜索浮窗现在都将搜索结果按相关度排在同一个列表里。默认可滚动浏览最多三排，每排数量随窗口宽度变化。首屏可能放不下三排。还有结果时，点一次「查看更多」就能继续向下浏览。
+
+库里没有目标时，也可能显示许多相似或无关的文件。同一类型可能占满前三排。可以限定文件类型，再核对预览。相似声音容易混淆，建议的播放位置也可能有偏差。如需搜索视频或录音，请先在索引设置中勾选相应类型。
+
+[更新说明](CHANGELOG.md) · [模型下载与 Windows 代理](MODELS.zh-CN.md)
 
 | 文件 | 说明 |
 |---|---|
-| `SeekGrain_0.1.1_x64-setup.exe` | 标准安装版，安装至当前 Windows 账户。首次使用时选择下载预设或导入本地模型。 |
-| `SeekGrain_0.1.1_x64-portable-Q8_0.zip` | 标准精度便携版，包含 Q8_0 主模型、投影和 OCR 文件。 |
-| `SeekGrain_0.1.1_x64-portable-BF16.zip` | 高精度便携版，包含 BF16 主模型、投影和 OCR 文件。 |
-| `SeekGrain_0.1.1-source.zip` | 对应的公开源码、许可及构建说明，不含模型权重和应用二进制。 |
+| `SeekGrain_0.1.2_x64-setup.exe` | 标准安装版，安装至当前 Windows 账户。首次使用时选择下载预设或导入本地模型。 |
+| `SeekGrain_0.1.2_x64-portable-Q8_0.zip` | 标准精度便携版，包含 Q8_0 主模型、投影和 OCR 文件。 |
+| `SeekGrain_0.1.2_x64-portable-BF16.zip` | 高精度便携版，包含 BF16 主模型、投影和 OCR 文件。 |
+| `SeekGrain_0.1.2-source.zip` | 对应的公开源码、许可及构建说明，不含模型权重和应用二进制。 |
 | `SHA256SUMS.txt` | 使用 `Get-FileHash -Algorithm SHA256` 核对下载文件的完整哈希值。 |
 
 安装或运行前，请完整阅读[最终用户协议、MIT 许可及 Microsoft 运行库条款](licenses/INSTALLER-LICENSE.txt)。安装程序在译文后附有英文原文，应用的许可窗口也可切换至英文原文。每个 Windows 账户在本机确认条款，下载模型和访问目录需另行授权。静默及被动部署须事先取得同意并传入 `/ACCEPTTERMS=1`。详见[分发条款](DISTRIBUTION-TERMS.md)。

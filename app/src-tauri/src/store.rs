@@ -1326,7 +1326,7 @@ impl Store {
     }
 
     pub fn rank(&mut self, query: &Record, filter: Filter, by_words: &HashMap<i64, f64>) -> Result<Ranked> {
-        self.rank_for(query, None, filter, by_words, None)
+        self.rank_for(query, None, filter, by_words, &relevance::Direct::default())
     }
 
     pub fn rank_for(
@@ -1335,7 +1335,7 @@ impl Store {
         sound: Option<&Record>,
         filter: Filter,
         by_words: &HashMap<i64, f64>,
-        literal: Option<&HashSet<i64>>,
+        direct: &relevance::Direct,
     ) -> Result<Ranked> {
         let open = filter.category.is_none();
         let mut values: Vec<Value> = Vec::new();
@@ -1422,10 +1422,7 @@ impl Store {
                 }
             }
         }
-        let mut ranked = relevance::rank_with(&scored, &among, by_words, open, sound.is_some().then_some(audio), literal);
-        if !open && literal.is_some() {
-            ranked.choose_nearest(among.len(), by_words, |id| category_from_code(closest.get(&id)?.0));
-        }
+        let mut ranked = relevance::rank_with(&scored, &among, by_words, open, sound.is_some().then_some(audio), direct);
         ranked.at = at;
         Ok(ranked)
     }
@@ -1659,12 +1656,13 @@ impl Store {
         Ok(found)
     }
 
-    pub fn code_of_size(&self, size: u64, except: i64) -> Result<Vec<(i64, PathBuf)>> {
-        let mut statement = self
-            .conn
-            .prepare_cached("SELECT id, dir_id, name FROM files WHERE category = ?1 AND size = ?2 AND id != ?3")?;
+    pub fn code_of_size(&self, size: u64, except: i64, filter: Filter) -> Result<Vec<(i64, PathBuf)>> {
+        let mut sql = String::from("SELECT f.id, f.dir_id, f.name FROM files f WHERE f.size = ? AND f.id != ?");
+        let mut values = vec![(size as i64).into(), except.into()];
+        push_filter(Filter { category: Some(Category::Code), ..filter }, &mut sql, &mut values);
+        let mut statement = self.conn.prepare_cached(&sql)?;
         let rows: Vec<(i64, i64, String)> = statement
-            .query_map(params![category_code(Category::Code), size as i64, except], |r| {
+            .query_map(params_from_iter(values), |r| {
                 Ok((r.get(0)?, r.get(1)?, r.get(2)?))
             })?
             .collect::<rusqlite::Result<_>>()?;
@@ -3254,7 +3252,7 @@ mod tests {
     }
 
     #[test]
-    fn small_gallery_preserves_ocr_and_filename_matches_when_meaning_wins() {
+    fn small_gallery_preserves_ocr_and_filename_evidence() {
         let mut store = Store::open(&temp_dir("small-gallery-words")).unwrap();
         let image = |name: &str, x| found_as(name, Category::Image, 1, pointing(x, 1.0));
         let mut files: Vec<_> = (0..12).map(|i| image(&format!("background-{i}.jpg"), 0.0)).collect();
@@ -3278,19 +3276,14 @@ mod tests {
             // The content phrase index does not include filenames. The all-terms filename
             // match survives the word matcher's floor even with a negative margin.
             assert_eq!(margins[&named[0]] < 0.0, text == "tax receipt");
-            let ranked = store.rank(&query, EVERYTHING, &margins).unwrap();
-            for id in &matched {
-                assert_eq!(ranked.reasons[id], relevance::Reason::Meaning);
-            }
-            let gallery = store.rank_for(&query, None, EVERYTHING, &margins, Some(&HashSet::new())).unwrap();
-            assert_eq!((gallery.close, gallery.nearest), (2, 0));
-            assert_eq!(names(&store.hits(&gallery.files[..2]).unwrap()), ["scan.jpg", "tax receipt copy.jpg"]);
+            let direct = relevance::Direct { literal: HashSet::from([matched[0]]), ..Default::default() };
+            let gallery = store.rank_for(&query, None, EVERYTHING, &margins, &direct).unwrap();
+            assert_eq!(gallery.files.len(), 15);
+            assert_eq!(names(&store.hits(&gallery.files[..3]).unwrap()), ["scan.jpg", "unrelated.jpg", "tax receipt copy.jpg"]);
             for id in &matched {
                 assert_eq!(gallery.reasons[id], relevance::Reason::Words);
             }
         }
-        let no_words = store.rank_for(&query, None, EVERYTHING, &HashMap::new(), Some(&HashSet::new())).unwrap();
-        assert_eq!((no_words.close, no_words.nearest), (0, 0));
     }
 
     #[test]

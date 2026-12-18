@@ -1,60 +1,59 @@
 export interface Layout {
   columns: number;
   stride: number;
-  divider: number;
   gap: number;
 }
 
 export interface ResultWindow {
   start: number;
   end: number;
-  divider: boolean;
   before: number;
   after: number;
 }
 
-function linesOf(count: number, weakAt: number | null, columns: number) {
-  const close = weakAt === null ? count : weakAt;
-  const closeRows = Math.ceil(close / columns);
-  const restRows = weakAt === null ? 0 : Math.ceil((count - weakAt) / columns);
-  return { close, closeRows, restRows, lines: closeRows + (weakAt === null ? 0 : 1) + restRows };
-}
-
-export function resultWindow(count: number, weakAt: number | null, layout: Layout, from: number, to: number, overscan: number): ResultWindow {
-  const { columns, stride, divider, gap } = layout;
-  const { close, closeRows, lines } = linesOf(count, weakAt, columns);
-  if (lines === 0) return { start: 0, end: 0, divider: false, before: 0, after: 0 };
-  const hasDivider = weakAt !== null;
-  const top = (line: number) => (!hasDivider || line <= closeRows ? line * stride : closeRows * stride + divider + (line - closeRows - 1) * stride);
-  const lineAt = (y: number) => {
-    if (!hasDivider || y < closeRows * stride) return Math.floor(y / stride);
-    if (y < closeRows * stride + divider) return closeRows;
-    return closeRows + 1 + Math.floor((y - closeRows * stride - divider) / stride);
-  };
-  const first = Math.min(lines - 1, Math.max(0, lineAt(Math.max(0, from)) - overscan));
-  const last = Math.max(first, Math.min(lines - 1, lineAt(Math.max(0, to)) + overscan));
-  const startOf = (line: number) => (!hasDivider || line <= closeRows ? Math.min(close, line * columns) : close + (line - closeRows - 1) * columns);
-  const endOf = (line: number) =>
-    !hasDivider || line < closeRows ? Math.min(close, (line + 1) * columns) : line === closeRows ? close : Math.min(count, close + (line - closeRows) * columns);
-  const total = top(lines);
+// Count only cards returned after validation. At an exact boundary the
+// next page may contain nothing but missing files or merged copies.
+export function resultPrefix<T>(pages: T[][], columns: number, expanded: boolean, more: boolean) {
+  const capacity = columns * 3;
+  const loaded = pages.reduce((n, page) => n + page.length, 0);
+  const batches: T[][] = [];
+  let remaining = capacity;
+  if (!expanded) {
+    for (const page of pages) {
+      if (remaining <= 0) break;
+      batches.push(page.length <= remaining ? page : page.slice(0, remaining));
+      remaining -= page.length;
+    }
+  }
   return {
-    start: startOf(first),
-    end: endOf(last),
-    divider: hasDivider && first <= closeRows && closeRows <= last,
-    before: first > 0 ? top(first) - gap : 0,
-    after: last < lines - 1 ? total - top(last + 1) - gap : 0,
+    batches: expanded ? pages : batches,
+    loaded,
+    canExpand: !expanded && loaded > capacity,
+    needPage: !expanded && more && loaded <= capacity,
   };
 }
 
-export function rowTop(at: number, weakAt: number | null, layout: Layout): number {
-  const { columns, stride, divider } = layout;
-  if (weakAt === null || at < weakAt) return Math.floor(at / columns) * stride;
-  return Math.ceil(weakAt / columns) * stride + divider + Math.floor((at - weakAt) / columns) * stride;
+export function resultWindow(count: number, layout: Layout, from: number, to: number, overscan: number): ResultWindow {
+  const { columns, stride, gap } = layout;
+  const lines = Math.ceil(count / columns);
+  if (lines === 0) return { start: 0, end: 0, before: 0, after: 0 };
+  const first = Math.min(lines - 1, Math.max(0, Math.floor(from / stride) - overscan));
+  const last = Math.max(first, Math.min(lines - 1, Math.floor(to / stride) + overscan));
+  return {
+    start: first * columns,
+    end: Math.min(count, (last + 1) * columns),
+    before: first > 0 ? first * stride - gap : 0,
+    after: last < lines - 1 ? (lines - last - 1) * stride - gap : 0,
+  };
+}
+
+export function rowTop(at: number, layout: Layout): number {
+  return Math.floor(at / layout.columns) * layout.stride;
 }
 
 export type ResultKey = "ArrowLeft" | "ArrowRight" | "ArrowUp" | "ArrowDown" | "Home" | "End";
 
-export function moveAmong(at: number, key: ResultKey, count: number, weakAt: number | null, columns: number): number | null {
+export function moveAmong(at: number, key: ResultKey, count: number, columns: number): number | null {
   if (count === 0) return null;
   switch (key) {
     case "Home":
@@ -66,20 +65,9 @@ export function moveAmong(at: number, key: ResultKey, count: number, weakAt: num
     case "ArrowRight":
       return at < count - 1 ? at + 1 : null;
   }
-  const close = weakAt === null || weakAt <= 0 ? count : weakAt;
-  const [start, end] = at < close ? [0, close] : [close, count];
-  const place = at - start;
-  const column = place % columns;
-  const row = Math.floor(place / columns);
-  const lastRow = Math.floor((end - start - 1) / columns);
-  if (key === "ArrowDown") {
-    if (start + place + columns < end) return start + place + columns;
-    if (row < lastRow) return end - 1;
-    return end < count ? Math.min(end + column, count - 1) : null;
-  }
-  if (place >= columns) return at - columns;
-  if (start > 0) return Math.min(Math.floor((close - 1) / columns) * columns + column, close - 1);
-  return null;
+  if (key === "ArrowUp") return at >= columns ? at - columns : null;
+  if (at + columns < count) return at + columns;
+  return Math.floor(at / columns) < Math.floor((count - 1) / columns) ? count - 1 : null;
 }
 
 const TILE_MIN = 148;

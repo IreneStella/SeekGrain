@@ -14,9 +14,6 @@ export interface Found {
   query: string;
   withFiles: boolean;
   files?: string[];
-  weak: boolean;
-  
-  filtered?: boolean;
 }
 
 export function formatMoment(milliseconds: number): string {
@@ -37,7 +34,7 @@ function nameHasAsTyped(name: string, query: string): boolean {
   return fold(name).includes(fold(query.trim()));
 }
 
-export function matchReason({ hit, query, withFiles, weak, files = [], filtered = true }: Found): MatchReason {
+export function matchReason({ hit, query, withFiles, files = [] }: Found): MatchReason {
   const paging = pagingOf(hit.name);
   const where =
     hit.at === null
@@ -51,18 +48,12 @@ export function matchReason({ hit, query, withFiles, weak, files = [], filtered 
     case "words":
       if (hit.byWords === "name") return { kind: "words", text: t("文件名包含 {0}", quotedWords(query, nameHasAsTyped(hit.name, query) ? "phrase" : "words")) };
       return { kind: "words", text: t("包含 {0}", quotedWords(query, hit.byWords)) };
-    case "meaning":
-      return { kind: "meaning", text: t("与查询内容高度相关"), detail: where };
-    case "fewFiles":
-      if (weak) return { kind: "filters", text: filtered ? t("符合筛选条件，但与查询内容关系不明显（仅供参考）") : t("与查询内容关系不明显（仅供参考）"), detail: where, faint: true };
-      return { kind: "filters", text: t("已索引的文件不多，一并列出（仅供参考）"), detail: where, faint: true };
     case "soundLike":
-      return { kind: "meaning", text: t("声音与描述相近（相似的声音难以区分，仅供参考）"), detail: where, faint: true };
+      return { kind: "meaning", text: t("按声音相似度匹配，相似的声音可能难以区分"), detail: where, faint: true };
     case "clues":
       if (files.length > 0) return { kind: "words", text: t("包含样例文件中的文字") };
       return { kind: "words", text: t("文件名出现在搜索内容中") };
   }
-  if (weak) return { kind: "meaning", text: t("与查询内容大致相关"), detail: where, faint: true };
   if (!query && !withFiles) return { kind: "filters", text: t("符合所选筛选条件") };
-  return { kind: "meaning", text: t("与查询内容高度相关"), detail: where };
+  return { kind: "meaning", text: t("按内容相似度匹配"), detail: where };
 }

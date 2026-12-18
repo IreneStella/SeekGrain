@@ -59,10 +59,11 @@ interface Props {
   paneRef: RefObject<HTMLDivElement | null>;
   batches: SearchHit[][];
   searchId: number;
-  more: boolean;
-  moreClose: boolean;
+  canExpand: boolean;
+  endless: boolean;
   stalled: boolean;
-  weakFrom: number | null;
+  onColumns: (columns: number) => void;
+  onExpand: () => void;
   loadingMore: boolean;
   onMore: () => void;
   shown: boolean;
@@ -91,9 +92,7 @@ interface Props {
 const AHEAD_PX = 800;
 const OVERSCAN_ROWS = 3;
 const FIRST = 48;
-const MESSAGE_MOVES_MS = 360;
 const MOST_MEASURES = 3;
-const DIVIDER_PX = 40;
 const ENTERING_MS = 700;
 
 interface Measured extends Layout {
@@ -121,7 +120,6 @@ const isSeen = (place: Place, view: DOMRect) => place.bottom > view.top && place
 
 interface Slide {
   before: Map<HTMLElement, Place>;
-  divider: { element: HTMLElement; width: number; top: number } | null;
   more: { element: HTMLElement; left: number; top: number } | null;
   anchor: { at: number; top: number } | null;
   scrollTo: number | null;
@@ -135,13 +133,10 @@ function slideFrom(grid: HTMLElement, pane: HTMLElement, active: string | null):
   const seen = new DOMRect(box.left, box.top + covered, box.width, Math.max(0, box.height - covered));
   const shown = Array.from(before).filter(([, place]) => isSeen(place, seen));
   const [tile, place] = shown.find(([one]) => one.dataset.path === active) ?? shown[0] ?? [];
-  const divider = grid.querySelector<HTMLElement>("[data-divider]");
-  const line = divider?.getBoundingClientRect();
   const more = pane.querySelector<HTMLElement>("[data-more]");
   const button = more?.getBoundingClientRect();
   return {
     before,
-    divider: divider && line ? { element: divider, width: line.width, top: line.top } : null,
     more: more && button ? { element: more, left: button.left, top: button.top } : null,
     anchor: tile && place ? { at: Number(tile.dataset.result), top: place.top } : null,
     scrollTo: null,
@@ -150,18 +145,18 @@ function slideFrom(grid: HTMLElement, pane: HTMLElement, active: string | null):
 }
 
 function sameWindow(a: ResultWindow, b: ResultWindow): boolean {
-  return a.start === b.start && a.end === b.end && a.divider === b.divider && a.before === b.before && a.after === b.after;
+  return a.start === b.start && a.end === b.end && a.before === b.before && a.after === b.after;
 }
 
 function sameMeasure(a: Measured | null, b: Measured): boolean {
-  return a !== null && a.columns === b.columns && (["stride", "divider", "gap", "top"] as const).every((key) => Math.abs(a[key] - b[key]) < 0.5);
+  return a !== null && a.columns === b.columns && (["stride", "gap", "top"] as const).every((key) => Math.abs(a[key] - b[key]) < 0.5);
 }
 
 const ALWAYS_SHOWN_ABOVE_PX = 48;
 const SCROLL_DOWN_PX = 24;
 const SCROLL_UP_PX = 10;
 
-export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalled, weakFrom, loadingMore, onMore, shown, busy, message, progress, selected, selection, actions, onClearSelection, onSelect, active, onMove, onOpen, onContextMenu, noted, away, onAway, panel = false, panelColumns = 0, onPrefetch, onPreview }: Props) {
+export function ResultGrid({ paneRef, batches, searchId, canExpand, endless, stalled, onColumns, onExpand, loadingMore, onMore, shown, busy, message, progress, selected, selection, actions, onClearSelection, onSelect, active, onMove, onOpen, onContextMenu, noted, away, onAway, panel = false, panelColumns = 0, onPrefetch, onPreview }: Props) {
   const last = useRef(0);
   const run = useRef(0);
   const scrolled = (e: UIEvent<HTMLDivElement>) => {
@@ -178,42 +173,27 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
     if (run.current > SCROLL_DOWN_PX) onAway(true);
     else if (run.current < -SCROLL_UP_PX) onAway(false);
   };
-  useEffect(() => {
+  useLayoutEffect(() => {
+    last.current = run.current = 0;
+    view.current = { scrollTop: 0, height: paneRef.current?.clientHeight ?? 0 };
     paneRef.current?.scrollTo({ top: 0 });
+    see();
   }, [paneRef, searchId]);
 
   const hits = useMemo(() => batches.flat(), [batches]);
-  const weakAt = weakFrom === 0 ? null : weakFrom;
   const placeInPage = useMemo(() => batches.flatMap((batch, page) => batch.map((_, index) => ({ page, index }))), [batches]);
   const came = useRef<{ search: number; at: number[] }>({ search: searchId, at: [] });
   if (came.current.search !== searchId) came.current = { search: searchId, at: [] };
   while (came.current.at.length < batches.length) came.current.at.push(performance.now());
 
-  const weakerLine = (
-    <div key="weaker" className={styles.weakDivider} role="separator" data-divider>{t("相关度较低的结果")}</div>
-  );
-
   const grid = useRef<HTMLDivElement>(null);
   const alone = message !== null && hits.length === 0;
-  const messageBox = useRef<HTMLDivElement>(null);
-  const messageWas = useRef<{ top: number; alone: boolean } | null>(null);
-  useLayoutEffect(() => {
-    const box = messageBox.current;
-    const top = box?.getBoundingClientRect().top;
-    const was = messageWas.current;
-    messageWas.current = box && top !== undefined ? { top, alone } : null;
-    if (!box || top === undefined || !was?.alone || alone || Math.abs(was.top - top) < 1) return;
-    box.animate([{ transform: `translateY(${was.top - top}px)` }, { transform: "none" }], {
-      duration: MESSAGE_MOVES_MS,
-      easing: "cubic-bezier(0.32, 0.72, 0, 1)",
-    });
-  });
   const [measured, setMeasured] = useState<Measured | null>(null);
   const measuring = useRef(false);
   const windowAt = (view: { scrollTop: number; height: number }): ResultWindow =>
     measured
-      ? resultWindow(hits.length, weakAt, measured, view.scrollTop - measured.top, view.scrollTop - measured.top + view.height, OVERSCAN_ROWS)
-      : { start: 0, end: Math.min(hits.length, FIRST), divider: weakAt !== null && weakAt < FIRST, before: 0, after: 0 };
+      ? resultWindow(hits.length, measured, view.scrollTop - measured.top, view.scrollTop - measured.top + view.height, OVERSCAN_ROWS)
+      : { start: 0, end: Math.min(hits.length, FIRST), before: 0, after: 0 };
   const view = useRef({ scrollTop: 0, height: 0 });
   const made = windowAt(view.current);
   const madeNow = useRef(made);
@@ -237,13 +217,13 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
     const pane = paneRef.current;
     const element = grid.current;
     if (!pane || !element) return;
-    const heights = new Map<Element, number>();
+    const sizes = new Map<Element, string>();
     const watching = new ResizeObserver((entries) => {
       let changed = false;
       for (const entry of entries) {
-        const height = entry.contentRect.height;
-        if (heights.get(entry.target) !== height) changed = true;
-        heights.set(entry.target, height);
+        const size = `${entry.contentRect.width} ${entry.contentRect.height}`;
+        if (sizes.get(entry.target) !== size) changed = true;
+        sizes.set(entry.target, size);
       }
       if (!changed) return;
       see();
@@ -254,6 +234,7 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
     return () => {
       watching.disconnect();
       cancelAnimationFrame(seeing.current);
+      seeing.current = 0;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paneRef]);
@@ -264,7 +245,7 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
     const element = grid.current;
     const pane = paneRef.current;
     if (!element || !pane) return;
-    const what = `${made.start} ${made.end} ${made.divider} ${hits.length} ${weakAt} ${resized} ${layout}`;
+    const what = `${made.start} ${made.end} ${hits.length} ${resized} ${layout}`;
     if (measured && what === measuredFor.current) return;
     if (sliding.current.length > 0) {
       if (!slide.current) return;
@@ -272,26 +253,21 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
       sliding.current = [];
     }
     measuredFor.current = what;
-    const tiles = Array.from(element.querySelectorAll<HTMLElement>("[data-result]"));
-    if (tiles.length === 0) return;
     const style = getComputedStyle(element);
     const columns = Math.max(1, style.gridTemplateColumns.split(" ").filter(Boolean).length);
+    onColumns(columns);
+    const tiles = Array.from(element.querySelectorAll<HTMLElement>("[data-result]"));
+    if (tiles.length === 0) return;
     const gap = parseFloat(style.rowGap) || 0;
     const at = (tile: HTMLElement) => Number(tile.dataset.result);
     const topOf = (tile: HTMLElement) => tile.getBoundingClientRect().top;
     const first = tiles[0];
-    const below = tiles.find((tile) => at(tile) === at(first) + columns && (weakAt === null || (at(first) < weakAt) === (at(tile) < weakAt)));
+    const below = tiles.find((tile) => at(tile) === at(first) + columns);
     const stride = below ? topOf(below) - topOf(first) : first.getBoundingClientRect().height + gap;
     if (stride <= 0) return;
-    let divider = measured?.divider ?? DIVIDER_PX;
-    if (weakAt !== null) {
-      const lastClose = tiles.find((tile) => at(tile) === weakAt - 1);
-      const firstRest = tiles.find((tile) => at(tile) === weakAt);
-      if (lastClose && firstRest) divider = topOf(firstRest) - (topOf(lastClose) + stride);
-    }
     const start = element.querySelector<HTMLElement>("[data-rows-start]") ?? first;
     const paneTop = pane.getBoundingClientRect().top + pane.clientTop - pane.scrollTop;
-    const next: Measured = { columns, stride, divider, gap, top: topOf(start) - paneTop };
+    const next: Measured = { columns, stride, gap, top: topOf(start) - paneTop };
     const changed = !sameMeasure(measured, next) && remeasured.current < MOST_MEASURES;
     if (changed) {
       remeasured.current += 1;
@@ -302,7 +278,7 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
     const pending = slide.current;
     if (pending && pending.scrollTo === null && pending.anchor) {
       const box = pane.getBoundingClientRect();
-      const y = next.top + rowTop(pending.anchor.at, weakAt, next);
+      const y = next.top + rowTop(pending.anchor.at, next);
       const ratio = window.devicePixelRatio || 1;
       pending.scrollTo = Math.max(0, Math.round((box.top + pane.clientTop + y - pending.anchor.top) * ratio) / ratio);
       view.current = { scrollTop: pending.scrollTo, height: pane.clientHeight };
@@ -374,21 +350,10 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
       const [dx, dy] = [now.more.left - box.left, now.more.top - box.top + (glides ? growth : 0)];
       if (Math.abs(dx) >= 0.5 || Math.abs(dy) >= 0.5) go(more, [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0)" }]);
     }
-    const divider = element.querySelector<HTMLElement>("[data-divider]");
-    if (divider && now.divider && divider === now.divider.element) {
-      const box = divider.getBoundingClientRect();
-      const dy = now.divider.top - box.top;
-      if (Math.abs(box.width - now.divider.width) >= 0.5 || Math.abs(dy) >= 0.5) {
-        go(divider, [
-          { width: `${now.divider.width}px`, transform: `translateY(${dy}px)` },
-          { width: `${box.width}px`, transform: "translateY(0)" },
-        ]);
-      }
-    }
   });
   useEffect(() => () => sliding.current.forEach((animation) => animation.cancel()), []);
 
-  const keys = useLatest({ hits, weakAt, measured, active, onMove, shown });
+  const keys = useLatest({ hits, measured, active, onMove, shown });
   useEffect(() => {
     const reveal = (at: number) => {
       const pane = paneRef.current;
@@ -396,7 +361,7 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
       if (!pane) return;
       const find = () => pane.querySelector<HTMLElement>(`[data-result="${at}"]`);
       if (!find() && layout) {
-        const top = layout.top + rowTop(at, keys.current.weakAt, layout);
+        const top = layout.top + rowTop(at, layout);
         const above = parseFloat(getComputedStyle(pane).scrollPaddingTop) || 0;
         if (top - above < pane.scrollTop) pane.scrollTop = top - above;
         else if (top + layout.stride > pane.scrollTop + pane.clientHeight) pane.scrollTop = top + layout.stride - pane.clientHeight;
@@ -412,14 +377,14 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
       focus();
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      const { hits, weakAt, measured, active, onMove, shown } = keys.current;
+      const { hits, measured, active, onMove, shown } = keys.current;
       if (!shown || active === null || e.ctrlKey || e.altKey || e.metaKey || !NAV_KEYS.has(e.key)) return;
       if (isForSomethingElse(e.target) || !paneRef.current || paneRef.current.closest("[inert]")) return;
       if (e.target instanceof Element && e.target.closest("[role='separator']")) return;
       const from = hits.findIndex((hit) => hit.path === active);
       if (from < 0) return;
       e.preventDefault();
-      const to = moveAmong(from, e.key as ResultKey, hits.length, weakAt, measured?.columns ?? 1);
+      const to = moveAmong(from, e.key as ResultKey, hits.length, measured?.columns ?? 1);
       if (to === null) return;
       onMove(hits[to].path, e.shiftKey);
       reveal(to);
@@ -427,10 +392,6 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
     window.addEventListener("keydown", onKeyDown, true);
     return () => window.removeEventListener("keydown", onKeyDown, true);
   }, [paneRef, keys]);
-  // A bounded reference page is visible immediately. Only an explicit request opens the unfiltered tail.
-  const asking = more && (stalled || !moreClose);
-  const endless = more && !asking;
-  const button = asking && !(message && batches.length === 1 && (batches[0]?.length ?? 0) === 0);
   const end = useRef<HTMLDivElement>(null);
   const [nearEnd, setNearEnd] = useState(false);
   useEffect(() => {
@@ -442,8 +403,8 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
     return () => watching.disconnect();
   }, [paneRef]);
   useEffect(() => {
-    if (nearEnd && endless && shown && !loadingMore) onMore();
-  }, [nearEnd, endless, shown, loadingMore, batches.length, onMore]);
+    if (nearEnd && endless && shown && !loadingMore && !stalled) onMore();
+  }, [nearEnd, endless, shown, loadingMore, stalled, batches.length, onMore]);
   const counting = shown && selection.length > 0;
   return (
     <>
@@ -464,18 +425,17 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
         data-panel-room
       >
         <div ref={grid} className={cx(styles.grid, alone && styles.alone, panel && styles.withPanel)}>
-          {message && ((batches[0]?.length ?? 0) === 0 || weakFrom === 0) && (
-            <div ref={messageBox} className={styles.message} role="status">
+          {message && hits.length === 0 && (
+            <div className={styles.message} role="status">
               <p className={styles.messageText}>{message.text}</p>
               {message.hint && <p className={styles.hint}>{message.hint}</p>}
             </div>
           )}
           {made.before > 0 && <div className={styles.space} style={{ height: made.before }} data-rows-start aria-hidden />}
-          {hits.slice(made.start, made.end).flatMap((hit, offset) => {
+          {hits.slice(made.start, made.end).map((hit, offset) => {
             const at = made.start + offset;
             const { page, index } = placeInPage[at];
-            return [
-              at === weakAt && made.divider && weakerLine,
+            return (
               <Result
                 key={hit.path}
                 hit={hit}
@@ -489,15 +449,14 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
                 onPrefetch={onPrefetch}
                 onPreview={onPreview}
                 onReveal={actions.showInFolder}
-              />,
-            ];
+              />
+            );
           })}
-          {made.divider && made.end === weakAt && weakerLine}
           {made.after > 0 && <div className={styles.space} style={{ height: made.after }} aria-hidden />}
         </div>
-        {button && (
+        {(canExpand || stalled) && (
           <div className={styles.more}>
-            <button type="button" className={styles.moreButton} onClick={onMore} disabled={loadingMore} data-more>{t("查看更多")}</button>
+            <button type="button" className={styles.moreButton} onClick={canExpand ? onExpand : onMore} disabled={!canExpand && loadingMore} data-more>{canExpand ? t("查看更多") : t("重试")}</button>
           </div>
         )}
         <div ref={end} aria-hidden />

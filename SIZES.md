@@ -1,13 +1,13 @@
-# Windows x64 · 0.1.1
+# Windows x64 · 0.1.2
 
 ## App + models · 程序与模型合计 · アプリとモデルの合計
 
 | Windows x64 | Package download | First model download (est.) | App + 5 model files incl. OCR |
 |---|---:|---:|---:|
-| Installer · Q8_0 | 48.4 MiB | 556.1 MiB | **1,057.3 MiB** |
-| Portable · Q8_0 | 655.9 MiB | Included | **1,057.2 MiB** |
-| Installer · BF16 | 48.4 MiB | 1,474.7 MiB | **1,701.3 MiB** |
-| Portable · BF16 | 888.9 MiB | Included | **1,701.3 MiB** |
+| Installer · Q8_0 | 48.4 MiB | 556.1 MiB | **1,057.0 MiB** |
+| Portable · Q8_0 | 655.8 MiB | Included | **1,057.0 MiB** |
+| Installer · BF16 | 48.4 MiB | 1,474.7 MiB | **1,701.1 MiB** |
+| Portable · BF16 | 888.8 MiB | Included | **1,701.0 MiB** |
 
 At the same precision, both editions use nearly the same space. The last column includes the app and five model files, including OCR. Allow extra space for WebView2 if needed, filesystem allocation, temporary files, indexes and caches. The space needed for search grows with your library.
 
@@ -19,15 +19,15 @@ At the same precision, both editions use nearly the same space. The last column 
 
 | Windows x64 | Download bytes | Installed or extracted bytes |
 |---|---:|---:|
-| `SeekGrain_0.1.1_x64-setup.exe` | 50,738,873 (48.4 MiB) | 237,018,062 (226.0 MiB) · App only |
-| `SeekGrain_0.1.1_x64-portable-Q8_0.zip` | 687,722,813 (655.9 MiB) | 1,108,555,843 (1,057.2 MiB) · Includes models |
-| `SeekGrain_0.1.1_x64-portable-BF16.zip` | 932,076,153 (888.9 MiB) | 1,783,904,327 (1,701.3 MiB) · Includes models |
+| `SeekGrain_0.1.2_x64-setup.exe` | 50,711,420 (48.4 MiB) | 236,766,158 (225.8 MiB) · App only |
+| `SeekGrain_0.1.2_x64-portable-Q8_0.zip` | 687,673,225 (655.8 MiB) | 1,108,303,939 (1,057.0 MiB) · Includes models |
+| `SeekGrain_0.1.2_x64-portable-BF16.zip` | 932,026,565 (888.8 MiB) | 1,783,652,423 (1,701.0 MiB) · Includes models |
 
-The installer’s 226.0 MiB includes the uninstaller and excludes models. Each portable total already includes the models. To keep the ZIP and extracted folder on the same drive, allow about 1,713.1 MiB for Q8_0 or 2,590.2 MiB for BF16, plus the extra space above.
+The installer’s 225.8 MiB includes the uninstaller and excludes models. Each portable total already includes the models. To keep the ZIP and extracted folder on the same drive, allow about 1,712.8 MiB for Q8_0 or 2,589.9 MiB for BF16, plus the extra space above.
 
-安装后的 226.0 MiB 含卸载程序，模型另计。便携版解压后已含模型，无需再加一次。若 ZIP 和解压目录在同一盘，两者合计约为 1,713.1 MiB（Q8_0）或 2,590.2 MiB（BF16），另需预留上文所列空间。
+安装后的 225.8 MiB 含卸载程序，模型另计。便携版解压后已含模型，无需再加一次。若 ZIP 和解压目录在同一盘，两者合计约为 1,712.8 MiB（Q8_0）或 2,589.9 MiB（BF16），另需预留上文所列空间。
 
-インストール後の 226.0 MiB にはアンインストーラーが含まれ、モデルは別途必要です。ポータブル版の展開後の容量にはモデルも含まれます。同じドライブに ZIP と展開先を置く場合、両方で約 1,713.1 MiB（Q8_0）または 2,590.2 MiB（BF16）を使います。上記の追加容量も確保してください。
+インストール後の 225.8 MiB にはアンインストーラーが含まれ、モデルは別途必要です。ポータブル版の展開後の容量にはモデルも含まれます。同じドライブに ZIP と展開先を置く場合、両方で約 1,712.8 MiB（Q8_0）または 2,589.9 MiB（BF16）を使います。上記の追加容量も確保してください。
 
 ## Installer model setup · 安装版模型配置 · インストール版のモデル設定
 

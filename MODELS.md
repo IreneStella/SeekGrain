@@ -6,7 +6,7 @@
 
 ## Choosing a model
 
-**Standard (Q8_0)** is the recommended default. **High precision (BF16)** preserves more of the original weight precision and needs about 644 MiB more disk space. On one Windows PC with automatic backend selection, each preset placed a target first in the initial results for **161 of 239** searches. Rankings differed on individual queries.
+**Standard (Q8_0)** is the recommended default. **High precision (BF16)** preserves more of the original weight precision and needs about 644 MiB more disk space.
 
 Both presets are officially supported. The installed edition offers both on first use. Each portable edition includes its own pair and the same three OCR files. Each row lists the main model first and the multimodal projector second.
 
@@ -50,7 +50,7 @@ Restart and restore identical copies through local import to reuse the index, or
 
 ## Search results
 
-> These figures come from an earlier model comparison, before the changes to search in 0.1.1. They describe that sample and the earlier ranking rules.
+> Historical comparison from before 0.1.1. The search results, display rules and timings below reflect the older software and sample. They do not describe 0.1.2.
 
 ### Test setup and metrics
 

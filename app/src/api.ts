@@ -281,7 +281,7 @@ export interface SearchHit {
   modified: number;
   size: number;
   score: number;
-  reason: "words" | "meaning" | "fewFiles" | "clues" | "soundLike" | null;
+  reason: "words" | "meaning" | "clues" | "soundLike" | null;
   byWords: "words" | "phrase" | "name" | null;
   at: number | null;
   copies: string[];
@@ -333,9 +333,6 @@ export interface SearchPage {
   id: number;
   hits: SearchHit[];
   more: boolean;
-  close: boolean;
-  weakFrom: number | null;
-  moreClose: boolean;
 }
 
 export interface SearchFilter {
@@ -408,7 +405,7 @@ export const api = {
     invoke<IndexView>("index_view", { listing, lists, listStates }),
   search: (query: string, filter: SearchFilter, files: string[] = []) =>
     invoke<SearchPage>("search", { query, filter, files }),
-  searchMore: (id: number) => invoke<SearchPage>("search_more", { id }),
+  searchMore: (id: number, offset: number) => invoke<SearchPage>("search_more", { id, offset }),
   paging: (path: string) => invoke<Paging | null>("paging", { path }),
   allowPlaying: (path: string) => invoke<string>("allow_playing", { path }),
   stopPlaying: (ticket: string) => invoke<void>("stop_playing", { ticket }),

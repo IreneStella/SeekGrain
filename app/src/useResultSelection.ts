@@ -12,14 +12,20 @@ function keep(picked: Picked, present: ReadonlySet<string>): Picked {
   return { paths: new Set(kept), anchor, active };
 }
 
-export function useResultSelection(hits: SearchHit[]) {
+export function useResultSelection(hits: SearchHit[], loaded: SearchHit[]) {
   const [picked, setPicked] = useState<Picked>(NOTHING_PICKED);
   const order = useMemo(() => hits.map((hit) => hit.path), [hits]);
   const present = useMemo(() => new Set(order), [order]);
   const current = useMemo(() => keep(picked, present), [picked, present]);
+  // A preview can reduce the number of columns and hide its own card.
+  // Keep that one preview separately from keyboard and batch selection.
+  const pinned = useMemo(() => {
+    if (picked.paths.size !== 1 || current.paths.size !== 0) return null;
+    return loaded.find((hit) => picked.paths.has(hit.path)) ?? null;
+  }, [picked, current, loaded]);
   useEffect(() => {
-    if (current !== picked) setPicked(current);
-  }, [current, picked]);
+    if (!pinned && current !== picked) setPicked(current);
+  }, [current, picked, pinned]);
 
   const now = useLatest({ order, present });
   const pickPath = useCallback(
@@ -30,5 +36,5 @@ export function useResultSelection(hits: SearchHit[]) {
   const move = useCallback((path: string, extend: boolean) => pickPath(path, extend ? "range" : "replace"), [pickPath]);
   const selectAll = useCallback(() => setPicked((state) => ({ ...state, paths: new Set(now.current.order) })), [now]);
   const clear = useCallback(() => setPicked(NOTHING_PICKED), []);
-  return { selected: current.paths, active: current.active, select, move, selectAll, clear };
+  return { pinned, selected: current.paths, active: current.active, select, move, selectAll, clear };
 }

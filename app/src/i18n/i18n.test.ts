@@ -26,7 +26,7 @@ describe("display language", () => {
       setLanguageState([lang, lang]);
       expect(t("包含 {0}", name)).toContain(name);
       expect(matchReason({ hit: { name, reason: "words", byWords: "name", category: "document", at: null },
-        query: name, weak: false, withFiles: false }).text).toContain(name);
+        query: name, withFiles: false }).text).toContain(name);
     }
   });
 

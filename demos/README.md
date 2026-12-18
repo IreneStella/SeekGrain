@@ -2,11 +2,17 @@
 
 [English](../README.md) · [简体中文](../README.zh-CN.md) · [日本語](../README.ja.md)
 
+**Earlier demo.** The GIF and video show an older interface. Result groups, labels, order and when **Show more** appears have changed. See the [quick start](../QUICKSTART.md) for 0.1.2.
+
 Start in the main window. Inspect the indexed library and settings, describe a photo, combine it with a word, jump to a PDF page, and play a suggested audio passage. From a notebook, press **Ctrl+Shift+Space** to find and preview a video, close global search and continue writing. Each film uses its own interface language and real queries.
 
-中文：从主窗口查看索引与设置，搜索图片、组合附件、查看 PDF 页码并试听建议片段。切回笔记后，用快捷键搜索视频，关闭浮窗继续编辑。
+**历史演示。** 动图和视频使用旧界面，结果分组、提示、排序和「查看更多」出现的时机均与当前版本不同。0.1.2 的操作见[快速入门](../QUICKSTART.md)。
 
-日本語：メイン画面で索引と設定を確認し、写真や添付ファイル、文書のページと音声の候補箇所を探します。ノートに戻り、ショートカットで動画を検索して作業を再開します。
+从主窗口查看索引与设置，搜索图片、组合附件、查看 PDF 页码并试听建议片段。切回笔记后，用快捷键搜索视频，关闭浮窗继续编辑。
+
+**過去のデモです。** GIF と動画は旧画面で、結果のグループ分け、説明、順序、「さらに表示」が出る条件が現在と異なります。0.1.2 の操作は[クイックガイド](../QUICKSTART.md)をご覧ください。
+
+メイン画面で索引と設定を確認し、写真や添付ファイル、文書のページと音声の候補箇所を探します。ノートに戻り、ショートカットで動画を検索して作業を再開します。
 
 | Language | Full MP4 | README GIF |
 |---|---:|---:|
@@ -14,7 +20,7 @@ Start in the main window. Inspect the indexed library and settings, describe a p
 | en | [seekgrain-en.mp4](https://github.com/IreneStella/SeekGrain/releases) · 80.9 s | [GIF](seekgrain-en.gif) · 46.83 s · 22.97 MB |
 | ja | [seekgrain-ja.mp4](https://github.com/IreneStella/SeekGrain/releases) · 71.8 s | [GIF](seekgrain-ja.gif) · 40.33 s · 23.00 MB |
 
-The MP4 filenames lead to the official Releases page. Choose the matching attachment under 0.1.1. The recordings are 1920 × 1080 at 30 fps without an audio track. Each 1280 × 720 GIF shows two original-speed scenes at about 24 fps with one cut. The sample library of 14 synthetic or licensed files was indexed before recording. The videos show Q8_0. These earlier demonstrations illustrate the workflow. Result order, suggestions, and the agreement and model selection screens may differ in this version. They do not measure indexing time or accuracy.
+The MP4 filenames lead to the official Releases page. Choose the matching attachment under 0.1.2. The recordings are 1920 × 1080 at 30 fps without an audio track. Each 1280 × 720 GIF shows two original-speed scenes at about 24 fps with one cut. The sample library of 14 synthetic or licensed files was indexed before recording. The videos show Q8_0. These earlier demonstrations illustrate the workflow. Result order, suggestions, and the agreement and model selection screens may differ in this version. They do not measure indexing time or accuracy.
 
 ## Sources and permissions
 

@@ -196,9 +196,6 @@ pub struct SearchPage {
     pub id: u64,
     pub hits: Vec<SearchHit>,
     pub more: bool,
-    pub close: bool,
-    pub weak_from: Option<usize>,
-    pub more_close: bool,
 }
 
 impl From<Page> for SearchPage {
@@ -207,9 +204,6 @@ impl From<Page> for SearchPage {
             id: page.id,
             hits: page.hits.into_iter().map(SearchHit::from).collect(),
             more: page.more,
-            close: page.close,
-            weak_from: page.weak_from,
-            more_close: page.more_close,
         }
     }
 }
@@ -254,8 +248,8 @@ pub fn search(
 }
 
 #[tauri::command(async)]
-pub fn search_more(id: u64, index: State<'_, Index>) -> Result<SearchPage, String> {
-    Ok(index.search_more(id)?.into())
+pub fn search_more(id: u64, offset: usize, window: tauri::WebviewWindow, index: State<'_, Index>) -> Result<SearchPage, String> {
+    Ok(index.search_more(window.label(), id, offset)?.into())
 }
 
 #[tauri::command(async)]

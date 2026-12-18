@@ -37,9 +37,7 @@ interface Props {
   
   search: number | null;
   withFiles: boolean;
-  filtered: boolean;
   files: string[];
-  isWeak: (path: string) => boolean;
   progress: boolean;
   away: boolean;
   actions: ResultActions;
@@ -69,7 +67,7 @@ const DETAILS_DELAY_MS = 120;
 const MOSAIC_MOST = 9;
 const NAMED_MOST = 12;
 
-export function ResultPanel({ hits, shown, query, search, withFiles, filtered, files, isWeak, progress, away, actions, onFindSimilar, onSelectOnly, previewAsked = null, onPreviewAnswered, beside, resize, layout }: Props) {
+export function ResultPanel({ hits, shown, query, search, withFiles, files, progress, away, actions, onFindSimilar, onSelectOnly, previewAsked = null, onPreviewAnswered, beside, resize, layout }: Props) {
   const kept = useRef(hits);
   if (hits.length > 0) kept.current = hits;
   const showing = kept.current;
@@ -92,9 +90,7 @@ export function ResultPanel({ hits, shown, query, search, withFiles, filtered, f
           query={query}
           search={search}
           withFiles={withFiles}
-          filtered={filtered}
           files={files}
-          weak={isWeak(showing[0].path)}
           actions={actions}
           onFindSimilar={onFindSimilar}
           previewAsked={previewAsked?.path === showing[0].path ? previewAsked.times : 0}
@@ -442,16 +438,14 @@ interface OneProps {
   query: string;
   search: number | null;
   withFiles: boolean;
-  filtered: boolean;
   files: string[];
-  weak: boolean;
   actions: ResultActions;
   onFindSimilar: (paths: string[]) => void;
   previewAsked: number;
   onPreviewAnswered?: () => void;
 }
 
-function OneFile({ hit, query, search, withFiles, filtered, files, weak, actions, onFindSimilar, previewAsked, onPreviewAnswered, layout }: OneProps) {
+function OneFile({ hit, query, search, withFiles, files, actions, onFindSimilar, previewAsked, onPreviewAnswered, layout }: OneProps) {
   const body = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const thumbRoom = useRef<HTMLDivElement>(null);
@@ -561,7 +555,7 @@ function OneFile({ hit, query, search, withFiles, filtered, files, weak, actions
 
   const [heard, setHeard] = useState<{ path: string; search: number | null; at: number } | null>(null);
   const refinedAt = hit.category === "audio" && heard && heard.path === hit.path && heard.search === search ? heard.at : null;
-  const reason = matchReason({ hit: refinedAt === null ? hit : { ...hit, at: refinedAt }, query, withFiles, filtered, files, weak });
+  const reason = matchReason({ hit: refinedAt === null ? hit : { ...hit, at: refinedAt }, query, withFiles, files });
   const ReasonIcon = REASON_ICONS[reason.kind];
   const extension = extensionOf(hit.name);
 

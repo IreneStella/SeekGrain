@@ -1,6 +1,6 @@
 # Unsigned Windows builds
 
-**SeekGrain 0.1.1 is unsigned.** The application and NSIS installer do not carry a trusted SeekGrain publisher signature. Some original third-party DLLs have their own signatures; these do not sign or endorse SeekGrain.
+**SeekGrain 0.1.2 is unsigned.** The application and NSIS installer do not carry a trusted SeekGrain publisher signature. Some original third-party DLLs have their own signatures; these do not sign or endorse SeekGrain.
 
 Windows SmartScreen, antivirus software or an organization's application-control policy may warn about or block download, installation or launch. Use the software only if your system policy permits it and you can verify its source. Do not disable protection or bypass an administrator's restrictions.
 

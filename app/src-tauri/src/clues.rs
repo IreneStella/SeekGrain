@@ -11,7 +11,6 @@ use crate::{
 
 const COMMON: f64 = 0.02;
 const MIN_SCORE: f64 = 4.0;
-const MOST: usize = 10;
 const MOST_PHRASES: usize = 400;
 
 pub struct Found {
@@ -127,9 +126,7 @@ pub fn code_by_clues(
             add(file, score, Some(phrase.clone()));
         }
     }
-    let mut found: Vec<Found> = scores.into_values().filter(|found| found.score >= MIN_SCORE).collect();
-    found.sort_by(|a, b| b.score.total_cmp(&a.score));
-    found.truncate(MOST);
+    let found: Vec<Found> = scores.into_values().filter(|found| found.score >= MIN_SCORE).collect();
     Ok(found)
 }
 

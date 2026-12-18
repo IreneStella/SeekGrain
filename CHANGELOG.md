@@ -1,3 +1,23 @@
+# SeekGrain 0.1.2
+
+## English
+
+The main window and the global search window now show matches in a single list ordered by relevance. By default, you can scroll through up to three rows. The number of files per row depends on the window width. All three rows may not fit on screen at once. If more results are available, click **Show more** once and keep scrolling.
+
+Even if the file you want is missing, you may see many similar or unrelated files. One file type can fill all three rows. Filter by type and check the preview, especially for similar sounds and suggested playback positions. With the same precision, you can keep your 0.1.1 models and index.
+
+## 简体中文
+
+主窗口和全局搜索浮窗现在都将搜索结果按相关度排在同一个列表里。默认可滚动浏览最多三排，每排数量随窗口宽度变化。首屏可能放不下三排。还有结果时，点一次「查看更多」就能继续向下浏览。
+
+库里没有目标时，也可能显示许多相似或无关的文件。同一类型可能占满前三排。可以限定文件类型，再核对预览。相似声音容易混淆，建议的播放位置也可能有偏差。沿用相同精度时，可以继续使用 0.1.1 的模型和索引。
+
+## 日本語
+
+メインウィンドウでもグローバル検索の小窓でも、検索結果が関連度順に一つの一覧に並ぶようになりました。最初はスクロールして最大3行まで閲覧できます。1行の件数はウィンドウの幅によって変わり、3行すべてが一度に画面に収まるとは限りません。続きがある場合は「さらに表示」を一度押すと、そのまま下へスクロールできます。
+
+目的のファイルがなくても、似たファイルや無関係なファイルが多数表示されることがあります。最初の3行が同じ種類で埋まる場合は、種類を絞り、プレビューで確認してください。似た音は取り違えやすく、再生位置も目安です。同じ精度なら 0.1.1 のモデルとインデックスを引き続き使えます。
+
 # SeekGrain 0.1.1
 
 ## English
