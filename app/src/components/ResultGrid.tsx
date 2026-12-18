@@ -183,10 +183,7 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
   }, [paneRef, searchId]);
 
   const hits = useMemo(() => batches.flat(), [batches]);
-  const weakAt = useMemo(() => {
-    if (weakFrom === null || !batches.slice(0, weakFrom).some((before) => before.length > 0)) return null;
-    return batches.slice(0, weakFrom).reduce((count, batch) => count + batch.length, 0);
-  }, [batches, weakFrom]);
+  const weakAt = weakFrom === 0 ? null : weakFrom;
   const placeInPage = useMemo(() => batches.flatMap((batch, page) => batch.map((_, index) => ({ page, index }))), [batches]);
   const came = useRef<{ search: number; at: number[] }>({ search: searchId, at: [] });
   if (came.current.search !== searchId) came.current = { search: searchId, at: [] };
@@ -431,7 +428,7 @@ export function ResultGrid({ paneRef, batches, searchId, more, moreClose, stalle
     return () => window.removeEventListener("keydown", onKeyDown, true);
   }, [paneRef, keys]);
   // A bounded reference page is visible immediately. Only an explicit request opens the unfiltered tail.
-  const asking = more && (stalled || (!moreClose && (weakFrom === null || (weakFrom === 0 && batches.length === 1))));
+  const asking = more && (stalled || !moreClose);
   const endless = more && !asking;
   const button = asking && !(message && batches.length === 1 && (batches[0]?.length ?? 0) === 0);
   const end = useRef<HTMLDivElement>(null);

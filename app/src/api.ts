@@ -334,6 +334,7 @@ export interface SearchPage {
   hits: SearchHit[];
   more: boolean;
   close: boolean;
+  weakFrom: number | null;
   moreClose: boolean;
 }
 

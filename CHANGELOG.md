@@ -1,3 +1,29 @@
+# SeekGrain 0.1.1
+
+## English
+
+When you search across all file types, SeekGrain now evaluates matches separately for each type. A long list of matching documents has less influence on which photos or videos qualify.
+
+Strong matches come first, followed by suggestions for reference. Scroll to see the rest of the default results. Some may be below the first screen. To look further, filter by type or expand the list to see less relevant candidates.
+
+Some file types may be absent. In a small library, fewer relevant files may appear. Recordings and similar items can still be missed or mistaken for one another. Check the preview and suggested playback position. At the same precision, you can keep your 0.1.0 models and index.
+
+## 简体中文
+
+不限文件类型时，寻微会分别判断各类文件是否匹配。即使有大量文档命中，图片、视频等其他类型的结果也较少受它们影响。
+
+匹配度高的文件排在前面，后面可能还有供参考的结果。默认结果不一定都在首屏，向下滚动可继续查看。还没找到时，可以限定文件类型，或展开查看低相关候选。
+
+某些类型可能没有结果。小文件库中显示的相关文件可能更少。录音和内容相近的文件仍可能漏掉或误判，请核对预览和建议的播放位置。 沿用相同精度时，可以继续使用 0.1.0 的模型和索引。
+
+## 日本語
+
+ファイルの種類を指定しない検索では、種類ごとに一致の度合いを判定するようになりました。文書が多数見つかった場合も、画像や動画の候補がその影響を受けにくくなります。
+
+一致度の高い結果に続いて、参考候補が表示されることがあります。通常の結果が最初の画面に収まらないときは、下にスクロールしてください。見つからない場合は種類を絞るか、関連度の低い候補も表示してみてください。
+
+すべての種類が表示されるとは限りません。小さなライブラリでは、関連するファイルの表示件数が減ることがあります。録音や内容の似たファイルは見落としや取り違えがあるため、プレビューと再生位置を確認してください。 同じ精度なら 0.1.0 のモデルとインデックスを引き続き使えます。
+
 # SeekGrain 0.1.0
 
 ## English

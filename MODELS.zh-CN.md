@@ -50,6 +50,8 @@ Beta 2 修复了依赖 Windows 系统代理时模型下载可能一直停在 0% 
 
 ## 检索结果
 
+> 以下数字来自 0.1.1 检索调整前的模型对比，仅反映当时的样本和排序规则。
+
 ### 测试环境与指标
 
 - Windows 11 x64、AMD Ryzen AI 7 H 450、31.2 GiB 可用内存、NVIDIA GeForce RTX 5060 Ti、EmbeddingGemma 2、256 维向量、llama.cpp b12024。

@@ -7,7 +7,7 @@ Windows 11 x64 · Microsoft Edge WebView2 Runtime
 ## SHA-256
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 -LiteralPath '.\SeekGrain_0.1.0_x64-setup.exe').Hash
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\SeekGrain_0.1.1_x64-setup.exe').Hash
 ```
 
 - **English** — Get one Windows package and `SHA256SUMS.txt` from the same release. Open PowerShell in the download folder and replace the example filename with the exact EXE or ZIP name. Run the command and compare all 64 hexadecimal characters with the entry for that filename, ignoring letter case. If the entry is missing or differs, do not run or extract the file.
@@ -24,7 +24,7 @@ Windows 11 x64 · Microsoft Edge WebView2 Runtime
 4. In **Settings → Index → Model settings**, select a preset or import a trusted pair. Check the source, complete missing files, verify, then restart. Changing models rebuilds vectors and pauses search. To repair a missing or damaged file, restore identical content. Local import supports the [listed Q4_K_M](MODELS.md) with the Q8_0 projector. Q5_K_M, Q6_K and mixed BF16 pairs are experimental.
 5. Quit from the tray before moving or updating the app. Back up your data, including the entire portable `data` folder. Folder permissions still point to the original paths. Review them and sign-in startup after a move. Uninstalling the installed edition keeps data unless you choose to remove it.
 
-To upgrade from Beta 3, quit from the tray and back up your data. Run the new installer for the same Windows account. For portable use, extract the ZIP of the same precision separately and copy everything except `data` into the existing folder. Keep your original `data` folder intact.
+To upgrade from 0.1.0, quit from the tray and back up your data. Run the new installer for the same Windows account. For portable use, extract the ZIP of the same precision separately and copy everything except `data` into the existing folder. Keep your original `data` folder intact.
 
 Older versions may not recognize the current index, even after you switch back to the default Q8_0 pair. Before downgrading, quit SeekGrain, back up the entire application and all its data, and check that the target version can read the index.
 
@@ -36,7 +36,7 @@ Older versions may not recognize the current index, even after you switch back t
 4. 在「设置 → 索引 → 模型配置」中选择预设或导入可信文件，核对来源、补齐文件、验证后重启。切换模型会暂停搜索并重建向量。文件缺失或损坏时，补回相同内容可保留索引。支持本地导入指定的 Q4_K_M 搭配 Q8_0 投影。[对比表](MODELS.zh-CN.md)中的 Q5_K_M、Q6_K 和两种混合精度组合仅供实验。
 5. 更新或移动前先从托盘退出并备份数据。便携版请备份整个 `data` 目录。移动后请检查原有文件夹路径和登录启动设置。卸载安装版时，只有主动选择删除数据才会清除数据。
 
-从 Beta 3 升级时，先从托盘退出并备份数据。安装版请在原 Windows 账户下运行新安装程序。便携版请将同精度 ZIP 解压到新目录，把其中除 `data` 外的程序文件和子目录复制到原程序目录，完整保留原有 `data`。
+从 0.1.0 升级时，先从托盘退出并备份数据。安装版请在原 Windows 账户下运行新安装程序。便携版请将同精度 ZIP 解压到新目录，把其中除 `data` 外的程序文件和子目录复制到原程序目录，完整保留原有 `data`。
 
 旧版可能无法识别当前索引，切回默认 Q8_0 组合也不能保证兼容。降级前请完全退出寻微，完整备份程序和数据，并确认目标版本能读取当前索引。
 
@@ -48,7 +48,7 @@ Older versions may not recognize the current index, even after you switch back t
 4. 在設定的「模型設定」選擇預設組合或匯入可信檔案。核實來源、補齊檔案並驗證後重新啟動。轉換模型時會暫停搜尋並重建向量。補回相同內容可重用索引。支援在本機匯入指定的 Q4_K_M，配合 Q8_0 投影使用。Q5_K_M、Q6_K 及 BF16 混合組合只供實驗。
 5. 更新或搬移前請從系統匣結束程式並備份資料。便攜版須備份整個 `data` 資料夾。搬移後請檢查原有路徑及登入時啟動設定。解除安裝時，除非另行選擇刪除，否則會保留資料。
 
-從 Beta 3 更新時，請以原有 Windows 帳戶執行新安裝程式。便攜版請另行解壓相同精度的 ZIP，只複製 `data` 以外的檔案及資料夾至原有程式目錄。
+從 0.1.0 更新時，請以原有 Windows 帳戶執行新安裝程式。便攜版請另行解壓相同精度的 ZIP，只複製 `data` 以外的檔案及資料夾至原有程式目錄。
 
 舊版可能無法識別目前的索引，即使轉回預設的 Q8_0 組合也未必相容。降級前請完全結束尋微，完整備份程式及資料，並確認目標版本能讀取目前的索引。
 
@@ -60,7 +60,7 @@ Older versions may not recognize the current index, even after you switch back t
 4. 在設定的「模型設定」選擇預設組合或匯入可信的檔案。確認來源、補齊檔案並驗證後重新啟動。更換模型時會暫停搜尋並重建向量。補回相同內容即可沿用索引。支援從本機匯入指定的 Q4_K_M，搭配 Q8_0 投影使用。Q5_K_M、Q6_K 和 BF16 混合組合僅供實驗。
 5. 更新或移動前請從系統匣結束程式並備份資料。免安裝版請備份整個 `data` 資料夾。移動後請檢查原先的路徑和登入時啟動設定。解除安裝時，除非另外選擇刪除，否則會保留資料。
 
-從 Beta 3 更新時，請在原本的 Windows 帳戶下執行新版安裝程式。免安裝版請另行解壓縮相同精度的 ZIP，僅將 `data` 以外的檔案和資料夾複製到原本的程式目錄。
+從 0.1.0 更新時，請在原本的 Windows 帳戶下執行新版安裝程式。免安裝版請另行解壓縮相同精度的 ZIP，僅將 `data` 以外的檔案和資料夾複製到原本的程式目錄。
 
 舊版可能無法辨識目前的索引，即使切回預設的 Q8_0 組合也未必相容。降版前請完全關閉尋微，完整備份程式和資料，並確認目標版本能讀取目前的索引。
 
@@ -72,6 +72,6 @@ Older versions may not recognize the current index, even after you switch back t
 4. 設定の「モデル設定」で組み合わせを選ぶか、信頼できるファイルを取り込みます。入手元を確認して不足分を補い、検証後に再起動します。変更時は検索を一時停止してベクトルを再作成します。破損時は同じファイルを補うとインデックスを再利用できます。[指定の Q4_K_M](MODELS.ja.md) と Q8_0 プロジェクターの組み合わせはローカルから取り込めます。Q5_K_M、Q6_K、Q8_0 と BF16 を混在させる組み合わせは実験用です。
 5. 更新や移動の前にタスクトレイから終了し、データをバックアップしてください。ポータブル版では `data` フォルダー全体が対象です。移動後は元のフォルダーのパスとサインイン時の起動設定を確認します。アンインストール時に削除を選ばなければデータは残ります。
 
-Beta 3 から更新する前に、タスクトレイから終了してデータをバックアップします。インストール版は同じ Windows ユーザーで新しいインストーラーを実行します。ポータブル版は同じ精度の ZIP を別の場所に展開し、`data` 以外のファイルとフォルダーを元のアプリフォルダーにコピーします。元の `data` はそのまま残してください。
+0.1.0 から更新する前に、タスクトレイから終了してデータをバックアップします。インストール版は同じ Windows ユーザーで新しいインストーラーを実行します。ポータブル版は同じ精度の ZIP を別の場所に展開し、`data` 以外のファイルとフォルダーを元のアプリフォルダーにコピーします。元の `data` はそのまま残してください。
 
 既定の Q8_0 の組み合わせに戻しても、旧バージョンでは現在のインデックスを読み込めない場合があります。ダウングレードする前に尋微を終了し、アプリとすべてのデータをバックアップしてから、移行先のバージョンでインデックスを読み込めることを確認してください。

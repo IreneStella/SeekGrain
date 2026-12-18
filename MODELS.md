@@ -50,6 +50,8 @@ Restart and restore identical copies through local import to reuse the index, or
 
 ## Search results
 
+> These figures come from an earlier model comparison, before the changes to search in 0.1.1. They describe that sample and the earlier ranking rules.
+
 ### Test setup and metrics
 
 - Windows 11 x64, AMD Ryzen AI 7 H 450, 31.2 GiB usable RAM, NVIDIA GeForce RTX 5060 Ti, EmbeddingGemma 2, 256 dimensions, llama.cpp b12024.

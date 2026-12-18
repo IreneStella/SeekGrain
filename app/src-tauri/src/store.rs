@@ -1326,10 +1326,17 @@ impl Store {
     }
 
     pub fn rank(&mut self, query: &Record, filter: Filter, by_words: &HashMap<i64, f64>) -> Result<Ranked> {
-        self.rank_for(query, None, filter, by_words, false)
+        self.rank_for(query, None, filter, by_words, None)
     }
 
-    pub fn rank_for(&mut self, query: &Record, sound: Option<&Record>, filter: Filter, by_words: &HashMap<i64, f64>, text_only: bool) -> Result<Ranked> {
+    pub fn rank_for(
+        &mut self,
+        query: &Record,
+        sound: Option<&Record>,
+        filter: Filter,
+        by_words: &HashMap<i64, f64>,
+        literal: Option<&HashSet<i64>>,
+    ) -> Result<Ranked> {
         let open = filter.category.is_none();
         let mut values: Vec<Value> = Vec::new();
         let passes = filter_condition(filter, &mut values);
@@ -1415,8 +1422,8 @@ impl Store {
                 }
             }
         }
-        let mut ranked = relevance::rank_with(&scored, &among, by_words, open, sound.is_some().then_some(audio));
-        if text_only && sound.is_none() {
+        let mut ranked = relevance::rank_with(&scored, &among, by_words, open, sound.is_some().then_some(audio), literal);
+        if !open && literal.is_some() {
             ranked.choose_nearest(among.len(), by_words, |id| category_from_code(closest.get(&id)?.0));
         }
         ranked.at = at;
@@ -1431,6 +1438,26 @@ impl Store {
         let mut statement = self.conn.prepare(&sql)?;
         let rows = statement.query_map(params_from_iter(values), |r| Ok((r.get::<_, i64>(0)?, 0.0)))?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Count matched files within the same kind, including names without vectors.
+    pub fn word_margins(&self, exact: &[(i64, bool)], phrase: &[i64], filter: Filter) -> Result<HashMap<i64, f64>> {
+        if filter.category.is_some() || exact.is_empty() {
+            return Ok(words::margins(exact, phrase));
+        }
+        let mut category = self.conn.prepare_cached("SELECT category FROM files WHERE id = ?")?;
+        let mut groups = HashMap::<i64, Vec<(i64, bool)>>::new();
+        for &(file, picture) in exact {
+            let kind = category.query_row([file], |row| row.get(0))?;
+            groups.entry(kind).or_default().push((file, picture));
+        }
+        let in_order: HashSet<_> = phrase.iter().copied().collect();
+        let mut margins = HashMap::new();
+        for hits in groups.values() {
+            let phrases: Vec<_> = hits.iter().map(|&(file, _)| file).filter(|file| in_order.contains(file)).collect();
+            margins.extend(words::margins(hits, &phrases));
+        }
+        Ok(margins)
     }
 
     pub fn exact(&self, query: &str, filter: Filter) -> Result<Vec<(i64, bool)>> {
@@ -2213,7 +2240,7 @@ fn category_code(category: Category) -> i64 {
     }
 }
 
-fn category_from_code(code: i64) -> Option<Category> {
+pub(crate) fn category_from_code(code: i64) -> Option<Category> {
     Some(match code {
         0 => Category::Image,
         1 => Category::Video,
@@ -3255,14 +3282,14 @@ mod tests {
             for id in &matched {
                 assert_eq!(ranked.reasons[id], relevance::Reason::Meaning);
             }
-            let gallery = store.rank_for(&query, None, EVERYTHING, &margins, true).unwrap();
+            let gallery = store.rank_for(&query, None, EVERYTHING, &margins, Some(&HashSet::new())).unwrap();
             assert_eq!((gallery.close, gallery.nearest), (2, 0));
             assert_eq!(names(&store.hits(&gallery.files[..2]).unwrap()), ["scan.jpg", "tax receipt copy.jpg"]);
             for id in &matched {
                 assert_eq!(gallery.reasons[id], relevance::Reason::Words);
             }
         }
-        let no_words = store.rank_for(&query, None, EVERYTHING, &HashMap::new(), true).unwrap();
+        let no_words = store.rank_for(&query, None, EVERYTHING, &HashMap::new(), Some(&HashSet::new())).unwrap();
         assert_eq!((no_words.close, no_words.nearest), (0, 0));
     }
 

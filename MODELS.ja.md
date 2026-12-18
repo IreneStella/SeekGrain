@@ -50,6 +50,8 @@ HTTP CONNECT で動作を確認しました。HTTPS プロキシの指定は認�
 
 ## 検索結果
 
+> 以下は 0.1.1 の検索変更前に行ったモデル比較です。当時のサンプルと順位付けに基づく数値です。
+
 ### 検証環境と評価指標
 
 - Windows 11 x64、AMD Ryzen AI 7 H 450、使用可能なメモリ 31.2 GiB、NVIDIA GeForce RTX 5060 Ti、EmbeddingGemma 2、256 次元、llama.cpp b12024。

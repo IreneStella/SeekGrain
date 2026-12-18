@@ -34,6 +34,7 @@ struct Ranking {
     id: u64,
     ranked: Vec<(i64, f32)>,
     close: usize,
+    default_end: usize,
     excluded: Vec<String>,
     reasons: HashMap<i64, crate::relevance::Reason>,
     by_words: HashMap<i64, crate::store::WordsMatch>,
@@ -61,6 +62,9 @@ pub struct Page {
     pub hits: Vec<Hit>,
     pub more: bool,
     pub close: bool,
+    /// First reference hit within this page, after exclusions and deduplication.
+    pub weak_from: Option<usize>,
+    /// More default results can be read without opening the tail.
     pub more_close: bool,
 }
 
@@ -1315,7 +1319,7 @@ impl Index {
                 1 => exact.iter().map(|&(file, _)| file).collect(),
                 _ => store.phrase(text, filter)?,
             };
-            let mut margins = crate::words::margins(&exact, &phrase);
+            let mut margins = store.word_margins(&exact, &phrase, filter)?;
             // Document frequency is a ranking signal, not a veto on a literal occurrence.
             // Keep the frequency penalty (including its floor) for fusion. Include files
             // without vectors as well. A filename alone is not a content match.
@@ -1365,8 +1369,7 @@ impl Index {
             phases::mark("words");
             #[cfg(test)]
             phases::SOUND.with(|seen| seen.set(sound.is_some()));
-            let mut ranked = store.rank_for(&query, sound.as_ref(), filter, &margins, files.is_empty())?;
-            ranked.include_literal(&literal);
+            let mut ranked = store.rank_for(&query, sound.as_ref(), filter, &margins, files.is_empty().then_some(&literal))?;
             #[cfg(test)]
             phases::mark("rank");
             if !files.is_empty() || text.contains('.') {
@@ -1388,6 +1391,7 @@ impl Index {
                     put_named_first(&mut ranked, &named, &mut by_words);
                 }
             }
+            ranked.split_references();
             ranked
         } else if filter != Filter::default() {
             Ranked::all_close(lock(&self.shared.store).newest(filter)?)
@@ -1397,16 +1401,17 @@ impl Index {
                 hits: Vec::new(),
                 more: false,
                 close: true,
+                weak_from: None,
                 more_close: false,
             });
         };
         #[cfg(test)]
         phases::mark("clues_and_names");
-        let nearest = ranked.nearest;
         let ranking = Arc::new(Ranking {
             id,
             ranked: ranked.files,
             close: ranked.close,
+            default_end: ranked.close + ranked.nearest,
             excluded: files.iter().map(|file| path_key(file)).collect(),
             reasons: ranked.reasons,
             by_words,
@@ -1422,15 +1427,13 @@ impl Index {
                 latest.insert(window.to_owned(), ranking.clone());
             }
         }
-        if ranking.close == 0 {
-            if nearest > 0 {
-                return self.read_page(&ranking, exists, nearest);
-            }
+        if ranking.default_end == 0 {
             return Ok(Page {
                 id,
                 hits: Vec::new(),
                 more: !ranking.ranked.is_empty(),
                 close: true,
+                weak_from: None,
                 more_close: false,
             });
         }
@@ -1568,16 +1571,13 @@ impl Index {
     }
 
     fn next_page(&self, ranking: &Ranking, exists: impl Fn(&Path) -> bool) -> Result<Page, String> {
-        self.read_page(ranking, exists, ranking.ranked.len())
-    }
-
-    fn read_page(&self, ranking: &Ranking, exists: impl Fn(&Path) -> bool, end: usize) -> Result<Page, String> {
         let mut next = lock(&ranking.next);
-        let close = *next < ranking.close;
-        let end_of_part = if close { ranking.close } else { end };
+        let end_of_part = if *next < ranking.default_end { ranking.default_end } else { ranking.ranked.len() };
+        let mut weak_from = None;
         let mut found = Vec::with_capacity(SEARCH_RESULTS);
         while *next < end_of_part && found.len() < SEARCH_RESULTS {
-            let end = (*next + SEARCH_RESULTS).min(end_of_part);
+            let strong = *next < ranking.close;
+            let end = (*next + SEARCH_RESULTS).min(if strong { ranking.close } else { end_of_part });
             let batch = &ranking.ranked[*next..end];
             let hits = lock(&self.shared.store).hits(batch)?;
             #[cfg(test)]
@@ -1606,6 +1606,9 @@ impl Index {
                     #[cfg(test)]
                     phases::mark("page_with_the_words");
                 }
+                if !strong {
+                    weak_from.get_or_insert(found.len());
+                }
                 found.push(hit);
                 if found.len() == SEARCH_RESULTS {
                     used = batch
@@ -1621,8 +1624,9 @@ impl Index {
             id: ranking.id,
             hits: found,
             more: *next < ranking.ranked.len(),
-            close,
-            more_close: *next < ranking.close,
+            close: weak_from != Some(0),
+            weak_from,
+            more_close: *next < ranking.default_end,
         })
     }
 
@@ -2110,6 +2114,7 @@ fn looks_like_a_name(text: &str) -> bool {
 
 fn put_named_first(ranked: &mut Ranked, named: &[i64], by_words: &mut HashMap<i64, crate::store::WordsMatch>) {
     let first: HashSet<i64> = named.iter().copied().collect();
+    ranked.remove_promoted_references(&first);
     let was_close: HashSet<i64> = ranked.files[..ranked.close].iter().map(|&(file, _)| file).collect();
     let scores: HashMap<i64, f32> = ranked.files.iter().copied().collect();
     let rest: Vec<(i64, f32)> = ranked
@@ -2142,6 +2147,7 @@ fn put_first(
         by_words.remove(&found.file);
     }
     let first: HashSet<i64> = clued.iter().map(|found| found.file).collect();
+    ranked.remove_promoted_references(&first);
     let was_close: HashSet<i64> = ranked.files[..ranked.close].iter().map(|&(file, _)| file).collect();
     let scores: HashMap<i64, f32> = ranked.files.iter().copied().collect();
     let rest: Vec<(i64, f32)> = ranked
@@ -2768,6 +2774,45 @@ mod tests {
                 assert!(full.iter().all(|page| page.hits.len() == SEARCH_RESULTS));
             }
         }
+    }
+
+    #[test]
+    fn a_reference_can_share_a_page_and_continue_without_opening_the_tail() {
+        let f = Fixture::new("reference-pages");
+        for i in 0..30 {
+            fs::write(f.photos.join(format!("item-{i}.jpg")), "x").unwrap();
+        }
+        f.index.set(&f.photos, true).unwrap();
+        f.settle();
+        let ranked = (0..30)
+            .map(|i| {
+                let path = f.photos.join(format!("item-{i}.jpg"));
+                (lock(&f.index.shared.store).file_at(&path).unwrap().unwrap().0, 0.7)
+            })
+            .collect();
+        let ranking = Ranking {
+            id: 1,
+            ranked,
+            close: 23,
+            default_end: 27,
+            excluded: Vec::new(),
+            reasons: HashMap::new(),
+            by_words: HashMap::new(),
+            at: HashMap::new(),
+            text: String::new(),
+            query: None,
+            next: Mutex::new(0),
+            copied: Mutex::default(),
+        };
+        let next = || f.index.next_page(&ranking, |p| !p.ends_with("item-2.jpg")).unwrap();
+        let first = next();
+        assert_eq!((first.hits.len(), first.weak_from, first.more_close), (24, Some(22), true));
+        let second = next();
+        assert_eq!((second.hits.len(), second.weak_from, second.more_close, second.more), (2, Some(0), false, true));
+        let tail = next();
+        assert_eq!((tail.hits.len(), tail.weak_from, tail.more), (3, Some(0), false));
+        let files: Vec<_> = [first, second, tail].into_iter().flat_map(|page| page.hits).map(|hit| hit.file).collect();
+        assert_eq!(files, ranking.ranked.iter().enumerate().filter_map(|(i, h)| (i != 2).then_some(h.0)).collect::<Vec<_>>());
     }
 
     #[test]

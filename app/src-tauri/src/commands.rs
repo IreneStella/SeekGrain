@@ -197,6 +197,7 @@ pub struct SearchPage {
     pub hits: Vec<SearchHit>,
     pub more: bool,
     pub close: bool,
+    pub weak_from: Option<usize>,
     pub more_close: bool,
 }
 
@@ -207,6 +208,7 @@ impl From<Page> for SearchPage {
             hits: page.hits.into_iter().map(SearchHit::from).collect(),
             more: page.more,
             close: page.close,
+            weak_from: page.weak_from,
             more_close: page.more_close,
         }
     }

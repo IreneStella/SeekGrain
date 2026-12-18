@@ -1,7 +1,7 @@
 {
   "format": "SeekGrain lightweight SBOM v1",
   "platform": "windows-x64",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "components": [
     {
       "name": "Mesa",
@@ -3764,82 +3764,82 @@
     {
       "path": "llama/ggml-base.dll",
       "bytes": 719872,
-      "sha256": "69b350499568bd7bf134546c174c198474b048a2b78ec5e342d6bb79519ed11d"
+      "sha256": "602ce1e51dff2ac53c397b6c0c7743f518a507a8b9c7f65485b66c726cca05a7"
     },
     {
       "path": "llama/ggml-cpu-alderlake.dll",
       "bytes": 1142784,
-      "sha256": "430f514bf1c3af97e5c3e2d734cf8dba9985e4b493ad962ef477e651d014fc3e"
+      "sha256": "4a94460b6de06bb67419662db6b6359f9fae2724cefeeb922ca2675b2883bec3"
     },
     {
       "path": "llama/ggml-cpu-cannonlake.dll",
       "bytes": 1261568,
-      "sha256": "d41edb652d5ce00f8e0ace315c0b5ad708e1647c5feeb38ab8aee3fbdf8f0c66"
+      "sha256": "b4158c85ca7ac5a01041264bcfc12f64ce28566d41b6c19bb66e7fe3d75f39de"
     },
     {
       "path": "llama/ggml-cpu-cascadelake.dll",
       "bytes": 1264640,
-      "sha256": "bcc083386d5c14e323b586ca62c533fe2d60ba408e16aa13820f04f3c06849f0"
+      "sha256": "fd00f0b5c7607fd9d8094a3d273bf4fef1dc40a16563d96caf36122abc6a1900"
     },
     {
       "path": "llama/ggml-cpu-haswell.dll",
       "bytes": 1144320,
-      "sha256": "9a4c7bed8a303895b148632d75d96da8a51568e74a26796e4166561c901b2efc"
+      "sha256": "807d30b6450ee11325efbafa75f4ea2ae747ce9791afbd13fbc29308829b2f83"
     },
     {
       "path": "llama/ggml-cpu-icelake.dll",
       "bytes": 1264640,
-      "sha256": "e84b702563c26e5b7ba26f65a208c502719002e74d146c94a8cb93aede98861e"
+      "sha256": "2e125c5810df1386e2067e4fe5764220329487d236222f39b335d8c7819db69c"
     },
     {
       "path": "llama/ggml-cpu-sandybridge.dll",
       "bytes": 1152512,
-      "sha256": "459d9f7a13de31f725037b9c45c154c112c867d05c1c649665e658a7281424df"
+      "sha256": "e34e1052356ab4410fcba47493fc40832863219598670485dc0740a82a60f82a"
     },
     {
       "path": "llama/ggml-cpu-skylakex.dll",
       "bytes": 1261568,
-      "sha256": "693eb8361f89da86f87afa43dcc3428a98a98d0e1581289cefbfcf1e61b17627"
+      "sha256": "8f053ed725c9832fd0eabf2db3f382c4780a14800e284ec2ee58b5de5f1ec753"
     },
     {
       "path": "llama/ggml-cpu-sse42.dll",
       "bytes": 864256,
-      "sha256": "618aa6b7432702110b7c4df7600c45942b50fc7894a67ea2275b7918095be84e"
+      "sha256": "8463420238d0081f1edf53b400eaaf94b7882112c75dd8dbcea1a354b50606d8"
     },
     {
       "path": "llama/ggml-cpu-x64.dll",
       "bytes": 870400,
-      "sha256": "a4e4d77e279daed20bfa79db82f19fec44e3daa7d5bd42b34351b989f2600e2a"
+      "sha256": "d9977c4098561b1607fcf201cf9e2954ccd9d3360836c9c64ad1c773b89aa906"
     },
     {
       "path": "llama/ggml-vulkan.dll",
       "bytes": 41877504,
-      "sha256": "5f68dce1914a5dad5cf87de5a3bba43a5c91bdbde7d8fd844c6678d3c5d87985"
+      "sha256": "67bc9e4ec64633d832169b34edae47215897d05321a692187783e92ec954080b"
     },
     {
       "path": "llama/ggml.dll",
       "bytes": 59904,
-      "sha256": "ef960a8c41c55cb717f68e431acb678d54ecce148f098f76e37bc899e6ec2546"
+      "sha256": "df96ea07738df60ee36821c4a77b37f16eb645fbe12b0f53ab00ed8e7e936258"
     },
     {
       "path": "llama/llama-common.dll",
       "bytes": 8650752,
-      "sha256": "196cfe239337d5f11373182ce6521a9fbc81e5aaf4dd6825229de9b2f7dc7c88"
+      "sha256": "acbfc80b0095cc9444d7a1ce11c548ebe56596fd0b234dbdba8da5f8ebb40bc6"
     },
     {
       "path": "llama/llama-server-impl.dll",
       "bytes": 3897344,
-      "sha256": "4951d4815d3786d22b118dd9bec25839d58dc612b701cf3f4b923063620eb30f"
+      "sha256": "c7c732edccc4228da4d7fd400e4b2dfde19e3e8b03bf332b647c6cd070964bc7"
     },
     {
       "path": "llama/llama-server.exe",
       "bytes": 10752,
-      "sha256": "257f2432a433bea12fc2cd08af11a2d00922f96425bc39b67b4bd0bc6c795d5b"
+      "sha256": "12ded20f80cff53b4cf2dafbf1d6bf39fdac017046b2939767f32e95471f9b67"
     },
     {
       "path": "llama/llama.dll",
       "bytes": 3054080,
-      "sha256": "05da2ba456ce156a461a4bda371359069f1e10deaf01cff8e6eb1c823ad41fe0"
+      "sha256": "5fef760cb6c25d42aef3984617f0b351ddd7643b79df07dd664805fd98358bc7"
     },
     {
       "path": "llama/msvcp140.dll",
@@ -3869,7 +3869,7 @@
     {
       "path": "llama/mtmd.dll",
       "bytes": 2874368,
-      "sha256": "51aa5d3dc083964b7b625ac59ecacea4579367b6fabdd495175d2668b5991bf2"
+      "sha256": "413492cd0ce05a2da7cd824b685ebe5294e19612c84a5c07a5d31844bfbe6a54"
     },
     {
       "path": "llama/vccorlib140.dll",

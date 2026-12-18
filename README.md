@@ -20,23 +20,23 @@ SeekGrain is a local multimodal file search application for Windows. It searches
 
 ## Downloads
 
-[Verify SHA-256](QUICKSTART.md#sha-256) · **SeekGrain 0.1.0** · Windows 11 x64
+[Verify SHA-256](QUICKSTART.md#sha-256) · **SeekGrain 0.1.1** · Windows 11 x64
 
-In this first stable release, changing the query clears the old results and restarts the wait timer. You can page through matches even when the same phrase appears in many documents or in text recognized by OCR. [Release notes](CHANGELOG.md) · [Model downloads and Windows proxies](MODELS.md)
+When you search across all file types, SeekGrain now evaluates matches separately for each type. A long list of matching documents has less influence on which photos or videos qualify. To search video or audio, first include those types in the index. Strong matches come first, followed by suggestions for reference. Scroll to see the rest of the default results. Some may be below the first screen. To look further, filter by type or expand the list to see less relevant candidates. [Release notes](CHANGELOG.md) · [Model downloads and Windows proxies](MODELS.md)
 
 | File | Contents and use |
 |---|---|
-| `SeekGrain_0.1.0_x64-setup.exe` | Current-user installer. Choose a model on first use or import local files. |
-| `SeekGrain_0.1.0_x64-portable-Q8_0.zip` | Portable edition with the standard Q8_0 models and OCR files. |
-| `SeekGrain_0.1.0_x64-portable-BF16.zip` | Portable edition with the high-precision BF16 models and OCR files. |
-| `SeekGrain_0.1.0-source.zip` | Source code, license texts and build instructions. Models and application binaries are excluded. |
+| `SeekGrain_0.1.1_x64-setup.exe` | Current-user installer. Choose a model on first use or import local files. |
+| `SeekGrain_0.1.1_x64-portable-Q8_0.zip` | Portable edition with the standard Q8_0 models and OCR files. |
+| `SeekGrain_0.1.1_x64-portable-BF16.zip` | Portable edition with the high-precision BF16 models and OCR files. |
+| `SeekGrain_0.1.1-source.zip` | Source code, license texts and build instructions. Models and application binaries are excluded. |
 | `SHA256SUMS.txt` | Compare the downloaded file with its entry using `Get-FileHash -Algorithm SHA256`. |
 
 Before installation or use, read the [full end-user agreement, MIT license and Microsoft runtime terms](licenses/INSTALLER-LICENSE.txt). The localized installer includes the English original after the translation. The application’s terms dialog also lets you view the original. Each Windows user confirms the terms locally. Model downloads and folder access require separate approval. Silent and passive deployments require prior agreement and `/ACCEPTTERMS=1`. [Deployment and distribution terms](DISTRIBUTION-TERMS.md)
 
 **This release is unsigned.** Windows or your organization may block it. SHA-256 verifies file integrity only. Keep system protections enabled. [Signing policy](CODE-SIGNING.md)
 
-Both **Standard (Q8_0)** and **High precision (BF16)** are supported download presets. Q8_0 is the default. BF16 preserves more weight precision and takes about 644 MiB more disk space. On one RTX 5060 Ti system, both presets ranked the target first in the initial results for 161 of 239 searches with known targets. [Model comparison and limitations](MODELS.md)
+Both **Standard (Q8_0)** and **High precision (BF16)** are supported download presets. Q8_0 is the default. BF16 preserves more weight precision and takes about 644 MiB more disk space. [Model comparison and limitations](MODELS.md)
 
 ## Get started
 

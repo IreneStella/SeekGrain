@@ -79,6 +79,7 @@ interface Found {
   batches: SearchHit[][];
   more: boolean;
   moreClose: boolean;
+  expanded: boolean;
   stalled?: boolean;
   weakFrom: number | null;
   text: string;
@@ -625,7 +626,8 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
               batches: [page.hits],
               more: page.more,
               moreClose: page.moreClose,
-              weakFrom: page.close ? null : 0,
+              expanded: false,
+              weakFrom: page.weakFrom,
               text,
               filtered: fileType !== null || fromMs !== null || toMs !== null,
             }),
@@ -658,7 +660,8 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
                 more: page.more,
                 moreClose: page.moreClose,
                 stalled: false,
-                weakFrom: now.weakFrom ?? (page.close ? null : now.batches.length),
+                expanded: now.expanded || !now.moreClose,
+                weakFrom: now.weakFrom ?? (page.weakFrom === null ? null : now.batches.reduce((n, batch) => n + batch.length, page.weakFrom)),
               }
             : now,
         ),
@@ -762,8 +765,8 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
   );
   const weakPaths = useMemo(() => {
     const weakFrom = found && "weakFrom" in found ? found.weakFrom : null;
-    return new Set(weakFrom === null ? [] : batches.slice(weakFrom).flat().map((hit) => hit.path));
-  }, [found, batches]);
+    return new Set(weakFrom === null ? [] : hits.slice(weakFrom).map((hit) => hit.path));
+  }, [found, hits]);
   const isWeak = useCallback((path: string) => weakPaths.has(path), [weakPaths]);
   const prefetch = useCallback((hit: SearchHit, pressed: boolean) => prefetchDetails(hit, text, pressed), [text]);
   const findSimilar = useCallback(
@@ -1033,7 +1036,7 @@ export function HomeScreen({ ref, overview, model, onRetryModel, onFocusChange, 
         batches={batches}
         searchId={found && "id" in found ? found.id : 0}
         more={found !== null && "more" in found && found.more}
-        moreClose={found !== null && "moreClose" in found && found.moreClose}
+        moreClose={found !== null && "moreClose" in found && (found.moreClose || found.expanded)}
         stalled={found !== null && "stalled" in found && found.stalled === true}
         weakFrom={found !== null && "weakFrom" in found ? found.weakFrom : null}
         loadingMore={loadingMore}

@@ -13,6 +13,10 @@ pub const OPEN_CLOSE: f64 = 3.5;
 pub const MIN_FILES: usize = 30;
 pub const FEW_CLOSE: f64 = 2.0;
 const PRIOR_FILES: f64 = 30.0;
+// Fixed prior for open searches. A live cross-kind variance lets an unrelated
+// file change the decision even when every score of this kind stays identical.
+const PRIOR_SPREAD: f64 = 0.031;
+const MAX_REFERENCES: usize = 6;
 const MIN_SPREAD: f64 = 0.01;
 const MAD_TO_SPREAD: f64 = 1.4826;
 
@@ -20,7 +24,7 @@ const MAD_TO_SPREAD: f64 = 1.4826;
 pub struct Ranked {
     pub files: Vec<(i64, f32)>,
     pub close: usize,
-    /// Number of leading candidates to show for reference when there are no close matches.
+    /// Number of reference hits immediately following the strong prefix.
     pub nearest: usize,
     pub reasons: HashMap<i64, Reason>,
     pub at: HashMap<i64, u64>,
@@ -37,6 +41,13 @@ pub enum Reason {
 }
 
 impl Ranked {
+    pub fn remove_promoted_references(&mut self, promoted: &HashSet<i64>) {
+        self.nearest = self.files[self.close..self.close + self.nearest]
+            .iter()
+            .filter(|(id, _)| !promoted.contains(id))
+            .count();
+    }
+
     /// Keep the fused order within each tier. A frequent phrase proves that the
     /// text occurs, even when it says little about the subject of the file.
     pub fn include_literal(&mut self, literal: &HashSet<i64>) {
@@ -52,14 +63,18 @@ impl Ranked {
         self.nearest = 0;
     }
 
+    /// References keep their order within the default part, including sound hints.
+    pub fn split_references(&mut self) {
+        let strong = |id: i64| matches!(self.reasons.get(&id), Some(Reason::Meaning | Reason::Words | Reason::Clues));
+        let end = self.close + self.nearest;
+        self.files[..end].sort_by_key(|&(id, _)| !strong(id));
+        self.close = self.files[..end].iter().take_while(|&&(id, _)| strong(id)).count();
+        self.nearest = end - self.close;
+    }
+
     pub fn choose_nearest(&mut self, population: usize, word_margins: &HashMap<i64, f64>, category: impl Fn(i64) -> Option<Category>) {
         let visual = |id| matches!(category(id), Some(Category::Image | Category::Video));
-        let supported = |file, score: f32| match category(file) {
-            Some(Category::Image) => score >= 0.67,
-            Some(Category::Video) => score >= 0.70,
-            Some(Category::Document) => score >= 0.72,
-            _ => false,
-        };
+        let supported = |file, score| supports_reference(category(file), score);
         // In a small visual library the legacy "close" prefix includes *every* image.
         // Keep word evidence and supported outliers. A merely similar picture belongs in the reference tier.
         if population < MIN_FILES && self.files.iter().all(|&(id, _)| visual(id)) {
@@ -87,7 +102,7 @@ impl Ranked {
             // A group can qualify for reference, never promote its members to high confidence.
             let visual_group = self.files.len() >= 3
                 && self.files[..3].iter().all(|&(id, score)| score >= 0.68 && visual(id));
-            self.nearest = self.files.iter().take(6).take_while(|&&(id, score)| {
+            self.nearest = self.files.iter().take(MAX_REFERENCES).take_while(|&&(id, score)| {
                 supported(id, score) || (visual_group && score >= 0.68 && visual(id))
             }).count();
             for &(id, _) in &self.files[..self.nearest] {
@@ -103,6 +118,29 @@ impl Ranked {
             close,
             ..Self::default()
         }
+    }
+}
+
+fn supports_reference(kind: Option<Category>, score: f32) -> bool {
+    match kind {
+        Some(Category::Image) => score >= 0.67,
+        Some(Category::Video) => score >= 0.70,
+        Some(Category::Document) => score >= 0.72,
+        _ => false,
+    }
+}
+
+/// One file is its own median. With two, both are exactly one MAD from
+/// the median (or tied). Neither sample can identify a local outlier.
+/// Use a fixed per-kind floor, independent of the other kinds in this index.
+/// This supports a reference only, never a strong match. For recordings
+/// ordinary text similarity alone does not distinguish related sounds.
+fn supports_sparse_reference(kind: Option<Category>, score: f32) -> bool {
+    match kind {
+        Some(Category::Image) => score >= 0.74,
+        Some(Category::Video | Category::Code) => score >= 0.76,
+        Some(Category::Document) => supports_reference(kind, score),
+        Some(Category::Audio) | None => false,
     }
 }
 
@@ -200,19 +238,22 @@ pub fn measured_z(file: i64) -> Option<f64> {
     MEASURED.with(|all| all.borrow().get(&file).copied().filter(|z| z.is_finite()))
 }
 
-/// `open`: the query chose no kind of file (pictures, videos, …), so every kind competes for its few places.
+#[cfg(test)]
 pub fn rank(scored: &[(i64, i64, f32)], among: &[(i64, i64, f32)], by_words: &HashMap<i64, f64>, open: bool) -> Ranked {
-    rank_with(scored, among, by_words, open, None)
+    rank_with(scored, among, by_words, open, None, None)
 }
 
 /// `sounds`: the kind of recordings, when the words ask for a sound (`sound_words`); it only counts for an
 /// open query, and only raises recordings by `SOUND_BIAS` (a hint, not a filter).
+/// Text searches can include a bounded prefix for reference. Keep the
+/// decision separate from the score used to merge the different kinds.
 pub fn rank_with(
     scored: &[(i64, i64, f32)],
     among: &[(i64, i64, f32)],
     by_words: &HashMap<i64, f64>,
     open: bool,
     sounds: Option<i64>,
+    literal: Option<&HashSet<i64>>,
 ) -> Ranked {
     let raised = |kind: i64| if open && sounds == Some(kind) { SOUND_BIAS } else { 0.0 };
     let mut by_kind: HashMap<i64, Vec<f64>> = HashMap::new();
@@ -223,9 +264,7 @@ pub fn rank_with(
         .into_iter()
         .map(|(kind, scores)| (kind, Usual::of(scores)))
         .collect();
-    let all = kinds
-        .values()
-        .any(|usual| usual.count < 2.0)
+    let all = (!open && kinds.values().any(|usual| usual.count < 2.0))
         .then(|| Usual::of(among.iter().map(|&(_, _, score)| f64::from(score)).collect()));
     let (spread, counted) = kinds
         .values()
@@ -233,7 +272,13 @@ pub fn rank_with(
         .fold((0.0, 0.0), |(spread, counted), usual| {
             (spread + usual.variance * usual.count, counted + usual.count)
         });
-    let shared = if counted > 0.0 { spread / counted } else { 0.0 };
+    let prior = if open {
+        PRIOR_SPREAD * PRIOR_SPREAD
+    } else if counted > 0.0 {
+        spread / counted
+    } else {
+        0.0
+    };
 
     let unscored: Vec<i64> = {
         let listed: std::collections::HashSet<i64> = scored.iter().map(|&(file, _, _)| file).collect();
@@ -242,10 +287,24 @@ pub fn rank_with(
     let searched = scored.len() + unscored.len();
     let few = searched < MIN_FILES;
     let judged = among.len() >= MIN_FILES;
-    let line = close_line(searched, open, few && judged);
-    let by_words = |file: i64| by_words.get(&file).map_or(f64::NEG_INFINITY, |margin| line + margin);
+    let line = if open { OPEN_CLOSE } else { close_line(searched, false, few && judged) };
+    let mut counts = HashMap::<i64, usize>::new();
+    if open {
+        for &(_, kind, _) in scored {
+            *counts.entry(kind).or_default() += 1;
+        }
+    }
+    let words_at = |file: i64, line: f64| by_words.get(&file).map_or(f64::NEG_INFINITY, |margin| line + margin);
+    struct Candidate {
+        file: i64,
+        score: f32,
+        fused: f64,
+        strong: bool,
+        // Only vector candidates can start or extend a reference group.
+        evidence: Option<(i64, f64)>,
+    }
     let mut reasons: HashMap<i64, Reason> = unscored.iter().map(|&file| (file, Reason::Words)).collect();
-    let mut measured: Vec<(i64, f32, f64)> = scored
+    let mut measured: Vec<Candidate> = scored
         .iter()
         .map(|&(file, kind, score)| {
             let own = &kinds[&kind];
@@ -254,43 +313,117 @@ pub fn rank_with(
             } else {
                 all.as_ref().map_or(own.middle, |all| all.middle)
             };
-            let variance = (own.variance * own.count + PRIOR_FILES * shared) / (own.count + PRIOR_FILES);
+            let variance = (own.variance * own.count + PRIOR_FILES * prior) / (own.count + PRIOR_FILES);
             let z = (f64::from(score) - middle) / variance.sqrt().max(MIN_SPREAD) + raised(kind);
             #[cfg(test)]
             let z = z + coverage_ab::bonus(file);
-            let words = by_words(file);
-            let reason = if words > f64::NEG_INFINITY && words >= z {
+            let line = if open { close_line(counts[&kind], true, false) } else { line };
+            let words = words_at(file, line);
+            let category = crate::store::category_from_code(kind);
+            let small_visual = open && literal.is_some() && own.count < MIN_FILES as f64
+                && matches!(category, Some(Category::Image | Category::Video));
+            let semantic = z >= line && (!small_visual || supports_reference(category, score));
+            let reason = if words > f64::NEG_INFINITY && (words >= z || (small_visual && !semantic)) {
                 Some(Reason::Words)
-            } else if z >= line && raised(kind) > 0.0 && z - raised(kind) < line {
+            } else if semantic && raised(kind) > 0.0 && z - raised(kind) < line {
                 Some(Reason::SoundLike)
-            } else if z >= line {
+            } else if semantic {
                 Some(Reason::Meaning)
             } else {
-                few.then_some(Reason::FewFiles)
+                (!open && few).then_some(Reason::FewFiles)
             };
             if let Some(reason) = reason {
                 reasons.insert(file, reason);
             }
-            (file, score, z.max(words))
+            Candidate {
+                file,
+                score,
+                fused: z.max(words),
+                strong: semantic || words >= line || (small_visual && by_words.contains_key(&file)) || (!open && few && !judged),
+                evidence: Some((kind, z)),
+            }
         })
-        .chain(unscored.into_iter().map(|file| (file, 0.0, by_words(file))))
         .collect();
-    measured.sort_unstable_by(|a, b| b.2.total_cmp(&a.2).then(a.0.cmp(&b.0)));
+    for file in unscored {
+        let words = words_at(file, line);
+        measured.push(Candidate {
+            file,
+            score: 0.0,
+            fused: words,
+            strong: words >= line || (!open && few && !judged),
+            evidence: None,
+        });
+    }
+    measured.sort_unstable_by(|a, b| {
+        b.strong.cmp(&a.strong).then_with(|| b.fused.total_cmp(&a.fused)).then(a.file.cmp(&b.file))
+    });
     #[cfg(test)]
-    MEASURED.with(|all| *all.borrow_mut() = measured.iter().map(|&(file, _, z)| (file, z)).collect());
+    MEASURED.with(|all| *all.borrow_mut() = measured.iter().map(|hit| (hit.file, hit.fused)).collect());
 
-    let close = if few && !judged {
-        searched
-    } else {
-        measured.iter().take_while(|(_, _, z)| *z >= line).count()
-    };
-    Ranked {
-        files: measured.into_iter().map(|(file, score, _)| (file, score)).collect(),
-        close,
+    let mut ranked = Ranked {
+        files: measured.iter().map(|hit| (hit.file, hit.score)).collect(),
+        close: measured.iter().take_while(|hit| hit.strong).count(),
         nearest: 0,
         reasons,
         at: HashMap::new(),
+    };
+    if let Some(literal) = literal {
+        ranked.include_literal(literal);
+        // The sound prompt scores recordings only. A merely similar still
+        // frame or paragraph supplies no evidence of an audible event.
+        if open && sounds.is_none() {
+            // Never bridge a gap within a kind. A neighbor can follow an
+            // outlier only when there are enough files to establish one.
+            let mut prefixes = HashMap::new();
+            for hit in &measured {
+                let Some((kind, _)) = hit.evidence else { continue };
+                if hit.strong || literal.contains(&hit.file) {
+                    prefixes.insert(kind, (0, 0.0));
+                }
+            }
+            let mut references = HashSet::new();
+            for hit in &measured {
+                let Some((kind, z)) = hit.evidence else { continue };
+                let (left, lead) = prefixes.entry(kind).or_insert((MAX_REFERENCES, z));
+                if *left == 0 {
+                    continue;
+                }
+                let category = crate::store::category_from_code(kind);
+                let own = &kinds[&kind];
+                // Count indexed files, not matching slots or survivors of a date filter.
+                if own.count < 3.0 {
+                    if supports_sparse_reference(category, hit.score) {
+                        references.insert(hit.file);
+                        *left -= 1;
+                    } else {
+                        *left = 0;
+                    }
+                    continue;
+                }
+                let visual = matches!(category, Some(Category::Image | Category::Video));
+                // A visual match below the usual line needs both high raw
+                // similarity and an outlier against the unpooled spread.
+                let local = (f64::from(hit.score) - own.middle) / own.variance.sqrt().max(MIN_SPREAD);
+                // Check the geometric mean against the ordinary reference
+                // line so that shrinkage alone cannot make a diffuse group
+                // look distinctive. Video scores come from a max over slots.
+                let supported = z >= CLOSE && z * local >= CLOSE * CLOSE;
+                let distinct = visual && hit.score >= 0.72 && z >= FEW_CLOSE
+                    && local >= if category == Some(Category::Video) { FEW_CLOSE } else { CLOSE };
+                // Keep a cluster together only within one spread of its leader.
+                let neighbor = visual && *left < MAX_REFERENCES && hit.score >= 0.68 && z >= *lead - 1.0;
+                if supports_reference(category, hit.score) && (supported || distinct || neighbor) {
+                    references.insert(hit.file);
+                    *left -= 1;
+                } else {
+                    *left = 0;
+                }
+            }
+            ranked.files[ranked.close..].sort_by_key(|(id, _)| !references.contains(id));
+            ranked.nearest = references.len();
+        }
     }
+    ranked
 }
 
 #[cfg(test)]
@@ -429,13 +562,13 @@ mod tests {
         among.push((900, DOCUMENT, 0.70));
         among.extend(spread(1_000, 30, AUDIO, 0.60, 0.68));
         among.push((2_000, AUDIO, 0.71));
-        let plain = super::rank_with(&among, &among, &HashMap::new(), true, None);
+        let plain = super::rank_with(&among, &among, &HashMap::new(), true, None, None);
         assert_eq!(ids(&plain)[0], 900);
-        let sound = super::rank_with(&among, &among, &HashMap::new(), true, Some(AUDIO));
+        let sound = super::rank_with(&among, &among, &HashMap::new(), true, Some(AUDIO), None);
         assert_eq!(ids(&sound)[0], 2_000);
         // A chosen kind of file is never changed by the hint.
-        let typed = super::rank_with(&among, &among, &HashMap::new(), false, Some(AUDIO));
-        assert_eq!(ids(&typed), ids(&super::rank_with(&among, &among, &HashMap::new(), false, None)));
+        let typed = super::rank_with(&among, &among, &HashMap::new(), false, Some(AUDIO), None);
+        assert_eq!(ids(&typed), ids(&super::rank_with(&among, &among, &HashMap::new(), false, None, None)));
     }
 
     #[test]
@@ -445,13 +578,18 @@ mod tests {
         let mut among = spread(0, 200, DOCUMENT, 0.40, 0.60);
         among.push((900, DOCUMENT, 0.90));
         among.extend(spread(1_000, 30, AUDIO, 0.60, 0.68));
-        among.push((2_000, AUDIO, 0.775));
+        // With a fixed prior, 0.775 already qualifies without the hint.
+        // Exercise both sides of the unassisted line.
+        among.push((2_000, AUDIO, 0.73));
+        among.push((2_002, AUDIO, 0.775));
         among.push((2_001, AUDIO, 0.95));
-        let plain = super::rank_with(&among, &among, &HashMap::new(), true, None);
-        let sound = super::rank_with(&among, &among, &HashMap::new(), true, Some(AUDIO));
+        let plain = super::rank_with(&among, &among, &HashMap::new(), true, None, None);
+        let sound = super::rank_with(&among, &among, &HashMap::new(), true, Some(AUDIO), None);
         assert!(!close(&plain).contains(&2_000) && close(&sound).contains(&2_000), "the example needs a raise to matter");
         assert_eq!(sound.reasons.get(&2_000), Some(&Reason::SoundLike));
         assert_eq!(sound.reasons.get(&2_001), Some(&Reason::Meaning));
+        assert!(close(&plain).contains(&2_002));
+        assert_eq!(sound.reasons.get(&2_002), Some(&Reason::Meaning));
         assert_eq!(sound.reasons.get(&900), Some(&Reason::Meaning));
         assert_eq!(plain.reasons.get(&2_001), Some(&Reason::Meaning));
     }
@@ -522,5 +660,148 @@ mod tests {
         assert_eq!(ranked.reasons[&2], Reason::Meaning);
         assert_eq!(ranked.reasons[&3], Reason::Words);
         assert_eq!(ranked.reasons[&4], Reason::Words);
+    }
+
+    #[test]
+    fn sparse_neighbors_cannot_borrow_support_from_the_leader() {
+        for (kind, floor) in [(0, 0.74_f32), (1, 0.76), (3, 0.72), (4, 0.76)] {
+            let pair = [(1, kind, floor), (2, kind, floor - 0.001)];
+            let empty = HashSet::new();
+            let r = rank_with(&pair, &pair, &HashMap::new(), true, None, Some(&empty));
+            assert_eq!((r.close, r.nearest), (0, 1));
+            assert_eq!(ids(&r), [1, 2]);
+            let r = rank_with(&pair[1..], &pair, &HashMap::new(), true, None, Some(&empty));
+            assert_eq!((r.close, r.nearest), (0, 0));
+        }
+    }
+
+    #[test]
+    fn sparse_text_matches_are_references_and_do_not_depend_on_other_kinds() {
+        for kind in 0..=4 {
+            for count in [1, 2] {
+                let mut own = vec![(1, kind, 0.91)];
+                if count == 2 {
+                    own.push((2, kind, 0.41));
+                }
+                for other in [0, 1, 29, 400] {
+                    let mut files = own.clone();
+                    let different = (kind + 1) % 5;
+                    if other > 0 {
+                        files.extend(spread(100, other - 1, different, 0.40, 0.55));
+                        files.push((80, different, 0.96));
+                    }
+                    for _ in 0..2 {
+                        files.reverse();
+                        let mut r = rank_with(&files, &files, &HashMap::new(), true, None, Some(&HashSet::new()));
+                        r.split_references();
+                        let references = &ids(&r)[r.close..r.close + r.nearest];
+                        assert_eq!(references.contains(&1), kind != 2, "kind={kind} count={count} other={other}");
+                        assert!(!references.contains(&2));
+                        assert!(!r.reasons.contains_key(&1));
+                        if other > 2 {
+                            assert_eq!(close(&r), [80]);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn sparse_text_matches_require_individual_support_and_an_ordinary_query() {
+        for kind in 0..=4 {
+            let ordinary = |scored: &[_], among: &[_]| {
+                rank_with(scored, among, &HashMap::new(), true, None, Some(&HashSet::new()))
+            };
+            for score in [0.39, 0.92] {
+                let pair = [(2, kind, score), (1, kind, score)];
+                for n in 1..=2 {
+                    let files = &pair[..n];
+                    let r = ordinary(files, files);
+                    assert_eq!((r.close, r.nearest), (0, if kind != 2 && score > 0.9 { n } else { 0 }));
+                    if n == 2 {
+                        assert_eq!(ids(&r), [1, 2]);
+                    }
+                    let attached = rank_with(files, files, &HashMap::new(), true, None, None);
+                    assert_eq!((attached.close, attached.nearest), (0, 0));
+                    let sound = rank_with(files, files, &HashMap::new(), true, Some(2), Some(&HashSet::new()));
+                    assert_eq!((sound.close, sound.nearest), (0, 0));
+                    // A date restriction does not erase the rest of the statistical population.
+                    let all = [(2, kind, score), (1, kind, score), (3, kind, score)];
+                    let filtered = ordinary(files, &all);
+                    assert_eq!((filtered.close, filtered.nearest), (0, 0));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn sparse_recordings_need_more_than_ordinary_text_similarity() {
+        for score in [0.71, 0.83, 1.0] {
+            let pair = [(1, 2, score), (2, 2, 0.49)];
+            for n in 1..=2 {
+                let files = &pair[..n];
+                let r = rank_with(files, files, &HashMap::new(), true, None, Some(&HashSet::new()));
+                assert_eq!((r.close, r.nearest), (0, 0));
+                assert_eq!(ids(&r)[0], 1);
+                let literal = HashSet::from([1]);
+                let r = rank_with(files, files, &HashMap::new(), true, None, Some(&literal));
+                assert_eq!(close(&r), [1]);
+                assert_eq!(r.nearest, 0);
+            }
+        }
+    }
+
+    #[test]
+    fn open_references_are_local_even_across_population_boundaries() {
+        // One clear photo, one locally supported video. A high recording
+        // can neither take the video's place nor stop its prefix.
+        let mut videos = spread(20, 5, 1, 0.64, 0.66);
+        videos.push((25, 1, 0.73));
+        let mut photos = spread(100, 19, 0, 0.48, 0.66);
+        photos.push((119, 0, 0.93));
+        for extra in [0, 3, 4, 5, 80] {
+            let mut pool = videos.clone();
+            pool.extend(&photos);
+            pool.extend(spread(200, extra, 3, 0.02, 0.65));
+            for reverse in [false, true] {
+                if reverse {
+                    pool.reverse();
+                }
+                let r = rank_with(&pool, &pool, &HashMap::new(), true, None, Some(&HashSet::new()));
+                assert_eq!(r.reasons[&119], Reason::Meaning);
+                assert!(ids(&r)[..r.close].contains(&119));
+                assert_eq!(&ids(&r)[r.close..r.close + r.nearest], &[25]);
+                assert_eq!(ids(&r).into_iter().collect::<HashSet<_>>().len(), pool.len());
+            }
+        }
+        let alone = rank_with(&videos, &videos, &HashMap::new(), true, None, Some(&HashSet::new()));
+        assert_eq!((alone.close, alone.nearest), (0, 1));
+        let sound = rank_with(&videos, &videos, &HashMap::new(), true, Some(2), Some(&HashSet::new()));
+        assert_eq!((sound.close, sound.nearest), (0, 0));
+        let mut other = spread(300, 31, 2, 0.57, 0.60);
+        other.push((331, 2, 0.646));
+        other.extend(videos);
+        other.push((26, 1, 0.728));
+        let mixed = rank_with(&other, &other, &HashMap::new(), true, None, Some(&HashSet::new()));
+        assert_eq!(mixed.close, 0);
+        assert_eq!(&ids(&mixed)[..mixed.nearest], &[25, 26]);
+    }
+
+    #[test]
+    fn text_promotions_are_local_and_do_not_give_other_kinds_a_quota() {
+        let mut pool = spread(0, 40, 0, 0.60, 0.62);
+        pool.push((40, 0, 0.67));
+        pool.extend(spread(50, 12, 1, 0.45, 0.57));
+        pool.extend(spread(100, 12, 2, 0.55, 0.61));
+        pool.push((150, 3, 0.49));
+        let words = HashMap::from([(150, -0.5), (151, -0.5)]);
+        let ranked = rank_with(&pool, &pool, &words, true, None, Some(&HashSet::from([150, 151])));
+        assert_eq!(close(&ranked), [150, 151]);
+        assert_eq!(ranked.nearest, 1);
+        assert_eq!(ids(&ranked)[2], 40);
+        assert_eq!(ranked.reasons[&151], Reason::Words);
+        let empty = rank_with(&pool[41..], &pool, &HashMap::new(), true, None, Some(&HashSet::new()));
+        assert_eq!((empty.close, empty.nearest), (0, 0));
     }
 }
